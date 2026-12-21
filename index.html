@@ -125,9 +125,31 @@ const SPK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5
 let voices=[];
 const loadV=()=>{try{voices=speechSynthesis.getVoices()}catch(e){}};
 try{loadV();speechSynthesis.addEventListener('voiceschanged',loadV)}catch(e){}
-const voiceFor=l=>voices.find(v=>v.lang.replace('_','-').toLowerCase().startsWith(l.toLowerCase()))||voices.find(v=>v.lang.toLowerCase().startsWith(l.slice(0,2)));
+const vl=v=>v.lang.replace('_','-').toLowerCase();
+const voiceFor=l=>{const L=l.toLowerCase(),m=voices.filter(v=>vl(v).startsWith(L)),m2=m.length?m:voices.filter(v=>vl(v).startsWith(L.slice(0,2)));return m2.find(v=>v.localService&&v.default)||m2.find(v=>v.localService)||m2[0]};
 const hasV=l=>!!voiceFor(l);
-function say(t,lang='he-IL',rate=0.9){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=lang;const v=voiceFor(lang);if(v)u.voice=v;u.rate=rate;speechSynthesis.speak(u)}catch(e){}}
+const ANDROID=/Android/i.test(navigator.userAgent),IOS=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const ttsOK={},ttsWarned={};let ttsTap=0;
+document.addEventListener('pointerdown',e=>{if(e.target.closest('.say,.spk,[data-en],[data-say],[data-ttstest],#cs'))ttsTap=Date.now()},true);
+/* מקריאים טקסט. באנדרואיד: לא קובעים קול ספציפי (קולות רשת שלא הותקנו שותקים), ומחכים רגע אחרי ביטול כדי שההקראה לא תיבלע */
+function say(t,lang='he-IL',rate=0.9){
+ const k=lang.slice(0,2),tapped=Date.now()-ttsTap<1500;let ss;try{ss=window.speechSynthesis;if(!ss||typeof SpeechSynthesisUtterance==='undefined')throw 0}catch(e){ttsFail(k,'none');return}
+ const go=()=>{try{const u=new SpeechSynthesisUtterance(t);u.lang=lang;const v=voiceFor(lang);if(v&&!ANDROID)u.voice=v;u.rate=rate;let started=false;
+  u.onstart=()=>{started=true;ttsOK[k]=true};u.onend=()=>{ttsOK[k]=true};
+  u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error)&&(tapped||e.error!=='not-allowed'))ttsFail(k,e.error)};
+  ss.speak(u);try{ss.resume()}catch(e){}
+  if(tapped)setTimeout(()=>{if(!started&&!ttsOK[k]&&!ss.speaking&&!ss.pending)ttsFail(k,'silent')},3000)}catch(e){ttsFail(k,'err')}};
+ if(ss.speaking||ss.pending){ss.cancel();setTimeout(go,120)}else go();
+}
+function ttsHelpHTML(k){const nm=k==='en'?'אנגלית':'עברית',vn=k==='en'?'English (United States)':'עברית';
+ return `<b>ההקראה ב${nm} לא נשמעת?</b> האתר משתמש בקול שמותקן בטלפון עצמו, ולכן צריך שיהיה בו קול ב${nm}.<ul>
+ ${IOS?`<li>מוודאים שהמתג הצדדי של האייפון לא על שקט, ושהווליום למעלה.</li><li>הגדרות ← נגישות ← תוכן מדובר ← קולות ← ${nm}: מורידים קול אחד.</li>`:
+ ANDROID?`<li>מגבירים את הווליום של <b>המדיה</b> (לא של הצלצול).</li><li>הגדרות ← חפשו "המרת טקסט לדיבור" (Text-to-speech).</li><li>בחרו מנוע: <b>Google</b> (שירותי דיבור של Google).</li><li>לחצו על גלגל השיניים ליד המנוע ← התקנת נתוני קול ← <b>${vn}</b> ← הורדה.</li><li>חוזרים לאתר ולוחצים "בדיקת קול".</li>`:
+ `<li>בווינדוס: הגדרות ← זמן ושפה ← דיבור ← הוספת קולות ← ${nm}.</li><li>בדפדפן Chrome או Edge ההקראה עובדת הכי טוב.</li>`}</ul>`}
+function ttsFail(k,why){if(ttsOK[k]||ttsWarned[k])return;ttsWarned[k]=true;console.warn('tts',k,why);
+ const d=document.createElement('div');d.className='ttshelp';d.setAttribute('role','alert');d.innerHTML=ttsHelpHTML(k)+`<div class="row" style="margin-top:6px"><button class="btn sm" data-ttstest="${k}">בדיקת קול</button><button class="btn sm alt" data-ttsx>סגירה</button></div>`;document.body.appendChild(d)}
+function ttsTest(k){ttsWarned[k]=false;ttsOK[k]=false;document.querySelectorAll('.ttshelp').forEach(x=>x.remove());say(k==='en'?'Hello! I can speak English.':'שלום! אני יודעת לדבר עברית.',k==='en'?'en-US':'he-IL');setTimeout(()=>{if(ttsOK[k])toast&&toast('הקול עובד! 🎉')},3200)}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-ttstest]');if(t){ttsTest(t.dataset.ttstest);return}if(e.target.closest('[data-ttsx]'))e.target.closest('.ttshelp').remove()});
 
 /* ---------- art ---------- */
 const OWL=(cls='',cap=true,col='purple')=>{const [C0,C1,C2]=(typeof OWLC!=='undefined'&&OWLC[col])||['#7b5cff','${C1}','${C2}'];return `<svg class="owl ${cls}" viewBox="0 0 200 232" aria-hidden="true">
@@ -629,7 +651,7 @@ function english(el){
   <div id="enSub"></div>
   <div class="enlbl">איך משחקים?</div>
   <div class="enmodes" id="enTabs"></div></div>
-  <div id="enArea"></div><div id="enWarn"></div>`;
+  <div id="enArea"></div><div class="ttsrow"><button class="linkb" data-ttstest="en">🔊 לא שומעים את ההקראה? בדיקת קול</button></div><div id="enWarn"></div>`;
  const M=[['list','דף מילים','📋','#7b5cff'],['cards','כרטיסיות','🃏','#2f7bff'],['match','התאמה','🔗','#16a889'],['listen','שמע ובחר','👂','#ef7d0a'],['read','קרא ובחר','👀','#ef4b5b'],['memory','זיכרון','🧠','#e0509b']];
  const draw=()=>{
   if(enCat!=='list'&&enMode==='list')enMode='cards';
@@ -646,7 +668,7 @@ function english(el){
  el.querySelector('#enSrc').onchange=e=>{if(e.target.id==='enSel'){enCat=e.target.value;if(enCat!=='list')store.set('bl-encat',enCat);draw()}if(e.target.id==='enColSel'){enCol=+e.target.value;store.set('bl-encol',enCol);draw()}};
  el.querySelector('#enSub').onchange=e=>{if(e.target.id==='enNew'){onlyNew=e.target.checked;draw()}};
  el.querySelector('#enTabs').onclick=e=>{const b=e.target.closest('[data-m]');if(b){enMode=b.dataset.m;draw()}};
- setTimeout(()=>{if(!hasV('en'))el.querySelector('#enWarn').innerHTML='<div class="warn">לא נמצא במכשיר הזה קול באנגלית, ולכן ייתכן שהרמקול לא ישמיע. אפשר להוסיף קול בהגדרות הדיבור של המכשיר.</div>'},1200);
+ setTimeout(()=>{if(!hasV('en')&&!ttsOK.en)el.querySelector('#enWarn').innerHTML='<div class="warn">'+ttsHelpHTML('en')+'<button class="btn sm" data-ttstest="en">בדיקת קול</button></div>'},1500);
  draw();
 }
 function enList(a,redraw){
