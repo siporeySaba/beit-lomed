@@ -154,6 +154,7 @@ const FLAME='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 6 6 
 const SND_ON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 const SND_OFF='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 const ART={
+ ennum:'<svg viewBox="0 0 120 120"><rect x="10" y="26" width="100" height="68" rx="18" fill="#fff"/><g font-family="Fredoka,Rubik" font-weight="700" text-anchor="middle"><text x="60" y="62" font-size="34" fill="#2f7bff">123</text><text x="60" y="84" font-size="15" fill="#ff5f6d">one two three</text></g></svg>',
  colors:'<svg viewBox="0 0 120 120"><circle cx="45" cy="48" r="28" fill="#ff5f6d"/><circle cx="75" cy="48" r="28" fill="#ffd21f" opacity=".9"/><circle cx="60" cy="74" r="28" fill="#2f7bff" opacity=".85"/></svg>',
  shapes:'<svg viewBox="0 0 120 120"><circle cx="36" cy="40" r="22" fill="#fff"/><rect x="64" y="18" width="42" height="42" rx="4" fill="#ffc93c"/><path d="M60 66 90 110H30z" fill="#ff5f6d"/></svg>',
  abc:'<svg viewBox="0 0 120 120"><rect x="6" y="30" width="36" height="40" rx="9" fill="#fff"/><rect x="42" y="50" width="36" height="40" rx="9" fill="#ffc93c"/><rect x="78" y="30" width="36" height="40" rx="9" fill="#fff"/><g font-family="Fredoka,Rubik" font-weight="700" font-size="28" text-anchor="middle"><text x="24" y="60" fill="#2f7bff">A</text><text x="60" y="80" fill="#22204a">B</text><text x="96" y="60" fill="#ff5f6d">C</text></g></svg>',
@@ -290,6 +291,7 @@ const GAMES=[
  {id:'colors',t:'הכרת צבעים',d:'שומעים שם של צבע ולוחצים על הצבע הנכון.',ages:['gan'],cat:'הכרת העולם',c:'#ff5f6d,#ffc93c'},
  {id:'shapes',t:'צורות',d:'עיגול, ריבוע, משולש ועוד: שומעים ומוצאים את הצורה.',ages:['gan'],cat:'חשבון',c:'#22c7a0,#2f7bff'},
  {id:'abc',t:'ABC: אותיות באנגלית',d:'שומעים אות ומוצאים אותה, אותיות גדולות וקטנות, ובאיזו אות מתחילה מילה.',ages:['gan','ab','cd'],cat:'אנגלית',c:'#2f7bff,#ff6fb5'},
+ {id:'ennum',t:'מספרים באנגלית',d:'שומעים מספר באנגלית ובוחרים אותו: one, two, three ועד one hundred.',ages:['gan','ab','cd'],cat:'אנגלית',c:'#ffc93c,#2f7bff'},
  {id:'pattern',t:'מה בא אחר כך?',d:'ממשיכים סדרות של ציורים ומספרים.',ages:['gan','ab'],cat:'חשיבה',c:'#7b5cff,#ff9a2e'},
  {id:'opp',t:'הפכים',d:'גדול או קטן? חם או קר? מוצאים את המילה ההפוכה.',ages:['ab','cd'],cat:'עברית',c:'#ff9a2e,#ff5f6d'},
  {id:'clock',t:'מה השעה?',d:'קוראים שעון מחוגים: שעות שלמות, חצאים, רבעים ודקות.',ages:['ab','cd'],cat:'חשבון',c:'#5cc8ff,#2f7bff'},
@@ -429,6 +431,14 @@ const genEq=()=>{const t=ri(0,3),mn=-99;
  if(t===1){const a=ri(2,6),x=ri(-5,10),b=ri(1,8),c=a*(x+b);return numQ(`<small>מצאו את x</small><span class="ltr">${a}(${X} + ${b}) = ${N(c)}</span>`,x,[c/a,c/a+b,x+1,-x],E(`${X} + ${b} = ${N(c/a)}`,'→',`${X} = ${N(x)}`),mn)}
  if(t===2){const a=ri(2,6),x=a*ri(-4,8),b=ri(1,10),c=x/a+b;return numQ(`<small>מצאו את x</small><span class="ltr"><span class="fr"><b>${X}</b><i>${a}</i></span> + ${b} = ${N(c)}</span>`,x,[c-b,(c+b)*a,x/a,x+a],E(`<span class="fr"><b>${X}</b><i>${a}</i></span> = ${N(c-b)}`,'→',`${X} = ${N(c-b)} × ${a} = ${N(x)}`),mn)}
  const a=ri(3,9),d=ri(1,a-1),x=ri(-5,8),b=pick([-1,1])*ri(1,10),e=(a-d)*x+b;return numQ(`<small>מצאו את x</small><span class="ltr">${a}${X} ${PM(b)} = ${d}${X} ${PM(e)}</span>`,x,[x+1,-x,e-b,x-1],E(`${a-d}${X} = ${N(e-b)}`,'→',`${X} = ${N(x)}`),mn)};
+
+const ONES=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'],TENS=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
+const enNum=n=>n<20?ONES[n]:n===100?'one hundred':TENS[Math.floor(n/10)]+(n%10?'-'+ONES[n%10]:'');
+const genEnNum=()=>{const r=Math.random(),n=r<.55?ri(0,10):r<.8?ri(11,20):r<.92?pick([20,30,40,50,60,70,80,90,100]):ri(21,99);
+ const c=[n+1,n-1,n+2,n-2];if(n>=13&&n<=19)c.unshift((n-10)*10);if(n>=30&&n%10===0&&n<100)c.unshift(n/10+10);if(n>20&&n%10)c.unshift((n%10)*10+Math.floor(n/10));
+ const o=uniqNums(n,c,0).map(x=>`<span class="abc">${x}</span>`),w=enNum(n);
+ if(n>=3&&Math.random()<.25)return{q:`<small>מה כתוב כאן?</small><div class="abc big" style="font-size:48px">${w}</div><button class="say" data-en="${w}">${SPK}הקשיבו</button>`,opts:o,a:0,onShow:()=>sayEn(w),ex:`<span class="ltr">${n} = ${w}</span>`};
+ return{q:`<small>איזה מספר שמעתם?</small><button class="say" data-en="${w}">${SPK}הקשיבו</button>`,opts:o,a:0,onShow:()=>sayEn(w),ex:`<span class="ltr">${n} = ${w}</span>`}};
 
 /* ---------- small-kid games ---------- */
 const THINGS=['🍎','⭐','🐟','🎈','🐞','🌸','🚗','🍓','🐥','⚽'];
@@ -918,8 +928,8 @@ $('#vAdmin').addEventListener('change',async e=>{const c=window.cloud,g=e.target
 $('#vAdmin').addEventListener('input',e=>{if(e.target.id!=='admQ')return;const q=e.target.value.trim().toLowerCase();document.querySelectorAll('#admLists .arow').forEach(r=>r.hidden=q&&!r.textContent.toLowerCase().includes(q))});
 
 /* ---------- router ---------- */
-const RUN={count:el=>quiz(el,genCount),letters:el=>quiz(el,genLetter),plus:el=>quiz(el,genPlus),mult:el=>quiz(el,genMult),frac5:el=>quiz(el,genF5),frac7:el=>quiz(el,genF7),colors:el=>quiz(el,genColor),shapes:el=>quiz(el,genShape),abc:el=>quiz(el,genAbc),pattern:el=>quiz(el,genPattern),opp:el=>quiz(el,genOpp),clock:el=>quiz(el,genClock),pct:el=>quiz(el,genPct),eq:el=>quiz(el,genEq),english,dict};
-const INTRO={colors:'הקשיבו לשם הצבע ולחצו עליו. לחיצה על הרמקול משמיעה שוב.',shapes:'הקשיבו לשם הצורה ולחצו עליה.',abc:'הקשיבו לאות באנגלית ומצאו אותה. לחיצה על הרמקול משמיעה שוב.',clock:'המחוג הקצר מראה שעות, המחוג הארוך מראה דקות.',frac5:'מתרגלים שברים כמו בכיתה ה׳: לזהות, להשוות, להרחיב ולחבר.',frac7:'מתרגלים שברים כמו בכיתה ז׳: מכנה משותף, כפל, חילוק, צמצום ומספרים שליליים.',dict:'הכתבה בעברית: שומעים מילה, כותבים, ומיד יודעים אם זה נכון.'};
+const RUN={count:el=>quiz(el,genCount),letters:el=>quiz(el,genLetter),plus:el=>quiz(el,genPlus),mult:el=>quiz(el,genMult),frac5:el=>quiz(el,genF5),frac7:el=>quiz(el,genF7),colors:el=>quiz(el,genColor),shapes:el=>quiz(el,genShape),abc:el=>quiz(el,genAbc),ennum:el=>quiz(el,genEnNum),pattern:el=>quiz(el,genPattern),opp:el=>quiz(el,genOpp),clock:el=>quiz(el,genClock),pct:el=>quiz(el,genPct),eq:el=>quiz(el,genEq),english,dict};
+const INTRO={colors:'הקשיבו לשם הצבע ולחצו עליו. לחיצה על הרמקול משמיעה שוב.',shapes:'הקשיבו לשם הצורה ולחצו עליה.',ennum:'הקשיבו למספר באנגלית ובחרו אותו. לחיצה על הרמקול משמיעה שוב.',abc:'הקשיבו לאות באנגלית ומצאו אותה. לחיצה על הרמקול משמיעה שוב.',clock:'המחוג הקצר מראה שעות, המחוג הארוך מראה דקות.',frac5:'מתרגלים שברים כמו בכיתה ה׳: לזהות, להשוות, להרחיב ולחבר.',frac7:'מתרגלים שברים כמו בכיתה ז׳: מכנה משותף, כפל, חילוק, צמצום ומספרים שליליים.',dict:'הכתבה בעברית: שומעים מילה, כותבים, ומיד יודעים אם זה נכון.'};
 function route(){
  const h=location.hash.slice(1)||'home';try{speechSynthesis.cancel()}catch(e){}
  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===h));
