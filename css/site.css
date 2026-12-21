@@ -391,3 +391,19 @@ nav a.adm{background:#22204a;color:#fff}nav a.adm.on{background:var(--coral)}
 .sw input:focus-visible+i{outline:3px solid var(--purple);outline-offset:2px}
 code.uid{font-size:16px;padding:6px 10px;border-radius:8px;background:light-dark(#f1edff,#2a2660);user-select:all;word-break:break-all}
 .tag.hid{background:#22204a;color:#fff;font-size:13px;vertical-align:middle}
+
+/* new games */
+.opts.plain .opt{--c:#fff;color:#22204a;border:3px solid #e6e0f5;box-shadow:0 6px 0 #d9d1f0}
+.opts.plain .opt.ok{--c:#d7f7e6;border-color:var(--ok)}
+.opts.plain .opt.no{--c:#ffe1e1;border-color:var(--bad)}
+.csw{display:block;width:62px;height:62px;border-radius:50%;border:3px solid #0003;box-shadow:inset 0 -6px 0 #0001}
+.shp{width:70px;height:70px;display:block}
+.shp.big{width:120px;height:120px}
+.abc{font-family:Fredoka,Rubik,sans-serif;font-size:42px;direction:ltr}
+.abc.big{font-size:84px;line-height:1;color:var(--blue)}
+.seq{font-size:clamp(28px,5vw,40px);letter-spacing:1px}
+.dots.pat{max-width:620px;font-size:34px;gap:6px}
+.dots.pat .qm{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:14px;background:var(--sun);color:#22204a;font-size:34px}
+.clock{width:min(220px,60vw);height:auto;display:block}
+.q .word{font-size:clamp(36px,6vw,52px);color:var(--purple,#7b5cff)}
+i.var{font-family:Georgia,serif;font-style:italic}

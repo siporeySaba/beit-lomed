@@ -154,6 +154,14 @@ const FLAME='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 6 6 
 const SND_ON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 const SND_OFF='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 const ART={
+ colors:'<svg viewBox="0 0 120 120"><circle cx="45" cy="48" r="28" fill="#ff5f6d"/><circle cx="75" cy="48" r="28" fill="#ffd21f" opacity=".9"/><circle cx="60" cy="74" r="28" fill="#2f7bff" opacity=".85"/></svg>',
+ shapes:'<svg viewBox="0 0 120 120"><circle cx="36" cy="40" r="22" fill="#fff"/><rect x="64" y="18" width="42" height="42" rx="4" fill="#ffc93c"/><path d="M60 66 90 110H30z" fill="#ff5f6d"/></svg>',
+ abc:'<svg viewBox="0 0 120 120"><rect x="6" y="30" width="36" height="40" rx="9" fill="#fff"/><rect x="42" y="50" width="36" height="40" rx="9" fill="#ffc93c"/><rect x="78" y="30" width="36" height="40" rx="9" fill="#fff"/><g font-family="Fredoka,Rubik" font-weight="700" font-size="28" text-anchor="middle"><text x="24" y="60" fill="#2f7bff">A</text><text x="60" y="80" fill="#22204a">B</text><text x="96" y="60" fill="#ff5f6d">C</text></g></svg>',
+ pattern:'<svg viewBox="0 0 120 120"><circle cx="20" cy="60" r="13" fill="#fff"/><rect x="38" y="47" width="26" height="26" rx="5" fill="#ffc93c"/><circle cx="82" cy="60" r="13" fill="#fff"/><text x="106" y="72" font-family="Fredoka,Rubik" font-weight="700" font-size="34" fill="#fff" text-anchor="middle">?</text></svg>',
+ opp:'<svg viewBox="0 0 120 120"><path d="M38 96V30M22 46l16-16 16 16" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M82 24v66M66 74l16 16 16-16" stroke="#ffc93c" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ clock:'<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="44" fill="#fff" stroke="#22204a" stroke-width="5"/><path d="M60 60V30" stroke="#2f7bff" stroke-width="5" stroke-linecap="round"/><path d="M60 60l20 10" stroke="#ff5f6d" stroke-width="7" stroke-linecap="round"/><circle cx="60" cy="60" r="5" fill="#22204a"/></svg>',
+ pct:'<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="44" fill="#fff"/><path d="M60 60V16a44 44 0 0 1 44 44z" fill="#ff5f6d"/><text x="52" y="88" font-family="Fredoka,Rubik" font-weight="700" font-size="34" fill="#22204a" text-anchor="middle">%</text></svg>',
+ eq:'<svg viewBox="0 0 120 120"><rect x="12" y="28" width="96" height="64" rx="16" fill="#fff"/><text x="60" y="72" font-family="Fredoka,Rubik" font-weight="700" font-size="30" fill="#7b5cff" text-anchor="middle">x = ?</text></svg>',
  count:'<svg viewBox="0 0 120 120"><path d="M30 70v40M60 62v48M90 70v40" stroke="#fff8" stroke-width="2"/><circle cx="30" cy="48" r="22" fill="#ff5f6d"/><circle cx="60" cy="38" r="24" fill="#ffc93c"/><circle cx="90" cy="48" r="22" fill="#22c7a0"/><g fill="#fff" font-family="Fredoka,Rubik" font-weight="700" font-size="26" text-anchor="middle"><text x="30" y="57">1</text><text x="60" y="47">2</text><text x="90" y="57">3</text></g><circle cx="24" cy="40" r="5" fill="#fff6"/><circle cx="54" cy="29" r="5" fill="#fff6"/><circle cx="84" cy="40" r="5" fill="#fff6"/></svg>',
  letters:'<svg viewBox="0 0 120 120"><path d="M60 14 104 36v50L60 108 16 86V36z" fill="#fff"/><path d="M60 58 104 36v50L60 108z" fill="#e2d8ff"/><path d="M60 58 16 36v50l44 22z" fill="#f4efff"/><path d="M16 36 60 14l44 22-44 22z" fill="#fff"/><text x="38" y="92" font-family="Fredoka,Rubik" font-weight="700" font-size="34" fill="#7b5cff" text-anchor="middle">א</text><text x="82" y="92" font-family="Fredoka,Rubik" font-weight="700" font-size="34" fill="#ff5f6d" text-anchor="middle">ב</text></svg>',
  plus:'<svg viewBox="0 0 120 120"><rect x="10" y="22" width="54" height="54" rx="16" fill="#fff"/><rect x="56" y="48" width="54" height="54" rx="16" fill="#ffc93c"/><path d="M37 36v26M24 49h26" stroke="#2f7bff" stroke-width="9" stroke-linecap="round"/><path d="M70 75h26" stroke="#22204a" stroke-width="9" stroke-linecap="round"/></svg>',
@@ -279,10 +287,18 @@ const GAMES=[
  {id:'dict',t:'הכתבה בעברית',d:'שומעים מילה, כותבים, ומיד יודעים אם זה נכון.',ages:['ab','cd','ef'],cat:'עברית',c:'#22c7a0,#7be0b0'},
  {id:'count',t:'סופרים יחד',d:'כמה יש בתמונה? סופרים ולוחצים על המספר.',ages:['gan'],cat:'חשבון',c:'#ff9a2e,#ffc93c'},
  {id:'letters',t:'האות הראשונה',d:'רואים תמונה, שומעים את המילה ובוחרים באיזו אות היא מתחילה.',ages:['gan','ab'],cat:'עברית',c:'#7b5cff,#a98bff'},
+ {id:'colors',t:'הכרת צבעים',d:'שומעים שם של צבע ולוחצים על הצבע הנכון.',ages:['gan'],cat:'הכרת העולם',c:'#ff5f6d,#ffc93c'},
+ {id:'shapes',t:'צורות',d:'עיגול, ריבוע, משולש ועוד: שומעים ומוצאים את הצורה.',ages:['gan'],cat:'חשבון',c:'#22c7a0,#2f7bff'},
+ {id:'abc',t:'ABC: אותיות באנגלית',d:'שומעים אות ומוצאים אותה, אותיות גדולות וקטנות, ובאיזו אות מתחילה מילה.',ages:['gan','ab','cd'],cat:'אנגלית',c:'#2f7bff,#ff6fb5'},
+ {id:'pattern',t:'מה בא אחר כך?',d:'ממשיכים סדרות של ציורים ומספרים.',ages:['gan','ab'],cat:'חשיבה',c:'#7b5cff,#ff9a2e'},
+ {id:'opp',t:'הפכים',d:'גדול או קטן? חם או קר? מוצאים את המילה ההפוכה.',ages:['ab','cd'],cat:'עברית',c:'#ff9a2e,#ff5f6d'},
+ {id:'clock',t:'מה השעה?',d:'קוראים שעון מחוגים: שעות שלמות, חצאים, רבעים ודקות.',ages:['ab','cd'],cat:'חשבון',c:'#5cc8ff,#2f7bff'},
  {id:'plus',t:'חיבור וחיסור',d:'תרגילים עד 20, כולל מספר חסר.',ages:['ab'],cat:'חשבון',c:'#2f7bff,#7b5cff'},
  {id:'mult',t:'לוח הכפל',d:'כפל וחילוק עד 100.',ages:['cd'],cat:'חשבון',c:'#ff5f6d,#ff9a8a'},
+ {id:'pct',t:'אחוזים',d:'אחוז מכמות, שבר לאחוז, הנחות במחיר וכמה אחוז זה.',ages:['ef','zh'],cat:'חשבון',c:'#22c7a0,#ffc93c'},
  {id:'frac5',t:'שברים · כיתה ה׳',d:'איזה חלק צבוע, השוואה, שברים שווים, חיבור, מספר מעורב וחלק מכמות.',ages:['ef'],cat:'חשבון',c:'#ff6fb5,#ffb0d6'},
- {id:'frac7',t:'שברים · כיתה ז׳',d:'מכנה משותף, כפל, חילוק, צמצום ושברים שליליים.',ages:['zh'],cat:'חשבון',c:'#5a3fd6,#22c7a0'}
+ {id:'frac7',t:'שברים · כיתה ז׳',d:'מכנה משותף, כפל, חילוק, צמצום ושברים שליליים.',ages:['zh'],cat:'חשבון',c:'#5a3fd6,#22c7a0'},
+ {id:'eq',t:'משוואות',d:'מוצאים את x: משוואות עם סוגריים, שברים ו־x בשני האגפים.',ages:['zh'],cat:'חשבון',c:'#22204a,#7b5cff'}
 ];
 let age=store.get('bl-age','all');
 const HELLO=['היי! מה נלמד היום?','כל תשובה נכונה שווה כוכב!','5 תשובות ברצף? בונוס!','Hello! מוכנים לאנגלית?','בחרו גיל, ויאללה משחקים!','לחצו עליי, אני לא נושכת 😊'];
@@ -316,7 +332,7 @@ function quiz(el,gen,n=10){
   cur=gen();const order=shuf(cur.opts.map((_,k)=>k));
   hud();track();owlMood(el.querySelector('.qwrap .owl'),'');
   el.querySelector('#qq').innerHTML=cur.q;
-  el.querySelector('#qo').style.gridTemplateColumns=cur.opts.length===3?'repeat(3,minmax(0,1fr))':'';
+  el.querySelector('#qo').className='opts'+(cur.cls?' '+cur.cls:'');el.querySelector('#qo').style.gridTemplateColumns=cur.opts.length===3?'repeat(3,minmax(0,1fr))':'';
   el.querySelector('#qo').innerHTML=order.map(k=>`<button class="opt" data-k="${k}">${cur.opts[k]}</button>`).join('');
   el.querySelector('#qf').textContent='';el.querySelector('#qf').className='fb';el.querySelector('#qx').innerHTML='';
   cur.onShow&&cur.onShow(el);
@@ -351,6 +367,68 @@ function quiz(el,gen,n=10){
 
 const uniqNums=(right,cands,min=0)=>{const s=new Set([right]),o=[right];for(const c of cands){if(Number.isInteger(c)&&c>=min&&!s.has(c)){s.add(c);o.push(c)}if(o.length===4)break}let g=0;while(o.length<4&&g++<50){const c=right+ri(-5,5);if(c>=min&&!s.has(c)){s.add(c);o.push(c)}}return o};
 const numQ=(q,right,cands,ex,min=0)=>{const o=uniqNums(right,cands,min);return{q,opts:o.map(x=>`<span class="ltr">${x}</span>`),a:0,ex}};
+
+/* ---------- more games: colors, ABC, shapes, patterns, clock, opposites, percent, equations ---------- */
+const COL=[['אדום','#e53935'],['כחול','#1e63e9'],['ירוק','#22a04b'],['צהוב','#ffd21f'],['כתום','#ff8a1f'],['סגול','#8a3fd1'],['ורוד','#ff7eb6'],['חום','#8b5a2b'],['שחור','#151515'],['לבן','#ffffff'],['אפור','#8c8c8c'],['תכלת','#5cc8ff']];
+const COLOBJ=[['🍌','צהוב'],['🍎','אדום'],['🐸','ירוק'],['🍊','כתום'],['🍇','סגול'],['🐷','ורוד'],['🐻','חום'],['🌻','צהוב'],['🥕','כתום'],['🍓','אדום'],['🥒','ירוק'],['🐘','אפור'],['🍆','סגול'],['🥛','לבן'],['💙','כחול'],['🖤','שחור'],['🌳','ירוק'],['🍋','צהוב'],['🌸','ורוד'],['🍫','חום']];
+const csw=n=>{const c=COL.find(x=>x[0]===n);return `<span class="csw" style="background:${c[1]}" aria-label="${n}"></span>`};
+const pickOthers=(arr,right,k=3)=>shuf(arr.filter(x=>x!==right)).slice(0,k);
+const genColor=()=>{
+ if(Math.random()<.35){const [p,n]=pick(COLOBJ),o=[n,...pickOthers(COL.map(c=>c[0]),n)];return{cls:'plain',q:`<small>באיזה צבע זה?</small><div class="pic">${p}</div><button class="say" data-say="באיזה צבע זה?">${SPK}הקשיבו</button>`,opts:o.map(csw),a:0,onShow:()=>say('באיזה צבע זה?'),ex:`זה ${n}`}}
+ const n=pick(COL)[0],o=[n,...pickOthers(COL.map(c=>c[0]),n)];
+ return{cls:'plain',q:`<small>לחצו על הצבע</small><button class="say" data-say="${n}">${SPK}${n}</button>`,opts:o.map(csw),a:0,onShow:()=>say(n)}};
+
+const AZ='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+const abcO=x=>`<span class="abc">${x}</span>`;
+const genAbc=()=>{const t=Math.random();
+ if(t<.45){const L=pick(AZ),o=[L,...pickOthers(AZ,L)];return{q:`<small>איזו אות שמעתם?</small><button class="say" data-en="${L}">${SPK}הקשיבו</button>`,opts:o.map(abcO),a:0,onShow:()=>sayEn(L)}}
+ if(t<.75){const L=pick(AZ),l=L.toLowerCase(),o=[l,...pickOthers(AZ,L).map(x=>x.toLowerCase())];return{q:`<small>מצאו את אותה אות, בקטן</small><div class="abc big">${L}</div><button class="say" data-en="${L}">${SPK}</button>`,opts:o.map(abcO),a:0,onShow:()=>sayEn(L)}}
+ const ws=EN.filter(c=>c.id!=='colors'&&c.id!=='list').flatMap(c=>c.w).filter(w=>w.p&&w.p[0]!=='#'),w=pick(ws),L=w.en[0].toUpperCase(),o=[L,...pickOthers(AZ,L)];
+ return{q:`<small>באיזו אות מתחילה המילה באנגלית?</small><div class="pic">${w.p}</div><button class="say" data-en="${w.en}">${SPK}הקשיבו</button>`,opts:o.map(abcO),a:0,onShow:()=>sayEn(w.en),ex:`<span class="ltr">${esc(w.en)}</span> = ${esc(w.he)}`}};
+
+const SHP=[['עיגול','<circle cx="50" cy="50" r="40"/>'],['ריבוע','<rect x="12" y="12" width="76" height="76" rx="3"/>'],['משולש','<path d="M50 8 94 88H6z"/>'],['מלבן','<rect x="4" y="26" width="92" height="48" rx="3"/>'],['כוכב','<path d="M50 5l13 29 32 3-24 21 7 32-28-17-28 17 7-32L5 37l32-3z"/>'],['לב','<path d="M50 90S6 62 6 33a22 22 0 0 1 44-6 22 22 0 0 1 44 6c0 29-44 57-44 57z"/>'],['מעוין','<path d="M50 4 88 50 50 96 12 50z"/>'],['משושה','<path d="M28 10h44l23 40-23 40H28L5 50z"/>']];
+const SHC=['#ff5f6d','#2f7bff','#22c7a0','#ffc93c','#7b5cff','#ff8a1f'];
+const shp=(n,c)=>`<svg class="shp" viewBox="0 0 100 100" aria-label="${n}" fill="${c}">${SHP.find(s=>s[0]===n)[1]}</svg>`;
+const genShape=()=>{const names=SHP.map(s=>s[0]),n=pick(names),o=[n,...pickOthers(names,n)],cs=shuf(SHC);
+ if(Math.random()<.3)return{q:`<small>איך קוראים לצורה?</small>${shp(n,cs[0]).replace('class="shp"','class="shp big"')}<button class="say" data-say="איך קוראים לצורה?">${SPK}הקשיבו</button>`,opts:o.map(x=>`<span style="font-size:26px">${x}</span>`),a:0,onShow:()=>say('איך קוראים לצורה?')};
+ return{cls:'plain',q:`<small>לחצו על ה${n}</small><button class="say" data-say="${n}">${SPK}${n}</button>`,opts:o.map((x,k)=>shp(x,cs[k])),a:0,onShow:()=>say(n)}};
+
+const PE=['🍎','🍌','⭐','🐶','🌸','🚗','🎈','🐟','🍓','⚽','🦋','🐥','🍩','🐱'];
+const genPattern=()=>{
+ if(Math.random()<.35){const up=Math.random()<.7,st=pick([1,2,2,3,5,10]),a=up?ri(0,10):ri(st*5,st*5+20),seq=Array.from({length:5},(_,k)=>a+(up?1:-1)*st*k),r=seq.pop();
+  return numQ(`<small>איזה מספר בא אחר כך?</small><span class="ltr seq">${seq.join(', ')}, ?</span>`,r,[r+1,r-1,r+st,seq[3]],`כל פעם ${up?'מוסיפים':'מורידים'} ${st}`)}
+ const pat=pick(['AB','AAB','ABB','ABC','AABB','ABCB']),ltr=[...new Set(pat)],em=shuf(PE).slice(0,ltr.length+2),map=Object.fromEntries(ltr.map((c,k)=>[c,em[k]]));
+ const len=pat.length*2+ri(0,pat.length-1),seq=Array.from({length:len+1},(_,k)=>map[pat[k%pat.length]]),r=seq.pop();
+ const o=[r,...[...new Set([...Object.values(map),...em.slice(ltr.length)])].filter(x=>x!==r)].slice(0,4);
+ return{q:`<small>מה בא אחר כך?</small><div class="dots pat">${seq.map(x=>`<span>${x}</span>`).join('')}<span class="qm">?</span></div>`,opts:o.map(x=>`<span style="font-size:44px">${x}</span>`),a:0,cls:'plain'}};
+
+const clockSVG=(h,m)=>{const ha=(h%12)*30+m*.5,ma=m*6;let n='';for(let k=1;k<=12;k++){const a=k*Math.PI/6;n+=`<text x="${(50+37*Math.sin(a)).toFixed(1)}" y="${(50-37*Math.cos(a)+4.5).toFixed(1)}">${k}</text>`}
+ let t='';for(let k=0;k<60;k++){if(k%5)t+=`<path d="M50 4v2" transform="rotate(${k*6} 50 50)"/>`}
+ return `<svg class="clock" viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="#fff" stroke="#22204a" stroke-width="3"/><g stroke="#b8b0d8" stroke-width="1">${t}</g><g font-family="Fredoka,Rubik" font-weight="700" font-size="12" fill="#22204a" text-anchor="middle">${n}</g><path d="M50 50V27" stroke="#ff5f6d" stroke-width="5" stroke-linecap="round" transform="rotate(${ha} 50 50)"/><path d="M50 50V13" stroke="#2f7bff" stroke-width="3" stroke-linecap="round" transform="rotate(${ma} 50 50)"/><circle cx="50" cy="50" r="4" fill="#22204a"/></svg>`};
+const tfmt=(h,m)=>`${((h-1+12)%12)+1}:${String((m+60)%60).padStart(2,'0')}`;
+const genClock=()=>{const lv=pick(['h','h','half','half','quarter','five']),h=ri(1,12),m=lv==='h'?0:lv==='half'?30:lv==='quarter'?pick([15,45]):ri(1,11)*5;
+ const r=tfmt(h,m),s=new Set([r]),o=[r];
+ for(const c of [tfmt(m?m/5:12,(h%12)*5),tfmt(h+1,m),tfmt(h-1,m),tfmt(h,m+30),tfmt(h,m+15),tfmt(h+2,m)])if(o.length<4&&!s.has(c)){s.add(c);o.push(c)}
+ return{q:`<small>מה השעה?</small>${clockSVG(h,m)}`,opts:o.map(x=>`<span class="ltr">${x}</span>`),a:0,ex:'המחוג הקצר (אדום) מראה את השעה, המחוג הארוך (כחול) מראה את הדקות.'}};
+
+const OPP=[['גדול','קטן'],['חם','קר'],['למעלה','למטה'],['יום','לילה'],['שמח','עצוב'],['ארוך','קצר'],['מהר','לאט'],['פתוח','סגור'],['רטוב','יבש'],['חדש','ישן'],['קשה','רך'],['כבד','קל'],['מלא','ריק'],['רחוק','קרוב'],['ראשון','אחרון'],['לבן','שחור'],['גבוה','נמוך'],['חזק','חלש'],['נכנס','יוצא'],['צוחק','בוכה'],['שקט','רועש'],['עבה','דק'],['אמת','שקר'],['ימין','שמאל'],['לפני','אחרי'],['נקי','מלוכלך'],['שמן','רזה'],['אור','חושך'],['מתוק','מר'],['קדימה','אחורה'],['זקן','צעיר'],['עשיר','עני'],['מוקדם','מאוחר'],['חבר','אויב']];
+const genOpp=()=>{let [a,b]=pick(OPP);if(Math.random()<.5)[a,b]=[b,a];const all=OPP.flat().filter(x=>x!==a&&x!==b),o=[b,...shuf(all).slice(0,3)];
+ return{q:`<small>מה ההפך של</small><div class="word">${a}</div><button class="say" data-say="מה ההפך של ${a}?">${SPK}הקשיבו</button>`,opts:o.map(x=>`<span style="font-size:26px">${x}</span>`),a:0,ex:`${a} ↔ ${b}`}};
+
+const pct=x=>`<span class="ltr">${x}%</span>`;
+const pctQ=(q,r,c,ex)=>{const o=uniqNums(r,c,0);return{q,opts:o.map(pct),a:0,ex}};
+const genPct=()=>{const t=ri(0,3);
+ if(t===0){const p=pick([10,20,25,50,75,5,30,40,60]),base=100/gcd(p,100),n=base*ri(1,Math.max(1,Math.floor(400/base))),r=n*p/100;return numQ(`<small>כמה זה?</small><span dir="rtl">${p}% מ־${n}</span>`,r,[n/10,r+n/10,n-r,r*2,p],`${p}% = ${F(S(p,100))}, ולכן ${E(`${n} × ${p} : 100 = ${r}`)}`,0)}
+ if(t===1){const [n,d,p]=pick([[1,2,50],[1,4,25],[3,4,75],[1,5,20],[2,5,40],[3,5,60],[1,10,10],[3,10,30],[7,10,70],[1,20,5],[4,5,80],[1,1,100]]);return pctQ(`<small>איזה אחוז זה?</small>${F([n,d])}`,p,[n*10,d*10,100-p,n+d,p/2],`${E(F([n,d]),'=',F([p,100]),'=',`${p}%`)}`)}
+ if(t===2){const p=pick([10,20,25,50]),price=ri(1,20)*20,d=price*p/100,pay=price-d;return numQ(`<small>מחיר ${price} ₪, הנחה של ${p}%. כמה משלמים?</small><span>? ₪</span>`,pay,[d,price+d,price-p,pay+10],`ההנחה: ${E(`${price} × ${p}% = ${d}`)}, ולכן ${E(`${price} − ${d} = ${pay}`)}`,0)}
+ const [b,p]=pick([[20,10],[20,25],[20,50],[40,25],[40,75],[50,20],[50,60],[200,10],[200,25],[25,40],[10,30],[80,25]]),a=b*p/100;return pctQ(`<small>${a} מתוך ${b} זה כמה אחוז?</small>`,p,[a,b-a,100-p,Math.round(a/b*10)],`${E(`${a} : ${b} = ${a/b}`)} = ${p}%`)};
+
+const N=v=>v<0?`−${-v}`:`${v}`,PM=v=>v<0?`− ${-v}`:`+ ${v}`,X='<i class="var">x</i>';
+const genEq=()=>{const t=ri(0,3),mn=-99;
+ if(t===0){const a=ri(2,9),x=ri(-6,12),b=pick([-1,1])*ri(1,15),c=a*x+b;return numQ(`<small>מצאו את x</small><span class="ltr">${a}${X} ${PM(b)} = ${N(c)}</span>`,x,[x+1,-x,c-b,(c+b)%a===0?(c+b)/a:x-1],E(`${a}${X} = ${N(c)} ${PM(-b)} = ${N(c-b)}`,'→',`${X} = ${N(x)}`),mn)}
+ if(t===1){const a=ri(2,6),x=ri(-5,10),b=ri(1,8),c=a*(x+b);return numQ(`<small>מצאו את x</small><span class="ltr">${a}(${X} + ${b}) = ${N(c)}</span>`,x,[c/a,c/a+b,x+1,-x],E(`${X} + ${b} = ${N(c/a)}`,'→',`${X} = ${N(x)}`),mn)}
+ if(t===2){const a=ri(2,6),x=a*ri(-4,8),b=ri(1,10),c=x/a+b;return numQ(`<small>מצאו את x</small><span class="ltr"><span class="fr"><b>${X}</b><i>${a}</i></span> + ${b} = ${N(c)}</span>`,x,[c-b,(c+b)*a,x/a,x+a],E(`<span class="fr"><b>${X}</b><i>${a}</i></span> = ${N(c-b)}`,'→',`${X} = ${N(c-b)} × ${a} = ${N(x)}`),mn)}
+ const a=ri(3,9),d=ri(1,a-1),x=ri(-5,8),b=pick([-1,1])*ri(1,10),e=(a-d)*x+b;return numQ(`<small>מצאו את x</small><span class="ltr">${a}${X} ${PM(b)} = ${d}${X} ${PM(e)}</span>`,x,[x+1,-x,e-b,x-1],E(`${a-d}${X} = ${N(e-b)}`,'→',`${X} = ${N(x)}`),mn)};
 
 /* ---------- small-kid games ---------- */
 const THINGS=['🍎','⭐','🐟','🎈','🐞','🌸','🚗','🍓','🐥','⚽'];
@@ -840,8 +918,8 @@ $('#vAdmin').addEventListener('change',async e=>{const c=window.cloud,g=e.target
 $('#vAdmin').addEventListener('input',e=>{if(e.target.id!=='admQ')return;const q=e.target.value.trim().toLowerCase();document.querySelectorAll('#admLists .arow').forEach(r=>r.hidden=q&&!r.textContent.toLowerCase().includes(q))});
 
 /* ---------- router ---------- */
-const RUN={count:el=>quiz(el,genCount),letters:el=>quiz(el,genLetter),plus:el=>quiz(el,genPlus),mult:el=>quiz(el,genMult),frac5:el=>quiz(el,genF5),frac7:el=>quiz(el,genF7),english,dict};
-const INTRO={frac5:'מתרגלים שברים כמו בכיתה ה׳: לזהות, להשוות, להרחיב ולחבר.',frac7:'מתרגלים שברים כמו בכיתה ז׳: מכנה משותף, כפל, חילוק, צמצום ומספרים שליליים.',dict:'הכתבה בעברית: שומעים מילה, כותבים, ומיד יודעים אם זה נכון.'};
+const RUN={count:el=>quiz(el,genCount),letters:el=>quiz(el,genLetter),plus:el=>quiz(el,genPlus),mult:el=>quiz(el,genMult),frac5:el=>quiz(el,genF5),frac7:el=>quiz(el,genF7),colors:el=>quiz(el,genColor),shapes:el=>quiz(el,genShape),abc:el=>quiz(el,genAbc),pattern:el=>quiz(el,genPattern),opp:el=>quiz(el,genOpp),clock:el=>quiz(el,genClock),pct:el=>quiz(el,genPct),eq:el=>quiz(el,genEq),english,dict};
+const INTRO={colors:'הקשיבו לשם הצבע ולחצו עליו. לחיצה על הרמקול משמיעה שוב.',shapes:'הקשיבו לשם הצורה ולחצו עליה.',abc:'הקשיבו לאות באנגלית ומצאו אותה. לחיצה על הרמקול משמיעה שוב.',clock:'המחוג הקצר מראה שעות, המחוג הארוך מראה דקות.',frac5:'מתרגלים שברים כמו בכיתה ה׳: לזהות, להשוות, להרחיב ולחבר.',frac7:'מתרגלים שברים כמו בכיתה ז׳: מכנה משותף, כפל, חילוק, צמצום ומספרים שליליים.',dict:'הכתבה בעברית: שומעים מילה, כותבים, ומיד יודעים אם זה נכון.'};
 function route(){
  const h=location.hash.slice(1)||'home';try{speechSynthesis.cancel()}catch(e){}
  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===h));
