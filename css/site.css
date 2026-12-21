@@ -407,3 +407,23 @@ code.uid{font-size:16px;padding:6px 10px;border-radius:8px;background:light-dark
 .clock{width:min(220px,60vw);height:auto;display:block}
 .q .word{font-size:clamp(36px,6vw,52px);color:var(--purple,#7b5cff)}
 i.var{font-family:Georgia,serif;font-style:italic}
+
+/* English area: simple controls */
+.enbox{background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:14px;display:grid;gap:12px;margin-bottom:16px}
+.ensrc{display:flex;gap:10px;flex-wrap:wrap}
+.ensel{flex:1 1 150px;display:grid;gap:4px;font-weight:700;font-size:14px;color:var(--mute)}
+.ensel.col{flex:0 0 104px}
+.ensel select{appearance:none;-webkit-appearance:none;width:100%;min-height:50px;border:2px solid var(--purple);border-radius:14px;padding:8px 14px 8px 38px;font-size:18px;font-weight:700;color:var(--ink);background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' stroke='%237b5cff' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat left 12px center/18px}
+.enprog{display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap;font-size:15px}
+.enprog .bar{margin:0;flex:1 1 120px;height:12px}
+.tog.sm{font-size:15px;color:var(--mute)}.tog.sm input{width:20px;height:20px}
+.enlbl{font-weight:700;font-size:14px;color:var(--mute);margin-bottom:-6px}
+.enmodes{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.mode{border:2px solid color-mix(in srgb,var(--mc) 40%,transparent);background:color-mix(in srgb,var(--mc) 12%,var(--card));color:var(--ink);border-radius:16px;padding:8px 4px 6px;display:grid;justify-items:center;gap:0;font-weight:700;font-size:15px;line-height:1.3;transition:transform .15s}
+.mode .mic{font-size:26px;line-height:1.2}
+.mode:hover{transform:translateY(-2px)}
+.mode.on{background:var(--mc);border-color:var(--mc);color:#fff;box-shadow:0 4px 0 color-mix(in srgb,var(--mc) 65%,#000)}
+.seg{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-bottom:8px;font-size:15px}
+.seg>span{font-weight:700;color:var(--mute);margin-inline-end:4px}
+.seg button{border:2px solid var(--line);background:transparent;border-radius:999px;padding:4px 12px;min-height:36px;font-weight:600;font-size:14px}
+.seg button.on{background:var(--ink);color:var(--card);border-color:var(--ink)}

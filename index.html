@@ -624,24 +624,26 @@ const cols=()=>enCat==='all'?[]:[...new Set(curCat().w.map(x=>x.col).filter(Bool
 const enWords=()=>{if(enCat==='all')return EN.filter(c=>c.id!=='list').flatMap(c=>c.w);let w=curCat().w;if(enCat==='list'){if(enCol)w=w.filter(x=>x.col===enCol);if(onlyNew){const u=w.filter(x=>!known.has(x.en));if(u.length)w=u}}return w};
 const sayEn=t=>say(t,'en-US',.85);
 function english(el){
- el.innerHTML=`<p>בוחרים נושא ודרך משחק. אפשר ללחוץ על הרמקול כדי לשמוע איך אומרים את המילה. רשימות מילים משלכם (למשל למבחן) נמצאות ב<a href="#lists">רשימות שלי</a>.</p>
- <div class="chips sec" id="enCats"></div>
- <div id="enSub" class="sub"></div>
- <div class="tabs" id="enTabs"></div><div id="enArea"></div><div id="enWarn"></div>`;
- const M=[['list','דף מילים'],['cards','כרטיסיות'],['match','התאמה'],['listen','שמע ובחר'],['read','קרא ובחר'],['memory','זיכרון']];
+ el.innerHTML=`<div class="enbox">
+  <div class="ensrc" id="enSrc"></div>
+  <div id="enSub"></div>
+  <div class="enlbl">איך משחקים?</div>
+  <div class="enmodes" id="enTabs"></div></div>
+  <div id="enArea"></div><div id="enWarn"></div>`;
+ const M=[['list','דף מילים','📋','#7b5cff'],['cards','כרטיסיות','🃏','#2f7bff'],['match','התאמה','🔗','#16a889'],['listen','שמע ובחר','👂','#ef7d0a'],['read','קרא ובחר','👀','#ef4b5b'],['memory','זיכרון','🧠','#e0509b']];
  const draw=()=>{
   if(enCat!=='list'&&enMode==='list')enMode='cards';
-  el.querySelector('#enCats').innerHTML=[...EN.map(c=>[c.id,esc(c.n)]),['all','כל המילים עם תמונות']].map(([k,n])=>`<button class="chip${k===enCat?' on':''}" data-c="${k}">${n}</button>`).join('');
-  const t=enCat==='list',cs=cols(),all=t?curCat().w.filter(x=>!enCol||x.col===enCol):[],kn=all.filter(x=>known.has(x.en)).length;
-  el.querySelector('#enSub').innerHTML=t?`<div class="chips">${cs.length>1?[0,...cs].map(c=>`<button class="chip sm${c===enCol?' on':''}" data-col="${c}">${c?'עמודה '+c:'כל העמודות'}</button>`).join(''):''}</div>
-   <div class="kn"><div class="bar" style="margin:0;flex:1"><i style="width:${all.length?kn/all.length*100:0}%"></i></div><span>יודעים ${kn} מתוך ${all.length}</span>
-   <label class="tog"><input type="checkbox" id="enNew"${onlyNew?' checked':''}> לתרגל רק מילים שעוד לא יודעים</label></div>`:'';
-  el.querySelector('#enTabs').innerHTML=M.filter(([k])=>t||k!=='list').map(([k,n])=>`<button class="tab${k===enMode?' on':''}" data-m="${k}">${n}</button>`).join('');
+  const t=enCat==='list',hasList=EN.some(c=>c.id==='list'),cs=cols(),all=t?curCat().w.filter(x=>!enCol||x.col===enCol):[],kn=all.filter(x=>known.has(x.en)).length;
+  const L=EN.find(c=>c.id==='list');
+  el.querySelector('#enSrc').innerHTML=`<label class="ensel"><span>מה מתרגלים?</span><select id="enSel">${hasList?`<optgroup label="הרשימה שלכם"><option value="list"${t?' selected':''}>${esc(L.n)}</option></optgroup>`:''}<optgroup label="נושאים עם תמונות">${EN.filter(c=>c.id!=='list').map(c=>`<option value="${c.id}"${c.id===enCat?' selected':''}>${esc(c.n)}</option>`).join('')}<option value="all"${enCat==='all'?' selected':''}>כל הנושאים יחד</option></optgroup></select></label>
+   ${t&&cs.length>1?`<label class="ensel col"><span>עמודה</span><select id="enColSel">${[0,...cs].map(c=>`<option value="${c}"${c===enCol?' selected':''}>${c?c:'הכל'}</option>`).join('')}</select></label>`:''}`;
+  el.querySelector('#enSub').innerHTML=t?`<div class="enprog"><div class="bar"><i style="width:${all.length?kn/all.length*100:0}%"></i></div><span>יודעים <b>${kn}</b> מתוך ${all.length}</span>
+   <label class="tog sm"><input type="checkbox" id="enNew"${onlyNew?' checked':''}> רק מה שעוד לא יודעים</label></div>`:'';
+  el.querySelector('#enTabs').innerHTML=M.filter(([k])=>t||k!=='list').map(([k,n,ic,c])=>`<button class="mode${k===enMode?' on':''}" style="--mc:${c}" data-m="${k}" aria-pressed="${k===enMode}"><span class="mic">${ic}</span><span>${n}</span></button>`).join('');
   const a=el.querySelector('#enArea');a.onclick=null;
   ({list:enList,cards:enCards,match:enMatch,listen:enListen,read:enRead,memory:enMemory})[enMode](a,draw);
  };
- el.querySelector('#enCats').onclick=e=>{const b=e.target.closest('[data-c]');if(b){enCat=b.dataset.c;store.set('bl-encat',enCat);draw()}};
- el.querySelector('#enSub').onclick=e=>{const b=e.target.closest('[data-col]');if(b){enCol=+b.dataset.col;store.set('bl-encol',enCol);draw()}};
+ el.querySelector('#enSrc').onchange=e=>{if(e.target.id==='enSel'){enCat=e.target.value;if(enCat!=='list')store.set('bl-encat',enCat);draw()}if(e.target.id==='enColSel'){enCol=+e.target.value;store.set('bl-encol',enCol);draw()}};
  el.querySelector('#enSub').onchange=e=>{if(e.target.id==='enNew'){onlyNew=e.target.checked;draw()}};
  el.querySelector('#enTabs').onclick=e=>{const b=e.target.closest('[data-m]');if(b){enMode=b.dataset.m;draw()}};
  setTimeout(()=>{if(!hasV('en'))el.querySelector('#enWarn').innerHTML='<div class="warn">לא נמצא במכשיר הזה קול באנגלית, ולכן ייתכן שהרמקול לא ישמיע. אפשר להוסיף קול בהגדרות הדיבור של המכשיר.</div>'},1200);
@@ -649,7 +651,7 @@ function english(el){
 }
 function enList(a,redraw){
  let hide='';
- const r=()=>{const ws=enWords();a.innerHTML=`<div class="panel"><div class="row" style="margin-top:0;justify-content:flex-start"><button class="tab${hide===''?' on':''}" data-h="">להציג הכל</button><button class="tab${hide==='he'?' on':''}" data-h="he">להסתיר עברית</button><button class="tab${hide==='en'?' on':''}" data-h="en">להסתיר אנגלית</button></div>
+ const r=()=>{const ws=enWords();a.innerHTML=`<div class="panel"><div class="seg" role="group" aria-label="בוחנים את עצמכם"><span>בוחנים את עצמכם:</span>${[['','הכל גלוי'],['he','מסתירים עברית'],['en','מסתירים אנגלית']].map(([k,n])=>`<button class="${hide===k?'on':''}" data-h="${k}">${n}</button>`).join('')}</div>
   <p class="hint" style="text-align:start">${hide?'לוחצים על שורה כדי לגלות את התשובה. ':''}לוחצים על הרמקול כדי לשמוע. הסימון ✓ אומר שכבר יודעים את המילה.</p>
   <div class="wl">${ws.map((w,k)=>`<div class="wr${known.has(w.en)?' kn1':''}" data-k="${k}"><button class="spk" data-en="${esc(w.en)}" aria-label="השמעה של ${esc(w.en)}">${SPK}</button><span class="we${hide==='en'?' hid':''}">${esc(w.en)}</span><span class="wh${hide==='he'?' hid':''}">${esc(w.he)}</span><button class="ck" data-ck="${k}" aria-label="יודעים את המילה">✓</button></div>`).join('')}</div></div>`;
   a.onclick=e=>{const h=e.target.closest('[data-h]');if(h){hide=h.dataset.h;r();return}
