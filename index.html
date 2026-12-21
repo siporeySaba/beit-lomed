@@ -22,6 +22,7 @@
    <a href="#lists" data-v="lists">הרשימות שלי</a>
    <a href="#library" data-v="library">ספרייה משותפת</a>
    <a href="#worksheets" data-v="worksheets">דפי חזרה</a>
+   <a href="#admin" data-v="admin" id="navAdmin" class="adm" hidden>ניהול</a>
   </nav>
   <div class="hud">
    <button class="chipb prof" id="profBtn" type="button" title="מי משחק? (החלפת ילד/ה)"><span class="po" id="profOwl"></span><span class="pn" id="profName"></span><span class="ps"><span data-star></span><span id="starsN">0</span></span></button>
@@ -32,6 +33,7 @@
 </header>
 
 <main id="vHome">
+ <div id="ann" class="ann" role="status" hidden></div>
  <section class="hero band">
   <svg class="cloud" style="top:10%;width:150px;animation-duration:55s" viewBox="0 0 150 60" aria-hidden="true"><path d="M20 55a20 20 0 0 1 4-39 26 26 0 0 1 48-8 22 22 0 0 1 38 10 19 19 0 0 1 20 37z" fill="#fff"/></svg>
   <svg class="cloud" style="top:26%;width:100px;animation-duration:70s;animation-delay:-30s;opacity:.8" viewBox="0 0 150 60" aria-hidden="true"><path d="M20 55a20 20 0 0 1 4-39 26 26 0 0 1 48-8 22 22 0 0 1 38 10 19 19 0 0 1 20 37z" fill="#fff"/></svg>
@@ -81,6 +83,13 @@
   <p style="max-width:44em">רשימות שמשפחות בחרו לשתף. אפשר לתרגל אותן מיד, או להעתיק לרשימות שלכם ולשנות.</p>
   <div class="flt"><b>סוג</b><div class="chips" id="libType"></div><b>גיל</b><div class="chips" id="libAge"></div></div>
   <div id="libList"></div>
+ </div>
+</main>
+
+<main id="vAdmin" class="band sec2" hidden>
+ <div class="wrap">
+  <h2>ניהול האתר</h2>
+  <div id="admBody"></div>
  </div>
 </main>
 
@@ -280,9 +289,9 @@ const HELLO=['היי! מה נלמד היום?','כל תשובה נכונה שו�
 let hi=0;
 function drawHome(){
  $('#ages').innerHTML=AGES.map(([k,n])=>`<button class="age${k===age?' on':''}" data-a="${k}">${k==='all'?'כולם':n}<small>${k==='all'?'כל הגילאים':'גילאי '+AGE_SUB[k]}</small></button>`).join('');
- const list=GAMES.filter(g=>age==='all'||g.ages.includes(age)),best=BEST();
+ const list=GAMES.filter(g=>(age==='all'||g.ages.includes(age))&&(!hiddenG(g.id)||isAdm)),best=BEST();
  $('#gTitle').textContent=age==='all'?'כל המשחקים':'משחקים ל'+AN[age];
- $('#games').innerHTML=list.map(g=>{const b=best[g.id]||0;return `<a class="game" href="#play-${g.id}"><div class="art" style="background:linear-gradient(135deg,${g.c})">${ART[g.id]}</div>${b?`<span class="won" title="השיא שלכם">${STAR.repeat(b)}${STAR0.repeat(3-b)}</span>`:''}<div class="b"><h3>${g.t}</h3><p>${g.d}</p><div class="tags"><span class="tag">${g.cat}</span>${g.ages.map(a=>`<span class="tag">${AN[a]}</span>`).join('')}</div></div></a>`}).join('');
+ $('#games').innerHTML=list.map(g=>{const b=best[g.id]||0;return `<a class="game" href="#play-${g.id}"><div class="art" style="background:linear-gradient(135deg,${g.c})">${ART[g.id]}</div>${b?`<span class="won" title="השיא שלכם">${STAR.repeat(b)}${STAR0.repeat(3-b)}</span>`:''}<div class="b"><h3>${g.t}${hiddenG(g.id)?' <span class="tag hid">מוסתר מכולם</span>':''}</h3><p>${g.d}</p><div class="tags"><span class="tag">${g.cat}</span>${g.ages.map(a=>`<span class="tag">${AN[a]}</span>`).join('')}</div></div></a>`}).join('');
  const l=level(),lo=lvAt(l),hiS=lvAt(l+1),last=l===LV.length-1;
  $('#me').innerHTML=`<div class="st">${STAR}<span>${stars}</span></div><div class="lb"><div class="lv">${LV[l]}</div><div class="bar"><i style="width:${last?100:Math.round((stars-lo)/(hiS-lo)*100)}%"></i></div><span class="note">${last?'הגעתם לשלב הכי גבוה!':`עוד ${hiS-stars} כוכבים לשלב "${LV[l+1]}"`}</span></div>`;
  const f=$('#floaters');if(!f.firstChild){const it=['א','ב','ג','1','2','3','½','A','B','C','+','×','ש','?','¾','=','ת'],cl=['#fff','#ffc93c','#ff5f6d','#7b5cff','#22c7a0','#2f7bff'];f.innerHTML=it.map((t,k)=>`<span style="top:${8+((k*37)%60)}%;left:${(k*53+7)%92}%;font-size:${22+((k*13)%26)}px;color:${cl[k%cl.length]};animation-delay:${-(k*0.7)}s;animation-duration:${6+(k%5)}s">${t}</span>`).join('')}
@@ -694,8 +703,8 @@ function openList(l){pendingOpen=true;if(l.type==='dict'){dictList=l;go('play-di
 const go=h=>{if(location.hash.slice(1)===h)route();else location.hash=h};
 const listLink=id=>location.href.split('#')[0]+'#list-'+id;
 async function copyLink(btn,id){const u=listLink(id);try{await navigator.clipboard.writeText(u);btn.insertAdjacentHTML('afterend','<span class="copied">הקישור הועתק</span>')}catch(e){btn.insertAdjacentHTML('afterend',`<input type="text" readonly value="${esc(u)}" style="font-size:14px" onclick="this.select()">`)}}
-const lcard=(l,mine)=>`<div class="lc" style="--c:${l.type==='dict'?'var(--mint)':'var(--blue)'}"><h3>${esc(l.title)}</h3><div class="tags"><span class="tag">${TYPES[l.type]||''}</span>${AN[l.grade]&&l.grade!=='all'?`<span class="tag">${AN[l.grade]}</span>`:''}<span class="tag">${(l.words||[]).length} מילים</span>${mine&&l.shared?'<span class="tag sh">משותפת</span>':''}</div>
- <div class="row"><button class="btn" data-act="play" data-id="${esc(l.id)}">תרגול</button>${mine?`<button class="btn alt" data-act="edit" data-id="${esc(l.id)}">עריכה</button>`:`<button class="btn alt" data-act="copy" data-id="${esc(l.id)}">העתקה לרשימות שלי</button>`}${l.shared?`<button class="btn alt" data-act="link" data-id="${esc(l.id)}">העתקת קישור</button>`:''}${mine?`<button class="btn alt" data-act="del" data-id="${esc(l.id)}">מחיקה</button>`:''}</div></div>`;
+const lcard=(l,mine)=>`<div class="lc" style="--c:${l.type==='dict'?'var(--mint)':'var(--blue)'}"><h3>${esc(l.title)}</h3><div class="tags"><span class="tag">${TYPES[l.type]||''}</span>${AN[l.grade]&&l.grade!=='all'?`<span class="tag">${AN[l.grade]}</span>`:''}<span class="tag">${(l.words||[]).length} מילים</span>${mine&&l.shared?'<span class="tag sh">משותפת</span>':''}${l.featured?'<span class="tag star">מומלצת</span>':''}</div>
+ <div class="row"><button class="btn" data-act="play" data-id="${esc(l.id)}">תרגול</button>${mine?`<button class="btn alt" data-act="edit" data-id="${esc(l.id)}">עריכה</button>`:`<button class="btn alt" data-act="copy" data-id="${esc(l.id)}">העתקה לרשימות שלי</button>`}${l.shared?`<button class="btn alt" data-act="link" data-id="${esc(l.id)}">העתקת קישור</button>`:''}${mine?`<button class="btn alt" data-act="del" data-id="${esc(l.id)}">מחיקה</button>`:''}${!mine&&!l.builtin?`<button class="rep-btn" data-act="report" data-id="${esc(l.id)}" title="דיווח על תוכן לא מתאים">דיווח</button>`:''}</div></div>`;
 let myLists=[],libLists=[];
 function needLogin(){const c=C();return c.mode==='cloud'&&!c.user}
 async function drawLists(){
@@ -739,7 +748,7 @@ async function drawLib(){
  $('#libType').innerHTML=[['all','הכל'],...Object.entries(TYPES)].map(([k,n])=>`<button class="chip${k===lt?' on':''}" data-t="${k}">${n}</button>`).join('');
  $('#libAge').innerHTML=AGES.map(([k,n])=>`<button class="chip${k===la?' on':''}" data-a="${k}">${n}</button>`).join('');
  let cl=[];try{cl=await C().shared()}catch(e){}
- libLists=[...BUILTIN,...cl];
+ libLists=[...BUILTIN.filter(b=>!hiddenB(b.id)),...cl.sort((a,b)=>(b.featured?1:0)-(a.featured?1:0))];
  const l=libLists.filter(x=>(lt==='all'||x.type===lt)&&(la==='all'||x.grade===la));
  $('#libList').innerHTML=l.length?`<div class="ws">${l.map(x=>lcard(x,false)).join('')}</div>`:'<div class="empty"><h3>אין רשימות בסינון הזה</h3><p>נסו גיל או סוג אחר.</p></div>';
 }
@@ -748,11 +757,87 @@ $('#libAge').onclick=e=>{const b=e.target.closest('[data-a]');if(b){la=b.dataset
 $('#libList').addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b)return;const l=libLists.find(x=>x.id===b.dataset.id);if(!l)return;
  if(b.dataset.act==='play')openList(l);
  if(b.dataset.act==='link')copyLink(b,l.id);
+ if(b.dataset.act==='report'){if(needLogin()){C().signIn();return}const card=b.closest('.lc');if(card.querySelector('.repf'))return;
+  card.insertAdjacentHTML('beforeend',`<form class="repf"><label>למה הרשימה לא מתאימה?</label><select><option>תוכן לא מתאים לילדים</option><option>שגיאות במילים או בפירושים</option><option>ספאם או פרסומת</option><option>אחר</option></select><input type="text" maxlength="200" placeholder="פרטים (לא חובה)"><div class="row" style="justify-content:flex-start"><button class="btn sm">שליחת דיווח</button><button type="button" class="btn alt sm" data-x>ביטול</button></div></form>`);
+  const f=card.querySelector('.repf');f.querySelector('[data-x]').onclick=()=>f.remove();
+  f.onsubmit=async ev=>{ev.preventDefault();const r=f.querySelector('select').value+(f.querySelector('input').value.trim()?': '+f.querySelector('input').value.trim():'');try{await window.cloud.report(l,r);f.outerHTML='<p class="note">תודה! הדיווח נשלח למנהל האתר.</p>'}catch(err){f.insertAdjacentHTML('beforeend','<p class="note">השליחה נכשלה. נסו שוב.</p>')}};return}
  if(b.dataset.act==='copy'){if(needLogin()){C().signIn();return}b.disabled=true;try{await C().save({type:l.type,title:l.title,grade:l.grade,words:l.words,shared:false});b.textContent='נוסף לרשימות שלי'}catch(err){b.disabled=false;b.textContent='לא הצלחנו להעתיק'}}});
 function drawAcct(){const c=C(),a=$('#acct');if(c.mode!=='cloud'){a.innerHTML='';return}
  a.innerHTML=c.user?`${c.user.photo?`<img src="${esc(c.user.photo)}" alt="" referrerpolicy="no-referrer">`:''}<span>${esc(c.user.name.split(' ')[0]||'')}</span><button data-logout>יציאה</button>`:'<button data-login>כניסה עם Google</button>'}
 document.addEventListener('click',e=>{if(e.target.closest('[data-login]'))C().signIn().catch(()=>{});if(e.target.closest('[data-logout]'))C().signOut()});
-addEventListener('cloud',()=>{drawAcct();const u=window.cloud?.user?.uid||null;if(u!==profUid)loadProfiles();const h=location.hash.slice(1);if(h==='lists'||h==='library'||h.startsWith('list-'))route()});
+addEventListener('cloud',()=>{drawAcct();loadSite();const u=window.cloud?.user?.uid||null;if(u!==profUid)loadProfiles();const h=location.hash.slice(1);if(h==='lists'||h==='library'||h.startsWith('list-'))route()});
+
+/* ---------- site settings & admin ---------- */
+let SITE={},isAdm=false;
+const hiddenG=id=>(SITE.hiddenGames||[]).includes(id);
+const hiddenB=id=>(SITE.hiddenBuiltin||[]).includes(id);
+function applySite(){
+ const a=$('#ann'),t=(SITE.annOn&&SITE.announcement)||'';a.hidden=!t;a.textContent=t;
+ document.querySelectorAll('#nav a[data-v^="play-"]').forEach(x=>x.hidden=hiddenG(x.dataset.v.slice(5))&&!isAdm);
+ $('#navAdmin').hidden=!isAdm;
+}
+async function loadSite(){const c=window.cloud;if(!c)return;try{SITE=await c.site()}catch(e){SITE={}}isAdm=await c.admin.check();applySite();const h=location.hash.slice(1)||'home';if(h==='home'||h==='admin'||h==='library')route()}
+const fmtD=t=>t?.seconds?new Date(t.seconds*1000).toLocaleDateString('he-IL'):'';
+let admTab='reports',admData={reports:[],shared:[],blocked:[]};
+async function drawAdmin(){
+ const B=$('#admBody'),c=window.cloud;
+ if(!c){B.innerHTML='<div class="warn">ניהול זמין רק כשהאתר מחובר ל-Firebase.</div>';return}
+ if(!c.user){B.innerHTML='<div class="empty"><h3>צריך להיכנס</h3><p>נכנסים עם חשבון Google של מנהל האתר.</p><button class="btn" data-login>כניסה עם Google</button></div>';return}
+ if(!isAdm){B.innerHTML=`<div class="empty"><h3>אין לחשבון הזה הרשאת ניהול</h3><p>כדי להפוך את החשבון הזה למנהל, יוצרים ב-Firebase Console מסמך באוסף <b>admins</b> שהשם שלו הוא המזהה הזה:</p><p><code class="uid" dir="ltr">${esc(c.user.uid)}</code> <button class="btn alt" id="admCopyUid">העתקה</button></p><p class="note">אחרי היצירה מרעננים את הדף.</p></div>`;
+  $('#admCopyUid').onclick=e=>{navigator.clipboard?.writeText(c.user.uid);e.target.textContent='הועתק'};return}
+ B.innerHTML='<p class="hint">טוען…</p>';
+ try{const [r,sh,bl]=await Promise.all([c.admin.reports(),c.shared(),c.admin.blocked()]);admData={reports:r,shared:sh,blocked:bl}}
+ catch(e){B.innerHTML='<div class="warn">הטעינה נכשלה. בדקו שהכללים החדשים פורסמו ב-Firebase, ורעננו.</div>';console.warn(e);return}
+ renderAdmin();
+}
+function renderAdmin(){
+ const {reports,shared,blocked}=admData,B=$('#admBody');
+ const tabs=[['reports',`דיווחים (${reports.length})`],['lists',`רשימות משותפות (${shared.length})`],['games','משחקים וספרייה'],['ann','הודעה לכולם'],['blocked',`חסומים (${blocked.length})`]];
+ const stat=(n,t,col)=>`<div class="astat" style="--c:${col}"><b>${n}</b><span>${t}</span></div>`;
+ let h=`<div class="astats">${stat(reports.length,'דיווחים פתוחים','var(--coral)')}${stat(shared.length,'רשימות משותפות','var(--blue)')}${stat(shared.filter(x=>x.featured).length,'מומלצות','var(--sun)')}${stat(GAMES.length-(SITE.hiddenGames||[]).length+'/'+GAMES.length,'משחקים פעילים','var(--mint)')}${stat(blocked.length,'משתמשים חסומים','var(--purple)')}</div>
+ <div class="chips atabs">${tabs.map(([k,n])=>`<button class="chip${k===admTab?' on':''}" data-tab="${k}">${n}</button>`).join('')}</div><div id="admPane">`;
+ const lrow=(l,extra='')=>`<div class="arow" data-id="${esc(l.id)}"><div class="ai"><b>${esc(l.title)}</b>${l.featured?' <span class="tag star">מומלצת</span>':''}<small>${TYPES[l.type]||''} · ${AN[l.grade]||''} · ${(l.words||[]).length} מילים · ${fmtD(l.updatedAt||l.createdAt)}</small><small class="words">${esc((l.words||[]).slice(0,12).map(w=>typeof w==='string'?w:w.en+' - '+w.he).join(' · '))}${(l.words||[]).length>12?' …':''}</small>${extra}</div>
+  <div class="aa"><button class="btn alt sm" data-a="play">צפייה</button><button class="btn alt sm" data-a="feat">${l.featured?'הסרת המלצה':'המלצה'}</button><button class="btn alt sm" data-a="hide">הסתרה מהספרייה</button><button class="btn alt sm" data-a="del">מחיקה</button>${l.owner?'<button class="btn alt sm" data-a="block">חסימת המשתף</button>':''}</div></div>`;
+ if(admTab==='reports'){
+  h+=reports.length?reports.map(r=>{const l=shared.find(x=>x.id===r.listId);return `<div class="arow rep" data-rid="${esc(r.id)}" data-id="${esc(r.listId)}"><div class="ai"><b>${esc(r.title)}</b><small>סיבה: ${esc(r.reason)} · ${fmtD(r.createdAt)}</small>${l?'':'<small class="note">הרשימה כבר לא משותפת או נמחקה.</small>'}</div>
+   <div class="aa">${l?'<button class="btn alt sm" data-a="play">צפייה</button><button class="btn alt sm" data-a="hide">הסתרה מהספרייה</button><button class="btn alt sm" data-a="del">מחיקת הרשימה</button>'+(l.owner?'<button class="btn alt sm" data-a="block">חסימת המשתף</button>':''):''}<button class="btn sm" data-a="dismiss">סגירת הדיווח</button></div></div>`}).join(''):'<div class="empty"><h3>אין דיווחים פתוחים</h3><p>כשמישהו ידווח על רשימה בספרייה, היא תופיע כאן.</p></div>';
+ }
+ if(admTab==='lists'){
+  h+=`<input type="search" id="admQ" placeholder="חיפוש לפי שם או מילה" class="asearch">`+(shared.length?`<div id="admLists">${shared.slice().sort((a,b)=>(b.featured?1:0)-(a.featured?1:0)).map(l=>lrow(l)).join('')}</div>`:'<div class="empty"><h3>אין רשימות משותפות</h3></div>');
+ }
+ if(admTab==='games'){
+  h+=`<p>משחק מוסתר לא מופיע בעמוד הבית ובתפריט לאף אחד חוץ ממנהלים.</p><div class="agames">${GAMES.map(g=>`<label class="ag"><span class="agi" style="background:linear-gradient(135deg,${g.c})">${ART[g.id]}</span><b>${g.t}</b><span class="sw"><input type="checkbox" data-game="${g.id}"${hiddenG(g.id)?'':' checked'}><i></i></span></label>`).join('')}</div>
+  <h3 style="margin-top:26px">רשימות מובנות בספרייה</h3><div class="agames">${BUILTIN.map(b=>`<label class="ag"><b>${esc(b.title)}</b><span class="sw"><input type="checkbox" data-bi="${b.id}"${hiddenB(b.id)?'':' checked'}><i></i></span></label>`).join('')}</div><p class="note" id="admGMsg"></p>`;
+ }
+ if(admTab==='ann'){
+  h+=`<div class="panel"><p>הודעה שמופיעה בראש עמוד הבית לכל המבקרים. למשל: "מבחן באנגלית ביום ראשון! תרגלו את 103 המילים".</p><textarea id="annT" maxlength="200" style="min-height:90px">${esc(SITE.announcement||'')}</textarea>
+  <label class="tog"><input type="checkbox" id="annOn"${SITE.annOn?' checked':''}> להציג את ההודעה</label><div class="row" style="justify-content:flex-start"><button class="btn" id="annSave">שמירה</button><span class="note" id="annMsg"></span></div></div>`;
+ }
+ if(admTab==='blocked'){
+  h+=`<p>משתמש חסום לא יכול לשתף רשימות בספרייה. הרשימות הפרטיות שלו לא נפגעות.</p>`+(blocked.length?blocked.map(b=>`<div class="arow" data-uid="${esc(b.id)}"><div class="ai"><b dir="ltr">${esc(b.id)}</b><small>${esc(b.note||'')} · ${fmtD(b.at)}</small></div><div class="aa"><button class="btn alt sm" data-a="unblock">ביטול חסימה</button></div></div>`).join(''):'<div class="empty"><h3>אין משתמשים חסומים</h3></div>');
+ }
+ B.innerHTML=h+'</div>';
+}
+$('#vAdmin').addEventListener('click',async e=>{
+ const c=window.cloud,t=e.target.closest('[data-tab]');if(t){admTab=t.dataset.tab;renderAdmin();return}
+ if(e.target.id==='annSave'){const m=$('#annMsg');m.textContent='שומר…';try{const p={announcement:$('#annT').value.trim(),annOn:$('#annOn').checked};await c.admin.setSite(p);Object.assign(SITE,p);applySite();m.textContent='נשמר. ההודעה מעודכנת לכולם.'}catch(err){m.textContent='השמירה נכשלה.'}return}
+ const b=e.target.closest('[data-a]');if(!b)return;const row=b.closest('.arow'),id=row?.dataset.id,a=b.dataset.a;
+ const l=admData.shared.find(x=>x.id===id);
+ const sure=txt=>{if(b.dataset.sure)return true;b.dataset.sure=1;b.textContent=txt;b.classList.add('red');b.classList.remove('alt');return false};
+ try{
+  if(a==='play'&&l){openList(l);return}
+  if(a==='feat'&&l){await c.admin.moderate(id,{featured:!l.featured,shared:l.shared});l.featured=!l.featured;renderAdmin();return}
+  if(a==='hide'&&l){await c.admin.moderate(id,{shared:false,featured:false});admData.shared=admData.shared.filter(x=>x.id!==id);renderAdmin();toast('הרשימה הוסתרה מהספרייה');return}
+  if(a==='del'){if(!sure('בטוח? מחיקה לצמיתות'))return;await c.admin.remove(id);admData.shared=admData.shared.filter(x=>x.id!==id);renderAdmin();toast('הרשימה נמחקה');return}
+  if(a==='dismiss'){const rid=row.dataset.rid;await c.admin.dismiss(rid);admData.reports=admData.reports.filter(x=>x.id!==rid);renderAdmin();return}
+  if(a==='block'&&l){if(!sure('לחסום ולהסתיר את כל השיתופים שלו?'))return;const n=await c.admin.block(l.owner,l.title);toast(`המשתמש נחסם. ${n} רשימות הוסתרו`);drawAdmin();return}
+  if(a==='unblock'){await c.admin.unblock(row.dataset.uid);admData.blocked=admData.blocked.filter(x=>x.id!==row.dataset.uid);renderAdmin();return}
+ }catch(err){console.warn(err);toast('הפעולה נכשלה. בדקו שהכללים פורסמו.')}
+});
+$('#vAdmin').addEventListener('change',async e=>{const c=window.cloud,g=e.target.dataset.game,bi=e.target.dataset.bi;if(!g&&!bi)return;
+ const key=g?'hiddenGames':'hiddenBuiltin',id=g||bi,arr=new Set(SITE[key]||[]);e.target.checked?arr.delete(id):arr.add(id);
+ const m=$('#admGMsg');m.textContent='שומר…';try{await c.admin.setSite({[key]:[...arr]});SITE[key]=[...arr];applySite();renderAdmin();$('#admGMsg').textContent='נשמר.'}catch(err){m.textContent='השמירה נכשלה.';e.target.checked=!e.target.checked}});
+$('#vAdmin').addEventListener('input',e=>{if(e.target.id!=='admQ')return;const q=e.target.value.trim().toLowerCase();document.querySelectorAll('#admLists .arow').forEach(r=>r.hidden=q&&!r.textContent.toLowerCase().includes(q))});
 
 /* ---------- router ---------- */
 const RUN={count:el=>quiz(el,genCount),letters:el=>quiz(el,genLetter),plus:el=>quiz(el,genPlus),mult:el=>quiz(el,genMult),frac5:el=>quiz(el,genF5),frac7:el=>quiz(el,genF7),english,dict};
@@ -760,7 +845,7 @@ const INTRO={frac5:'מתרגלים שברים כמו בכיתה ה׳: לזהות
 function route(){
  const h=location.hash.slice(1)||'home';try{speechSynthesis.cancel()}catch(e){}
  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===h));
- $('#vHome').hidden=$('#vPlay').hidden=$('#vWs').hidden=$('#vLists').hidden=$('#vLib').hidden=true;
+ $('#vHome').hidden=$('#vPlay').hidden=$('#vWs').hidden=$('#vLists').hidden=$('#vLib').hidden=$('#vAdmin').hidden=true;
  const keep=pendingOpen;pendingOpen=false;if(h==='play-dict'&&!keep)dictList=null;
  if(h.startsWith('list-')){const id=h.slice(5);$('#vPlay').hidden=false;$('#pTitle').textContent='טוען רשימה…';$('#pBody').innerHTML='';
   (async()=>{let l=BUILTIN.find(x=>x.id===id);if(!l)try{l=await C().get(id)}catch(e){}
@@ -768,7 +853,8 @@ function route(){
    else $('#pTitle').textContent=window.cloud||C().mode==='local'?'הרשימה לא נמצאה':'טוען רשימה…'})();return}
  if(h==='lists'){$('#vLists').hidden=false;drawLists()}
  else if(h==='library'){$('#vLib').hidden=false;drawLib()}
- else if(h.startsWith('play-')&&RUN[h.slice(5)]){const id=h.slice(5),g=GAMES.find(x=>x.id===id);curGame=id;cardsAPI=null;$('#vPlay').hidden=false;$('#pTitle').textContent=g.t;const b=$('#pBody');b.onclick=null;b.innerHTML='';if(INTRO[id])b.insertAdjacentHTML('beforeend',`<p>${INTRO[id]}</p>`);const box=document.createElement('div');b.appendChild(box);RUN[id](box)}
+ else if(h==='admin'){$('#vAdmin').hidden=false;drawAdmin()}
+ else if(h.startsWith('play-')&&RUN[h.slice(5)]&&(!hiddenG(h.slice(5))||isAdm)){const id=h.slice(5),g=GAMES.find(x=>x.id===id);curGame=id;cardsAPI=null;$('#vPlay').hidden=false;$('#pTitle').textContent=g.t;const b=$('#pBody');b.onclick=null;b.innerHTML='';if(INTRO[id])b.insertAdjacentHTML('beforeend',`<p>${INTRO[id]}</p>`);const box=document.createElement('div');b.appendChild(box);RUN[id](box)}
  else if(h==='worksheets'){$('#vWs').hidden=false;drawWs()}
  else{$('#vHome').hidden=false;drawHome()}
  scrollTo(0,0);

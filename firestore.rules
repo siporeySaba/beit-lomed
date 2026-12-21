@@ -2,26 +2,39 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
+    function signedIn() { return request.auth != null; }
+    // מנהל = משתמש שיש לו מסמך ב-admins/{uid}. יוצרים אותו ידנית ב-Firebase Console.
+    function isAdmin() { return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)); }
+    function isBlocked() { return exists(/databases/$(database)/documents/blocked/$(request.auth.uid)); }
+
     // רשימת מילים של משפחה. פרטית, אלא אם shared == true.
     match /lists/{listId} {
-      function signedIn() { return request.auth != null; }
       function isOwner(d) { return signedIn() && d.owner == request.auth.uid; }
       function valid(d) {
-        return d.keys().hasOnly(['owner', 'type', 'title', 'grade', 'words', 'shared', 'createdAt', 'updatedAt'])
+        return d.keys().hasOnly(['owner', 'type', 'title', 'grade', 'words', 'shared', 'featured', 'createdAt', 'updatedAt'])
           && d.owner is string
           && d.type in ['dict', 'english']
           && d.title is string && d.title.size() > 0 && d.title.size() <= 80
           && d.grade in ['gan', 'ab', 'cd', 'ef', 'zh']
           && d.words is list && d.words.size() > 0 && d.words.size() <= 300
-          && d.shared is bool;
+          && d.shared is bool
+          && d.get('featured', false) is bool;
       }
+      // משתמש חסום לא יכול לשתף.
+      function shareOk(d) { return d.shared == false || !isBlocked(); }
 
-      allow read: if resource.data.shared == true || isOwner(resource.data);
-      allow create: if isOwner(request.resource.data) && valid(request.resource.data);
-      allow update: if isOwner(resource.data)
-        && request.resource.data.owner == resource.data.owner
-        && valid(request.resource.data);
-      allow delete: if isOwner(resource.data);
+      allow read: if resource.data.shared == true || isOwner(resource.data) || isAdmin();
+      allow create: if isOwner(request.resource.data) && valid(request.resource.data)
+        && shareOk(request.resource.data)
+        && request.resource.data.get('featured', false) == false;
+      allow update: if (isOwner(resource.data)
+          && request.resource.data.owner == resource.data.owner
+          && valid(request.resource.data)
+          && shareOk(request.resource.data)
+          && request.resource.data.get('featured', false) == resource.data.get('featured', false))
+        || (isAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['shared', 'featured'])
+          && request.resource.data.shared is bool && request.resource.data.get('featured', false) is bool);
+      allow delete: if isOwner(resource.data) || isAdmin();
     }
 
     // פרופילים של ילדים (כוכבים, שיאים, מילים שיודעים). רק בעל החשבון רואה וכותב.
@@ -37,6 +50,34 @@ service cloud.firestore {
       }
       allow read, delete: if mine();
       allow create, update: if mine() && okProfile(request.resource.data);
+    }
+
+    // הגדרות האתר: הודעה לכולם, משחקים מוסתרים. כולם קוראים, רק מנהל כותב.
+    match /config/site {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // דיווחים על רשימות לא מתאימות. כל מחובר יכול לדווח, רק מנהל רואה ומוחק.
+    match /reports/{id} {
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['listId', 'title', 'owner', 'reason', 'by', 'createdAt'])
+        && request.resource.data.by == request.auth.uid
+        && request.resource.data.listId is string
+        && request.resource.data.reason is string && request.resource.data.reason.size() <= 300;
+      allow read, delete: if isAdmin();
+    }
+
+    // מי מנהל: כל משתמש יכול לבדוק רק את עצמו. כתיבה רק מה-Console.
+    match /admins/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    // משתמשים שנחסמו משיתוף.
+    match /blocked/{uid} {
+      allow read: if isAdmin() || (signedIn() && request.auth.uid == uid);
+      allow write: if isAdmin();
     }
 
     // כל השאר סגור.

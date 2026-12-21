@@ -77,6 +77,40 @@ async function start() {
     known: (id, en, on) => (need(), F.updateDoc(pdoc(id), { known: on ? F.arrayUnion(en) : F.arrayRemove(en) })),
   };
 
+  // Site settings (everyone reads, admins write) and admin tools.
+  // An admin is a user that has a document at admins/{uid}; it is created by hand in the Firebase console.
+  const site = F.doc(db, 'config', 'site');
+  api.site = async () => { const d = await F.getDoc(site); return d.exists() ? d.data() : {}; };
+  api.report = (l, reason) => (need(), F.addDoc(F.collection(db, 'reports'), {
+    listId: l.id, title: String(l.title).slice(0, 80), owner: l.owner || '', reason: String(reason).slice(0, 300),
+    by: api.user.uid, createdAt: F.serverTimestamp(),
+  }));
+  api.admin = {
+    async check() {
+      if (!api.user) return false;
+      try { return (await F.getDoc(F.doc(db, 'admins', api.user.uid))).exists(); } catch (e) { return false; }
+    },
+    setSite: patch => F.setDoc(site, { ...patch, updatedAt: F.serverTimestamp() }, { merge: true }),
+    async reports() {
+      const s = await F.getDocs(F.query(F.collection(db, 'reports'), F.orderBy('createdAt', 'desc'), F.limit(200)));
+      return s.docs.map(withId);
+    },
+    dismiss: id => F.deleteDoc(F.doc(db, 'reports', id)),
+    moderate: (id, patch) => F.updateDoc(F.doc(db, 'lists', id), patch),
+    remove: id => F.deleteDoc(F.doc(db, 'lists', id)),
+    async blocked() {
+      const s = await F.getDocs(F.collection(db, 'blocked'));
+      return s.docs.map(withId);
+    },
+    async block(uid, note) {
+      await F.setDoc(F.doc(db, 'blocked', uid), { note: String(note || '').slice(0, 120), at: F.serverTimestamp() });
+      const s = await F.getDocs(F.query(lists, F.where('owner', '==', uid), F.where('shared', '==', true)));
+      await Promise.all(s.docs.map(d => F.updateDoc(d.ref, { shared: false, featured: false })));
+      return s.size;
+    },
+    unblock: uid => F.deleteDoc(F.doc(db, 'blocked', uid)),
+  };
+
   window.cloud = api;
   A.onAuthStateChanged(auth, u => {
     api.user = u ? { uid: u.uid, name: u.displayName || '', photo: u.photoURL || '' } : null;
