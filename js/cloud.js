@@ -57,6 +57,26 @@ async function start() {
     remove: id => F.deleteDoc(F.doc(db, 'lists', id)),
   };
 
+  // Child profiles: users/{uid}/profiles/{profileId} = {name, color, stars, best:{game:1-3}, known:[en words]}
+  const pdoc = id => F.doc(db, 'users', api.user.uid, 'profiles', id);
+  const need = () => { if (!api.user) throw new Error('not signed in'); };
+  api.profiles = {
+    async list() {
+      need();
+      const s = await F.getDocs(F.collection(db, 'users', api.user.uid, 'profiles'));
+      return s.docs.map(withId).sort((a, b) => (a.createdAt?.seconds || 0) - (b.createdAt?.seconds || 0));
+    },
+    create: p => (need(), F.setDoc(pdoc(p.id), {
+      name: p.name, color: p.color, stars: p.stars | 0, best: p.best || {}, known: (p.known || []).slice(0, 2000),
+      createdAt: F.serverTimestamp(),
+    })),
+    update: (id, patch) => (need(), F.updateDoc(pdoc(id), patch)),
+    remove: id => (need(), F.deleteDoc(pdoc(id))),
+    addStars: (id, n) => (need(), F.updateDoc(pdoc(id), { stars: F.increment(n) })),
+    best: (id, game, v) => (need(), F.updateDoc(pdoc(id), new F.FieldPath('best', game), v)),
+    known: (id, en, on) => (need(), F.updateDoc(pdoc(id), { known: on ? F.arrayUnion(en) : F.arrayRemove(en) })),
+  };
+
   window.cloud = api;
   A.onAuthStateChanged(auth, u => {
     api.user = u ? { uid: u.uid, name: u.displayName || '', photo: u.photoURL || '' } : null;

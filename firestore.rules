@@ -24,6 +24,21 @@ service cloud.firestore {
       allow delete: if isOwner(resource.data);
     }
 
+    // פרופילים של ילדים (כוכבים, שיאים, מילים שיודעים). רק בעל החשבון רואה וכותב.
+    match /users/{uid}/profiles/{pid} {
+      function mine() { return request.auth != null && request.auth.uid == uid; }
+      function okProfile(d) {
+        return d.keys().hasOnly(['name', 'color', 'stars', 'best', 'known', 'createdAt'])
+          && d.name is string && d.name.size() > 0 && d.name.size() <= 30
+          && d.color is string && d.color.size() <= 12
+          && d.stars is int && d.stars >= 0
+          && d.best is map
+          && d.known is list && d.known.size() <= 2000;
+      }
+      allow read, delete: if mine();
+      allow create, update: if mine() && okProfile(request.resource.data);
+    }
+
     // כל השאר סגור.
     match /{document=**} {
       allow read, write: if false;

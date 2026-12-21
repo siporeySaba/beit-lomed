@@ -296,3 +296,66 @@ footer .wrap{display:flex;gap:10px 24px;flex-wrap:wrap;justify-content:space-bet
 
 #fx{position:fixed;inset:0;pointer-events:none;z-index:50}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* ---------- profile chip & picker ---------- */
+.chipb.prof{gap:8px;padding:4px 14px 4px 6px;cursor:pointer;border:0;font:inherit}
+.prof .po{width:34px;height:34px;display:grid;place-items:center}.prof .po svg{width:34px;height:auto}
+.prof .pn{font-weight:700;max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prof .ps{display:inline-flex;align-items:center;gap:4px;font-weight:800}.prof .ps [data-star] svg,.prof .ps svg{width:20px;height:20px}
+@media(max-width:520px){.prof .pn{display:none}}
+.modal{position:fixed;inset:0;z-index:70;background:#1a1640b3;backdrop-filter:blur(6px);display:grid;place-items:center;padding:16px;animation:fadeIn .2s}
+.modal[hidden]{display:none}
+.mbox{position:relative;background:var(--card,#fff);color:var(--ink);border-radius:28px;padding:26px 22px 20px;width:min(640px,100%);max-height:90vh;overflow:auto;box-shadow:0 30px 80px #0006;animation:popIn .35s cubic-bezier(.3,1.6,.5,1)}
+.mbox h2{text-align:center;margin:0 0 16px;font-family:Fredoka,Rubik,sans-serif;font-size:30px}
+.mx{position:absolute;top:12px;inset-inline-end:12px;width:40px;height:40px;border-radius:50%;border:0;background:#0000000f;color:inherit;font-size:18px;cursor:pointer}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px}
+.pt{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 8px;border-radius:22px;border:3px solid transparent;background:light-dark(#f4f0ff,#2a2660);color:inherit;font:inherit;cursor:pointer;transition:transform .2s}
+.pt:hover{transform:translateY(-4px) rotate(-1deg)}.pt.on{border-color:var(--purple)}
+.pt-owl{width:88px;display:block}.pt-owl svg{width:100%;height:auto}.pt-owl.big{width:130px;margin:0 auto}
+.pt b{font-size:20px}.pt small{display:inline-flex;align-items:center;gap:3px;opacity:.8}.pt small svg{width:16px;height:16px}
+.pt.add{border:3px dashed light-dark(#cfc4ff,#5a50a0);background:transparent}
+.plusc{width:88px;height:88px;border-radius:50%;display:grid;place-items:center;font-size:52px;font-weight:700;color:var(--purple);background:light-dark(#efe9ff,#2a2660)}
+.newp{display:flex;flex-direction:column;gap:10px}.newp label{font-weight:700}
+.newp input,.pef input{font:inherit;font-size:20px;padding:10px 14px;border-radius:14px;border:2px solid light-dark(#ddd5ff,#4a4490);background:light-dark(#fff,#1e1b4b);color:inherit}
+.sws{display:flex;flex-wrap:wrap;gap:8px}
+.swc{width:40px;height:40px;border-radius:50%;border:4px solid transparent;cursor:pointer;box-shadow:inset 0 -4px 0 #0002}
+.swc.on{border-color:light-dark(#22204a,#fff);transform:scale(1.12)}
+.pedit{display:flex;flex-direction:column;gap:12px}
+.per{display:flex;align-items:center;gap:12px;padding:10px;border-radius:18px;background:light-dark(#f7f4ff,#24205a)}
+.per .pt-owl{width:60px;flex:none}.pef{flex:1;display:flex;flex-direction:column;gap:8px;min-width:0}.pef input{width:100%}
+.per .swc{width:30px;height:30px}
+.btn.red{background:var(--coral);color:#fff}
+@keyframes fadeIn{from{opacity:0}}
+@keyframes popIn{from{transform:scale(.7);opacity:0}}
+
+/* ---------- celebrations ---------- */
+.praise{position:fixed;left:50%;top:38%;z-index:65;pointer-events:none;font-family:Fredoka,Rubik,sans-serif;font-weight:700;font-size:clamp(40px,9vw,78px);color:#ffc93c;-webkit-text-stroke:2.5px #22204a;paint-order:stroke fill;text-shadow:0 5px 0 #22204a,0 10px 24px #0005;white-space:nowrap;animation:praise 1.25s cubic-bezier(.3,1.6,.5,1) forwards}
+.praise.big{font-size:clamp(48px,12vw,110px);top:34%}
+@keyframes praise{0%{transform:translate(-50%,-50%) scale(.2) rotate(-14deg);opacity:0}25%{transform:translate(-50%,-50%) scale(1.15) rotate(4deg);opacity:1}45%{transform:translate(-50%,-50%) scale(1) rotate(-2deg)}80%{opacity:1;transform:translate(-50%,-58%) scale(1)}100%{opacity:0;transform:translate(-50%,-80%) scale(.9)}}
+.fly{position:fixed;left:0;top:0;width:36px;height:36px;margin:-18px 0 0 -18px;z-index:66;pointer-events:none;filter:drop-shadow(0 4px 6px #0004)}
+.fly svg{width:100%;height:100%}
+.bump{animation:bump .45s cubic-bezier(.3,1.8,.5,1)}
+@keyframes bump{40%{transform:scale(1.25)}}
+.opt.boom{animation:boom .5s cubic-bezier(.3,1.8,.5,1)!important}
+@keyframes boom{30%{transform:scale(1.12) rotate(-2deg)}60%{transform:scale(.97) rotate(1deg)}}
+.owl.dance{animation:dance .9s ease-in-out 2}
+.owl.dance .m-norm,.owl.dance .m-sad{display:none}.owl.dance .m-happy{display:inline}
+@keyframes dance{0%,100%{transform:rotate(0) translateY(0)}20%{transform:rotate(-12deg) translateY(-14px)}40%{transform:rotate(10deg)}60%{transform:rotate(-8deg) translateY(-10px)}80%{transform:rotate(6deg)}}
+.owl.dance .wing-l{animation:flapL .3s ease-in-out 6;transform-origin:50px 112px}
+.owl.dance .wing-r{animation:flapR .3s ease-in-out 6;transform-origin:150px 112px}
+@keyframes flapL{50%{transform:rotate(28deg)}}@keyframes flapR{50%{transform:rotate(-28deg)}}
+
+/* win screen */
+.panel.win{position:relative;overflow:hidden;text-align:center}
+.panel.win>*{position:relative}
+.rays{position:absolute!important;inset:-60%;z-index:0;opacity:.12;background:repeating-conic-gradient(from 0deg,#ffc93c 0 10deg,transparent 10deg 20deg);animation:spin 18s linear infinite;pointer-events:none}
+.st0 .rays{display:none}.st2 .rays{opacity:.13}
+@keyframes spin{to{transform:rotate(1turn)}}
+.wtop{display:flex;align-items:flex-end;justify-content:center;gap:6px}
+.wtop .owl-s{width:150px}
+.medal{width:96px;height:auto;animation:medal 1s cubic-bezier(.3,1.6,.5,1) .3s both;transform-origin:50% 0}
+@keyframes medal{0%{transform:translateY(-120px) rotate(-30deg);opacity:0}60%{transform:translateY(6px) rotate(10deg);opacity:1}80%{transform:rotate(-5deg)}100%{transform:rotate(0)}}
+.wt{font-family:Fredoka,Rubik,sans-serif;font-size:clamp(34px,7vw,54px);margin:6px 0 2px;background:linear-gradient(90deg,#ff5f6d,#ff9a2e,#7b5cff);-webkit-background-clip:text;background-clip:text;color:transparent;animation:popIn .6s cubic-bezier(.3,1.6,.5,1) .15s both}
+.newbest{display:inline-block;margin:6px auto;padding:6px 16px;border-radius:99px;background:var(--coral);color:#fff;font-weight:800;animation:wob 1s ease-in-out infinite}
+@keyframes wob{50%{transform:scale(1.1) rotate(-3deg)}}
+@media (prefers-reduced-motion:reduce){.praise,.fly,.rays,.medal,.wt,.newbest,.owl.dance,.owl.dance .wing-l,.owl.dance .wing-r{animation:none!important}}

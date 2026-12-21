@@ -24,7 +24,7 @@
    <a href="#worksheets" data-v="worksheets">דפי חזרה</a>
   </nav>
   <div class="hud">
-   <span class="chipb" id="starsChip" title="הכוכבים שלי"><span data-star></span><span id="starsN">0</span></span>
+   <button class="chipb prof" id="profBtn" type="button" title="מי משחק? (החלפת ילד/ה)"><span class="po" id="profOwl"></span><span class="pn" id="profName"></span><span class="ps"><span data-star></span><span id="starsN">0</span></span></button>
    <button class="chipb" id="muteBtn" type="button" aria-label="צלילים"></button>
   </div>
   <div id="acct" class="acct"></div>
@@ -100,6 +100,7 @@
  <div class="wrap"><span>שלומית לומדת · משחקי לימוד לכל המשפחה</span><span>ההקראה משתמשת בקול של המכשיר</span></div>
 </footer>
 <canvas id="fx" aria-hidden="true"></canvas>
+<div id="profModal" class="modal" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="pmT"><button class="mx" id="pmClose" type="button" aria-label="סגירה">✕</button><h2 id="pmT">מי משחק עכשיו?</h2><div id="pmBody"></div></div></div>
 
 <script>
 {
@@ -120,24 +121,24 @@ const hasV=l=>!!voiceFor(l);
 function say(t,lang='he-IL',rate=0.9){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=lang;const v=voiceFor(lang);if(v)u.voice=v;u.rate=rate;speechSynthesis.speak(u)}catch(e){}}
 
 /* ---------- art ---------- */
-const OWL=(cls='',cap=true)=>`<svg class="owl ${cls}" viewBox="0 0 200 232" aria-hidden="true">
+const OWL=(cls='',cap=true,col='purple')=>{const [C0,C1,C2]=(typeof OWLC!=='undefined'&&OWLC[col])||['#7b5cff','${C1}','${C2}'];return `<svg class="owl ${cls}" viewBox="0 0 200 232" aria-hidden="true">
 <ellipse cx="100" cy="224" rx="58" ry="7" fill="#0002"/>
-<path class="wing wing-l" d="M40 112c-22 22-24 62-4 84 12-8 18-42 16-80z" fill="#5a3fd6"/>
-<path class="wing wing-r" d="M160 112c22 22 24 62 4 84-12-8-18-42-16-80z" fill="#5a3fd6"/>
-<path d="M44 74 30 30l40 24zM156 74l14-44-40 24z" fill="#6a4cf0"/>
-<path d="M100 42c46 0 70 36 70 88 0 52-30 88-70 88s-70-36-70-88c0-52 24-88 70-88z" fill="#7b5cff"/>
+<path class="wing wing-l" d="M40 112c-22 22-24 62-4 84 12-8 18-42 16-80z" fill="${C1}"/>
+<path class="wing wing-r" d="M160 112c22 22 24 62 4 84-12-8-18-42-16-80z" fill="${C1}"/>
+<path d="M44 74 30 30l40 24zM156 74l14-44-40 24z" fill="${C2}"/>
+<path d="M100 42c46 0 70 36 70 88 0 52-30 88-70 88s-70-36-70-88c0-52 24-88 70-88z" fill="${C0}"/>
 <path d="M100 106c30 0 46 24 46 58 0 34-20 52-46 52s-46-18-46-52c0-34 16-58 46-58z" fill="#e2d8ff"/>
 <path d="M80 152q6 6 12 0M100 152q6 6 12 0M88 172q6 6 12 0M108 172q6 6 12 0M96 192q6 6 12 0" fill="none" stroke="#bcaaff" stroke-width="4" stroke-linecap="round"/>
 <circle cx="72" cy="98" r="28" fill="#fff" stroke="#ffc93c" stroke-width="6"/><circle cx="128" cy="98" r="28" fill="#fff" stroke="#ffc93c" stroke-width="6"/>
 <g class="m-norm"><circle cx="76" cy="100" r="13" fill="#22204a"/><circle cx="124" cy="100" r="13" fill="#22204a"/><circle cx="80" cy="95" r="4.5" fill="#fff"/><circle cx="128" cy="95" r="4.5" fill="#fff"/></g>
 <g class="m-happy" fill="none" stroke="#22204a" stroke-width="6" stroke-linecap="round"><path d="M60 104q12-16 24 0M116 104q12-16 24 0"/></g>
 <g class="m-sad"><circle cx="72" cy="106" r="12" fill="#22204a"/><circle cx="128" cy="106" r="12" fill="#22204a"/><path d="M58 128q-5 11 2 15q7-4 2-15z" fill="#5cc8ff"/></g>
-<ellipse class="lid" cx="72" cy="98" rx="30" ry="30" fill="#7b5cff"/><ellipse class="lid" cx="128" cy="98" rx="30" ry="30" fill="#7b5cff"/>
+<ellipse class="lid" cx="72" cy="98" rx="30" ry="30" fill="${C0}"/><ellipse class="lid" cx="128" cy="98" rx="30" ry="30" fill="${C0}"/>
 <path d="M91 118h18l-9 17z" fill="#ff9a2e"/>
 <circle cx="50" cy="128" r="8" fill="#ff8fb5" opacity=".7"/><circle cx="150" cy="128" r="8" fill="#ff8fb5" opacity=".7"/>
 <path d="M80 214l-8 9M86 215v11M92 214l8 9M108 214l-8 9M114 215v11M120 214l8 9" stroke="#ff9a2e" stroke-width="5" stroke-linecap="round"/>
 ${cap?'<path d="M100 10l60 22-60 22-60-22z" fill="#22204a"/><path d="M70 42v14c18 10 42 10 60 0V42" fill="#2e2b60"/><path d="M160 32v26" stroke="#ffc93c" stroke-width="4"/><circle cx="160" cy="62" r="6" fill="#ffc93c"/>':''}
-</svg>`;
+</svg>`};
 const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z" fill="#ffc93c" stroke="#e09a00" stroke-width="1.3" stroke-linejoin="round"/></svg>';
 const STAR0='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z" fill="#e6e0f5" stroke="#c9c0e6" stroke-width="1.3" stroke-linejoin="round"/></svg>';
 const FLAME='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-6 1-9z" fill="#ff7a1a"/><path d="M12 12c1 2 3 3 3 5a3 3 0 0 1-6 0c0-1.5 1-2.5 3-5z" fill="#ffd45c"/></svg>';
@@ -155,32 +156,110 @@ const ART={
 };
 
 /* ---------- rewards & effects ---------- */
-let stars=store.get('bl-stars',0),muted=store.get('bl-mute',false);
+let stars=0,muted=store.get('bl-mute',false);
 const LV=['גוזל','ינשוף קטן','ינשוף סקרן','ינשוף חכם','ינשוף גאון','פרופסור ינשוף'];
 const lvAt=l=>15*l*l;
-const level=()=>{let l=0;while(l<LV.length-1&&stars>=lvAt(l+1))l++;return l};
-function drawHud(bump){$('#starsN').textContent=stars;$('#muteBtn').innerHTML=muted?SND_OFF:SND_ON;$('#muteBtn').setAttribute('aria-pressed',String(!muted));if(bump){const c=$('#starsChip');c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')}}
-function addStars(n){if(n<=0)return;const l0=level();stars+=n;store.set('bl-stars',stars);drawHud(true);if(level()>l0)setTimeout(()=>{SFX.win();confetti(160);toast(`עליתם שלב! עכשיו אתם ${LV[level()]}`)},400)}
-const BEST=()=>store.get('bl-best',{});
+const level=(s=stars)=>{let l=0;while(l<LV.length-1&&s>=lvAt(l+1))l++;return l};
+const bumpChip=()=>{const c=$('#profBtn');if(!c)return;c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')};
+function drawHud(bump){const p=PR();$('#starsN').textContent=stars;$('#profName').textContent=p?p.name:'';$('#profOwl').innerHTML=OWL('',false,p?.color);$('#muteBtn').innerHTML=muted?SND_OFF:SND_ON;$('#muteBtn').setAttribute('aria-pressed',String(!muted));if(bump)bumpChip()}
+function addStars(n,from){if(n<=0)return;const p=PR(),l0=level();p.stars+=n;stars=p.stars;saveProf();cloudOp(c=>c.addStars(p.id,n));
+ if(from)flyStar(from,n);else drawHud(true);setTimeout(()=>drawHud(),from?900:0);
+ if(level()>l0)setTimeout(()=>{SFX.win();cannons(3);fireworks(5);praise('עליתם שלב!',true);toast(`${p.name}, עכשיו את/ה ${LV[level()]}!`);say(`כל הכבוד ${p.name}! עלית שלב`)},700)}
+const BEST=()=>PR()?.best||{};
+function setBest(g,v){const p=PR();p.best={...p.best,[g]:v};saveProf();cloudOp(c=>c.best(p.id,g,v))}
+let known=new Set();
+const setKnown=(en,v)=>{const p=PR();v?known.add(en):known.delete(en);p.known=[...known];saveProf();cloudOp(c=>c.known(p.id,en,v))};
+
 let AC;
 function tone(seq){if(muted)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const t0=AC.currentTime+.01;
  for(const [f,d,st=0,type='sine',v=.14] of seq){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t0+st);g.gain.setValueAtTime(0,t0+st);g.gain.linearRampToValueAtTime(v,t0+st+.015);g.gain.exponentialRampToValueAtTime(.001,t0+st+d);o.connect(g);g.connect(AC.destination);o.start(t0+st);o.stop(t0+st+d+.03)}}catch(e){}}
-const SFX={ok:()=>tone([[660,.14],[990,.3,.09]]),bad:()=>tone([[240,.22,0,'triangle',.16],[180,.3,.12,'triangle',.14]]),flip:()=>tone([[520,.07,0,'triangle',.08],[780,.08,.05,'triangle',.07]]),pop:()=>tone([[880,.09,0,'sine',.1]]),win:()=>tone([[523,.14],[659,.14,.11],[784,.14,.22],[1047,.45,.33]])};
+const SFX={ok:()=>tone([[660,.14],[880,.14,.08],[1320,.32,.16]]),bad:()=>tone([[240,.22,0,'triangle',.16],[180,.3,.12,'triangle',.14]]),flip:()=>tone([[520,.07,0,'triangle',.08],[780,.08,.05,'triangle',.07]]),pop:()=>tone([[880,.09,0,'sine',.1]]),
+ ding:()=>tone([[1568,.12,0,'sine',.08],[2093,.2,.06,'sine',.06]]),
+ win:()=>tone([[523,.14],[659,.14,.11],[784,.14,.22],[1047,.2,.33],[784,.1,.5],[1047,.6,.6]]),
+ streak:()=>tone([[784,.1],[988,.1,.08],[1175,.1,.16],[1568,.35,.24]])};
 const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
-let fxRun=0;
-function confetti(n=140,el){if(RM())return;const c=$('#fx'),dpr=devicePixelRatio||1,W=innerWidth,H=innerHeight;c.width=W*dpr;c.height=H*dpr;const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);
- const r=el?el.getBoundingClientRect():{left:W/2,top:H/3,width:0,height:0},ox=r.left+r.width/2,oy=r.top+r.height/2,sp=el?8:15;
- const cols=['#ffc93c','#ff5f6d','#7b5cff','#22c7a0','#2f7bff','#ff9a2e','#ff6fb5'];
- const ps=Array.from({length:n},()=>({x:ox,y:oy,vx:(Math.random()-.5)*sp*1.4,vy:-Math.random()*sp-3,s:6+Math.random()*7,c:pick(cols),r:Math.random()*6,vr:(Math.random()-.5)*.4,q:Math.random()<.55}));
- const id=++fxRun;let t=0;
- (function f(){if(id!==fxRun)return;x.clearRect(0,0,W,H);t++;let alive=0;
-  for(const p of ps){p.vy+=.32;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;if(p.y<H+20)alive++;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;if(p.q)x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);else{x.beginPath();x.arc(0,0,p.s/2.4,0,7);x.fill()}x.restore()}
-  if(alive&&t<260)requestAnimationFrame(f);else x.clearRect(0,0,W,H)})();}
-function toast(t){const d=document.createElement('div');d.className='bubble';d.style.cssText='position:fixed;top:84px;left:50%;transform:translateX(-50%);z-index:60;inset-inline-start:auto';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
-function owlMood(o,m){if(!o)return;o.classList.remove('happy','sad');void o.getBoundingClientRect();if(m)o.classList.add(m)}
+
+/* confetti engine: many emitters share one loop */
+const FX={ps:[],run:false};
+const FXC=['#ffc93c','#ff5f6d','#7b5cff','#22c7a0','#2f7bff','#ff9a2e','#ff6fb5'];
+function starPath(x,r){x.beginPath();for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,q=i%2?r*.45:r;x.lineTo(Math.cos(a)*q,Math.sin(a)*q)}x.closePath()}
+function emit(n,x0,y0,o={}){if(RM())return;for(let k=0;k<n;k++){const ang=(o.ang??-Math.PI/2)+(Math.random()-.5)*(o.spread??Math.PI*1.2),sp=(o.sp??10)*(.45+Math.random()*.75);
+ FX.ps.push({x:x0,y:y0,vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp,s:6+Math.random()*8,c:pick(FXC),r:Math.random()*6,vr:(Math.random()-.5)*.4,k:Math.random()<.22?2:Math.random()<.6?0:1,t:0})}
+ if(!FX.run)fxLoop()}
+function fxLoop(){const c=$('#fx'),x=c.getContext('2d');FX.run=true;
+ (function f(){const dpr=devicePixelRatio||1,W=innerWidth,H=innerHeight;if(c.width!==Math.round(W*dpr)||c.height!==Math.round(H*dpr)){c.width=Math.round(W*dpr);c.height=Math.round(H*dpr)}x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);
+  FX.ps=FX.ps.filter(p=>p.y<H+40&&p.t<420);
+  for(const p of FX.ps){p.t++;p.vy+=.28;p.vx*=.986;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;
+   if(p.k===0)x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);else if(p.k===1){x.beginPath();x.arc(0,0,p.s/2.4,0,7);x.fill()}else{starPath(x,p.s*.75);x.fill()}x.restore()}
+  if(FX.ps.length)requestAnimationFrame(f);else{x.clearRect(0,0,W,H);FX.run=false}})()}
+function confetti(n=140,el){const r=el?.getBoundingClientRect?.();if(r)emit(n,r.left+r.width/2,r.top+r.height/2,{sp:10,spread:Math.PI*1.7});else emit(n,innerWidth/2,innerHeight/3,{sp:15,spread:Math.PI*2})}
+function cannons(rounds=3,n=70){for(let k=0;k<rounds;k++)setTimeout(()=>{const H=innerHeight;emit(n,0,H,{ang:-Math.PI/3,spread:.6,sp:24});emit(n,innerWidth,H,{ang:-Math.PI*2/3,spread:.6,sp:24})},k*420)}
+function fireworks(n=6){for(let k=0;k<n;k++)setTimeout(()=>{emit(55,innerWidth*(.15+Math.random()*.7),innerHeight*(.12+Math.random()*.35),{spread:Math.PI*2,sp:9});SFX.ding()},k*320)}
+function flyStar(from,n=1){const t=$('#profBtn'),a=from.getBoundingClientRect(),b=t.getBoundingClientRect();if(RM()||!a.width){drawHud(true);return}
+ const x0=a.left+a.width/2,y0=a.top+a.height/2,x1=b.left+30,y1=Math.max(b.top+b.height/2,10);
+ for(let k=0;k<Math.min(n,6);k++){const s=document.createElement('span');s.className='fly';s.innerHTML=STAR;document.body.appendChild(s);
+  const an=s.animate([{transform:`translate(${x0}px,${y0}px) scale(.4) rotate(0)`},{transform:`translate(${(x0+x1)/2+(k-2)*30}px,${Math.min(y0,y1)-90}px) scale(1.8) rotate(180deg)`,offset:.45},{transform:`translate(${x1}px,${y1}px) scale(.6) rotate(360deg)`}],{duration:850+k*110,easing:'cubic-bezier(.5,0,.5,1)'});
+  an.onfinish=()=>{s.remove();SFX.ding();bumpChip()}}}
+const CHEERS=['מדהים!','גאוני!','וואו!','איזה אלוף!','כל הכבוד!','מושלם!','יש!','בול!','סחתיין!','מעולה!','אש!','חזק!'];
+function praise(t,big){if(RM()){toast(t);return}document.querySelectorAll('.praise').forEach(e=>e.remove());const d=document.createElement('div');d.className='praise'+(big?' big':'');d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1300)}
+function toast(t){const d=document.createElement('div');d.className='bubble';d.style.cssText='position:fixed;top:84px;left:50%;transform:translateX(-50%);z-index:60;inset-inline-start:auto';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2800)}
+function owlMood(o,m){if(!o)return;o.classList.remove('happy','sad','dance');void o.getBoundingClientRect();if(m)o.classList.add(m)}
+function countUp(el,to,ms=900){if(RM()){el.textContent=to;return}const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/ms);el.textContent=Math.round(to*k*(2-k));if(k<1)requestAnimationFrame(f)})(t0)}
+const MEDAL=st=>{const c=[null,['#e0915a','#b86a35'],['#d9dde6','#a3aab8'],['#ffd45c','#e0a000']][st];if(!c)return'';return `<svg class="medal" viewBox="0 0 120 150" aria-hidden="true"><path d="M30 0h22l14 50H44zM90 0H68L54 50h22z" fill="${st===3?'#ff5f6d':st===2?'#2f7bff':'#22c7a0'}"/><circle cx="60" cy="92" r="46" fill="${c[1]}"/><circle cx="60" cy="92" r="38" fill="${c[0]}"/><path d="M60 64l8 17 18 2-13 12 4 18-17-9-17 9 4-18-13-12 18-2z" fill="#fff" opacity=".9"/></svg>`};
 const mountOwls=()=>document.querySelectorAll('[data-owl]').forEach(e=>{if(!e.firstChild)e.innerHTML=OWL('',e.dataset.owl!=='logo')});
-document.querySelectorAll('[data-star]').forEach(e=>e.innerHTML=STAR);
 $('#muteBtn').onclick=()=>{muted=!muted;store.set('bl-mute',muted);drawHud();if(!muted)SFX.pop()};
+
+/* ---------- profiles: one per child, saved on the device or in the account ---------- */
+const OWLC={purple:['#7b5cff','#5a3fd6','#6a4cf0'],blue:['#3b8bff','#1f62d6','#2f76f0'],pink:['#ff6fb5','#d94a92','#f05ea6'],green:['#2fc27a','#1d9259','#27ad6b'],orange:['#ff9a2e','#d9761a','#f08a22'],red:['#ff5f6d','#d63a4a','#f04e5d'],teal:['#18b8c9','#0e8d9b','#14a3b3'],brown:['#b07a4f','#8a5a35','#9c6a42']};
+let profiles=[],curId=null,profMode='local',profUid=null;
+const PR=()=>profiles.find(p=>p.id===curId)||profiles[0];
+const newId=()=>'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const normP=p=>({id:p.id,name:String(p.name||'שחקן').slice(0,30),color:OWLC[p.color]?p.color:'purple',stars:Math.max(0,p.stars|0),best:p.best||{},known:Array.isArray(p.known)?p.known:[]});
+function localProfiles(){let a=store.get('bl-profiles',null);if(!Array.isArray(a)||!a.length){a=[{id:newId(),name:'שחקן',color:'purple',stars:store.get('bl-stars',0),best:store.get('bl-best',{}),known:store.get('bl-en-known',[]),fresh:true}];store.set('bl-profiles',a)}return a.map(p=>({...normP(p),fresh:p.fresh}))}
+function saveProf(){if(profMode==='local')store.set('bl-profiles',profiles);else store.set('bl-pcache-'+profUid,profiles)}
+function cloudOp(fn){if(profMode!=='cloud'||!window.cloud?.profiles||!window.cloud.user)return;fn(window.cloud.profiles).catch(e=>console.warn('profile sync failed',e))}
+function useProfile(id,greet){if(!profiles.length)return;curId=profiles.some(p=>p.id===id)?id:profiles[0].id;store.set(profMode==='cloud'?'bl-cur-'+profUid:'bl-cur',curId);const p=PR();stars=p.stars;known=new Set(p.known);drawHud();
+ if(greet){SFX.pop();toast(`שלום ${p.name}! בהצלחה`);say(`שלום ${p.name}`)}if(!$('#vHome').hidden)drawHome()}
+async function loadProfiles(){const c=window.cloud;
+ if(c?.user){profMode='cloud';profUid=c.user.uid;const cache=store.get('bl-pcache-'+profUid,null);if(Array.isArray(cache)&&cache.length){profiles=cache.map(normP);useProfile(store.get('bl-cur-'+profUid))}
+  try{let list=(await c.profiles.list()).map(normP);
+   if(!list.length){const loc=localProfiles().filter(p=>!p.fresh||p.stars||p.known.length||Object.keys(p.best).length);
+    const src=loc.length?loc:[{id:newId(),name:(c.user.name||'').split(' ')[0]||'שחקן',color:'purple',stars:0,best:{},known:[]}];
+    for(const p of src)await c.profiles.create(normP(p));
+    if(loc.length)store.set('bl-profiles',null);
+    list=src.map(normP)}
+   profiles=list;saveProf();useProfile(store.get('bl-cur-'+profUid));
+   if(profiles.length>1&&!sessionStorage.getItem('bl-picked'))openPicker()}
+  catch(e){console.warn('profiles load failed',e);if(!profiles.length){profMode='local';profiles=localProfiles();useProfile(store.get('bl-cur'))}}}
+ else{profMode='local';profUid=null;profiles=localProfiles();useProfile(store.get('bl-cur'))}}
+function createProfile(name,color){const p=normP({id:newId(),name,color,stars:0,best:{},known:[]});profiles.push(p);saveProf();cloudOp(c=>c.create(p));return p}
+function editProfile(id,patch){const p=profiles.find(x=>x.id===id);if(!p)return;Object.assign(p,patch);delete p.fresh;saveProf();cloudOp(c=>c.update(id,patch));drawHud()}
+function removeProfile(id){if(profiles.length<2)return;profiles=profiles.filter(p=>p.id!==id);saveProf();cloudOp(c=>c.remove(id));if(curId===id)useProfile(profiles[0].id);}
+
+/* picker dialog */
+let pmEdit=false,pmColor='blue';
+function openPicker(mode){const m=$('#profModal');m.hidden=false;document.body.style.overflow='hidden';drawPicker(mode)}
+function closePicker(){$('#profModal').hidden=true;document.body.style.overflow='';sessionStorage.setItem('bl-picked','1')}
+function drawPicker(mode){const b=$('#pmBody');const sw=sel=>`<div class="sws">${Object.keys(OWLC).map(k=>`<button type="button" class="swc${k===sel?' on':''}" data-col="${k}" style="background:${OWLC[k][0]}" aria-label="צבע ${k}"></button>`).join('')}</div>`;
+ if(mode==='new'){$('#pmT').textContent='ילד/ה חדש/ה';b.innerHTML=`<div class="newp"><div class="pt-owl big" id="pmPrev">${OWL('happy',true,pmColor)}</div><label for="pmName">איך קוראים לך?</label><input type="text" id="pmName" maxlength="30" placeholder="השם שלך" autocomplete="off"><label>איזה צבע ינשוף?</label>${sw(pmColor)}<div class="row"><button class="btn green" id="pmCreate">יצירה</button>${profiles.length?'<button class="btn alt" id="pmBack">חזרה</button>':''}</div></div>`;setTimeout(()=>$('#pmName')?.focus(),50);return}
+ $('#pmT').textContent=pmEdit?'עריכת פרופילים':'מי משחק עכשיו?';
+ if(pmEdit){b.innerHTML=`<div class="pedit">${profiles.map(p=>`<div class="per" data-id="${p.id}"><span class="pt-owl">${OWL('',false,p.color)}</span><div class="pef"><input type="text" value="${esc(p.name)}" maxlength="30" data-name aria-label="שם">${sw(p.color)}</div>${profiles.length>1?`<button class="btn alt" data-del>מחיקה</button>`:''}</div>`).join('')}</div><div class="row"><button class="btn" id="pmDone">סיום</button></div>`;return}
+ b.innerHTML=`<div class="pgrid">${profiles.map(p=>`<button class="pt${p.id===curId?' on':''}" data-p="${p.id}"><span class="pt-owl">${OWL('',true,p.color)}</span><b>${esc(p.name)}</b><small>${STAR}${p.stars} · ${LV[level(p.stars)]}</small></button>`).join('')}<button class="pt add" id="pmAdd"><span class="plusc">+</span><b>ילד/ה חדש/ה</b></button></div><div class="row"><button class="btn alt" id="pmEditBtn">עריכה</button></div>
+ ${profMode==='local'?'<p class="note" style="text-align:center">כרגע הפרופילים והכוכבים נשמרים רק במכשיר הזה. כניסה עם Google תשמור אותם בחשבון.</p>':''}`;
+}
+$('#profModal').addEventListener('click',e=>{const t=e.target;
+ if(t.id==='profModal'||t.closest('#pmClose')){if(!profiles.length)return;pmEdit=false;closePicker();return}
+ const pt=t.closest('[data-p]');if(pt){useProfile(pt.dataset.p,true);pmEdit=false;closePicker();owlMood($('#heroOwl .owl'),'happy');return}
+ if(t.closest('#pmAdd')){drawPicker('new');return}
+ if(t.closest('#pmBack')){drawPicker();return}
+ if(t.closest('#pmEditBtn')){pmEdit=true;drawPicker();return}
+ if(t.closest('#pmDone')){pmEdit=false;drawPicker();return}
+ const sw=t.closest('[data-col]');if(sw){const row=sw.closest('.per');if(row){editProfile(row.dataset.id,{color:sw.dataset.col});drawPicker()}else{pmColor=sw.dataset.col;$('#pmPrev').innerHTML=OWL('happy',true,pmColor);sw.parentNode.querySelectorAll('.swc').forEach(x=>x.classList.toggle('on',x===sw));SFX.pop()}return}
+ const del=t.closest('[data-del]');if(del){if(del.dataset.sure){removeProfile(del.closest('.per').dataset.id);drawPicker()}else{del.dataset.sure=1;del.textContent='בטוח? הכוכבים יימחקו';del.classList.add('red');del.classList.remove('alt')}return}
+ if(t.closest('#pmCreate')){const n=$('#pmName').value.trim();if(!n){$('#pmName').focus();return}const p=createProfile(n,pmColor);useProfile(p.id,true);closePicker();cannons(1,40)}});
+$('#profModal').addEventListener('change',e=>{if(e.target.matches('[data-name]')){const v=e.target.value.trim();if(v)editProfile(e.target.closest('.per').dataset.id,{name:v})}});
+$('#profModal').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='pmName')$('#pmCreate').click();if(e.key==='Escape'&&profiles.length){pmEdit=false;closePicker()}});
+$('#profBtn').onclick=()=>openPicker();
 
 /* ---------- ages & games ---------- */
 const AGES=[['all','כל הגילאים'],['gan','גן'],['ab','א׳–ב׳'],['cd','ג׳–ד׳'],['ef','ה׳–ו׳'],['zh','ז׳–ח׳']];
@@ -219,9 +298,9 @@ function quiz(el,gen,n=10){
  const pos=k=>`calc(${n>1?k/(n-1):0} * (100% - 14px))`;
  const shell=()=>{marks=[];el.innerHTML=`<div class="panel"><div class="meta"><span id="qn"></span><span id="qk"></span><span class="plus" id="qs"></span></div>
   <div class="track" id="qt"></div>
-  <div class="qwrap"><div class="owl-s">${OWL()}</div><div class="q" id="qq"></div></div>
+  <div class="qwrap"><div class="owl-s">${OWL('',true,PR()?.color)}</div><div class="q" id="qq"></div></div>
   <div class="opts" id="qo"></div><div class="fb" id="qf" aria-live="polite"></div><div id="qx"></div></div>`;next()};
- const track=()=>{el.querySelector('#qt').innerHTML=Array.from({length:n},(_,k)=>`<i class="dot ${marks[k]||''}" style="inset-inline-start:${pos(k)}"></i>`).join('')+`<span class="me-owl" style="inset-inline-start:calc(${pos(Math.min(i,n-1))} - 13px)">${OWL('',false)}</span>`};
+ const track=()=>{el.querySelector('#qt').innerHTML=Array.from({length:n},(_,k)=>`<i class="dot ${marks[k]||''}" style="inset-inline-start:${pos(k)}"></i>`).join('')+`<span class="me-owl" style="inset-inline-start:calc(${pos(Math.min(i,n-1))} - 13px)">${OWL('',false,PR()?.color)}</span>`};
  const hud=()=>{el.querySelector('#qn').textContent=`שאלה ${Math.min(i+1,n)} מתוך ${n}`;el.querySelector('#qs').innerHTML=`${STAR}${score+bonus}`;el.querySelector('#qk').innerHTML=streak>=2?`<span class="streak hot">${FLAME}${streak} ברצף</span>`:''};
  function next(){
   if(i>=n)return end();
@@ -237,21 +316,24 @@ function quiz(el,gen,n=10){
   const bs=el.querySelectorAll('.opt');bs.forEach(b=>b.disabled=true);
   const right=k===cur.a,f=el.querySelector('#qf'),o=el.querySelector('.qwrap .owl');
   bs.forEach(b=>{if(+b.dataset.k===cur.a)b.classList.add('ok');else if(+b.dataset.k===k)b.classList.add('no')});
-  if(right){score++;streak++;marks[i]='ok';addStars(1);SFX.ok();confetti(36,btn);owlMood(o,'happy');
-   let msg=pick(['כל הכבוד!','מעולה!','נכון מאוד!','יפה!','אלופים!','וואו!']);
-   if(streak%5===0){bonus+=2;addStars(2);msg=`${streak} ברצף! בונוס של 2 כוכבים`;setTimeout(()=>{SFX.win();confetti(120)},250)}
+  if(right){score++;streak++;marks[i]='ok';addStars(1,btn);SFX.ok();confetti(60+streak*12,btn);owlMood(o,streak>=3?'dance':'happy');btn.classList.add('boom');
+   let msg=pick(CHEERS);praise(msg);
+   if(streak===3)setTimeout(()=>{praise('3 ברצף! 🔥',true);SFX.streak();confetti(90)},500);
+   if(streak%5===0){bonus+=2;addStars(2);msg=`${streak} ברצף! בונוס של 2 כוכבים`;setTimeout(()=>{SFX.streak();cannons(2,50);praise(`${streak} ברצף!`,true)},450)}
    f.textContent=msg;f.className='fb good';i++;hud();track();setTimeout(next,cur.ex?1700:1000);if(cur.ex)el.querySelector('#qx').innerHTML=`<div class="ex">${cur.ex}</div>`}
   else{streak=0;marks[i]='no';SFX.bad();owlMood(o,'sad');f.textContent='כמעט! התשובה הנכונה מסומנת בירוק.';f.className='fb bad';i++;hud();track();
    el.querySelector('#qx').innerHTML=(cur.ex?`<div class="ex">${cur.ex}</div>`:'')+`<div class="row"><button class="btn" id="qnext">לשאלה הבאה</button></div>`;el.querySelector('#qnext').onclick=next;el.querySelector('#qnext').focus()}
  }
  function end(){
   const st=score>=n*.9?3:score>=n*.6?2:score>=n*.3?1:0;
-  if(curGame){const b=BEST();if(st>(b[curGame]||0)){b[curGame]=st;store.set('bl-best',b)}}
-  el.innerHTML=`<div class="panel win"><div class="owl-s">${OWL(st>=2?'happy':'')}</div><div class="stars3">${STAR.repeat(st)}${STAR0.repeat(3-st)}</div><div class="big">${score} / ${n}</div>
+  const nb=curGame&&st>(BEST()[curGame]||0);if(nb)setBest(curGame,st);const nm=PR()?.name||'';
+  el.innerHTML=`<div class="panel win st${st}"><div class="rays"></div><div class="wtop"><div class="owl-s">${OWL(st>=2?'dance':st?'happy':'',true,PR()?.color)}</div>${MEDAL(st)}</div><h2 class="wt">${st===3?'מושלם!':st===2?'כל הכבוד!':st===1?'יפה!':'ננסה שוב?'}${nm&&st?' '+esc(nm):''}</h2><div class="stars3">${STAR.repeat(st)}${STAR0.repeat(3-st)}</div>${nb?'<div class="newbest">שיא חדש!</div>':''}<div class="big"><span id="wsc">0</span> / ${n}</div>
    <div class="row" style="margin-top:4px"><span class="plus">${STAR}+${score+bonus} כוכבים</span></div>
    <p style="font-size:19px">${st===3?'מושלם! אתם אלופים.':st===2?'יפה מאוד! עוד סבב ותגיעו לשלושה כוכבים.':'כל תרגול מקדם. ננסה שוב?'}</p>
    <div class="row"><button class="btn" id="qagain">עוד סבב</button><a class="btn alt" href="#home">לכל המשחקים</a></div></div>`;
-  if(st>=2){SFX.win();confetti(st===3?220:120)}
+  countUp(el.querySelector('#wsc'),score);
+  if(st===3){SFX.win();cannons(4,80);setTimeout(()=>fireworks(6),900);say(`מושלם! כל הכבוד ${nm}`)}
+  else if(st===2){SFX.win();cannons(2,60)}else if(st===1){SFX.ok();confetti(80)}
   el.querySelector('#qagain').onclick=()=>{i=0;score=0;streak=0;bonus=0;shell()};
  }
  el.onclick=e=>{const b=e.target.closest('.opt');if(b&&!b.disabled)answer(+b.dataset.k,b)};
@@ -419,8 +501,6 @@ const BUILTIN=[{id:'b-en-5col',type:'english',title:'מילים באנגלית: 
 const pic=w=>!w.p?`<span class="hw">${esc(w.he)}</span>`:w.p[0]==='#'?`<span class="sw" style="background:${w.p}"></span>`:`<span class="pic">${w.p}</span>`;
 let enCat=store.get('bl-encat','animals'),enMode='cards',enCol=0,onlyNew=false;
 if(enCat!=='all'&&!EN.some(c=>c.id===enCat))enCat='animals';
-let known=new Set(store.get('bl-en-known',[]));
-const setKnown=(en,v)=>{v?known.add(en):known.delete(en);store.set('bl-en-known',[...known])};
 /* פותח רשימת מילים (שלי או משותפת) באזור האנגלית */
 function useEnList(l){const i=EN.findIndex(c=>c.id==='list');if(i>=0)EN.splice(i,1);EN.unshift({id:'list',n:l.title,w:l.words.map(w=>({en:w.en,he:w.he,col:w.col||0}))});enCat='list';enCol=0;onlyNew=false;enMode='list'}
 const curCat=()=>EN.find(c=>c.id===enCat)||EN[0];
@@ -476,7 +556,7 @@ function enCards(a,redraw){
   setTimeout(()=>sayEn(w.en),250);
   const flip=()=>{c.classList.toggle('flip');SFX.flip();if(c.classList.contains('flip'))say(w.he.split('/')[0],'he-IL')};
   const nextC=d=>{i=(i+d+ws.length)%ws.length;r()};
-  const mark=k=>{if(k&&!known.has(w.en))addStars(1);setKnown(w.en,k);k?SFX.ok():SFX.pop();if(k)confetti(30,c);c.style.transform='';c.classList.add(k?'gone-r':'gone-l');setTimeout(()=>nextC(1),320)};
+  const mark=k=>{if(k&&!known.has(w.en))addStars(1,c);setKnown(w.en,k);k?SFX.ok():SFX.pop();if(k){confetti(50,c);praise(pick(CHEERS))}c.style.transform='';c.classList.add(k?'gone-r':'gone-l');setTimeout(()=>nextC(1),320)};
   cardsAPI={flip,mark,nextC};
   let sx=null,dx=0,moved=false;
   const reset=()=>{c.style.transform='';sy.style.opacity=sn.style.opacity=0};
@@ -502,8 +582,8 @@ function enMatch(a){
   a.querySelector('.match').onclick=e=>{const b=e.target.closest('.mi');if(!b||b.classList.contains('done'))return;
    if(b.dataset.w!=null){a.querySelectorAll('[data-w]').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=b;sayEn(ws[+b.dataset.w].en);return}
    if(!sel){bad(b);return}
-   if(sel.dataset.w===b.dataset.p){sel.classList.remove('sel');sel.classList.add('done');b.classList.add('done');sel.disabled=b.disabled=true;SFX.ok();confetti(24,b);sel=null;
-    if(--left===0){rounds++;addStars(3);setTimeout(()=>{SFX.win();confetti(140)},250);a.querySelector('#mr').innerHTML=`<p class="fb good" style="width:100%">כל הכבוד! הכל מותאם. <span class="plus">${STAR}+3</span></p><button class="btn" id="mn">סבב חדש</button>`;a.querySelector('#mn').onclick=r}}
+   if(sel.dataset.w===b.dataset.p){sel.classList.remove('sel');sel.classList.add('done');b.classList.add('done');sel.disabled=b.disabled=true;SFX.ok();confetti(50,b);praise(pick(CHEERS));sel=null;
+    if(--left===0){rounds++;addStars(3,b);setTimeout(()=>{SFX.win();cannons(2,60);praise('הכל מותאם!',true)},250);a.querySelector('#mr').innerHTML=`<p class="fb good" style="width:100%">כל הכבוד! הכל מותאם. <span class="plus">${STAR}+3</span></p><button class="btn" id="mn">סבב חדש</button>`;a.querySelector('#mn').onclick=r}}
    else bad(b)};
  };r();
 }
@@ -518,8 +598,8 @@ function enMemory(a){
  a.innerHTML=`<div class="panel"><div class="meta"><span>מוצאים זוגות: מילה באנגלית והפירוש שלה</span><span class="plus" id="mv">מהלכים: 0</span></div><div class="mem" id="mm" style="margin-top:14px">${cards.map((c,i)=>`<button class="mc" data-i="${i}" aria-label="קלף"><span class="fa back">${OWL('',false)}</span><span class="fa front">${face(c)}</span></button>`).join('')}</div><div class="row" id="mEnd"></div></div>`;
  a.querySelector('#mm').onclick=e=>{const b=e.target.closest('.mc');if(!b||lock||b.classList.contains('open')||b.classList.contains('done'))return;const c=cards[+b.dataset.i];b.classList.add('open');SFX.flip();if(c.t==='w')sayEn(ws[c.k].en);open.push(b);
   if(open.length===2){moves++;a.querySelector('#mv').textContent='מהלכים: '+moves;const [x,y]=open.map(o=>cards[+o.dataset.i]);
-   if(x.k===y.k&&x.t!==y.t){const pair=open;open=[];setTimeout(()=>{pair.forEach(o=>{o.classList.remove('open');o.classList.add('done')});SFX.ok();confetti(26,pair[1])},350);
-    if(++found===N){const got=Math.max(2,10-Math.max(0,moves-N));addStars(got);setTimeout(()=>{SFX.win();confetti(180);a.querySelector('#mEnd').innerHTML=`<p class="fb good" style="width:100%">מצאתם את כל הזוגות ב־${moves} מהלכים! <span class="plus">${STAR}+${got}</span></p><button class="btn" id="mg">משחק חדש</button>`;a.querySelector('#mg').onclick=()=>enMemory(a)},700)}}
+   if(x.k===y.k&&x.t!==y.t){const pair=open;open=[];setTimeout(()=>{pair.forEach(o=>{o.classList.remove('open');o.classList.add('done')});SFX.ok();confetti(55,pair[1]);praise(pick(CHEERS))},350);
+    if(++found===N){const got=Math.max(2,10-Math.max(0,moves-N));addStars(got);setTimeout(()=>{SFX.win();cannons(3,70);setTimeout(()=>fireworks(4),800);praise('מצאתם הכל!',true);a.querySelector('#mEnd').innerHTML=`<p class="fb good" style="width:100%">מצאתם את כל הזוגות ב־${moves} מהלכים! <span class="plus">${STAR}+${got}</span></p><button class="btn" id="mg">משחק חדש</button>`;a.querySelector('#mg').onclick=()=>enMemory(a)},700)}}
    else{lock=true;setTimeout(()=>{SFX.pop();open.forEach(o=>o.classList.remove('open'));open=[];lock=false},1100)}}};
 }
 
@@ -558,12 +638,12 @@ function dict(el){
     <form id="dF" style="margin-top:18px"><label for="dictAns" class="hint" style="display:block;margin-bottom:6px">כתבו את המילה ששמעתם</label><input type="text" id="dictAns" class="ans" dir="rtl" lang="he" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><div class="row"><button class="btn" type="submit">בדיקה</button></div></form><div id="dR"></div></div>`;
    const inp=P.querySelector('#dictAns');P.querySelector('#dS').onclick=()=>{speak(w);inp.focus()};
    setTimeout(()=>speak(w),250);inp.focus();
-   P.querySelector('#dF').onsubmit=e=>{e.preventDefault();const t=norm(inp.value);if(!t){inp.focus();return}const ok=t===w;res.push({w,t,ok});inp.disabled=true;if(ok){SFX.ok();addStars(1);confetti(40,inp)}else SFX.bad();P.querySelector('#dF .row').hidden=true;
+   P.querySelector('#dF').onsubmit=e=>{e.preventDefault();const t=norm(inp.value);if(!t){inp.focus();return}const ok=t===w;res.push({w,t,ok});inp.disabled=true;if(ok){SFX.ok();addStars(1,inp);confetti(70,inp);praise(pick(CHEERS))}else SFX.bad();P.querySelector('#dF .row').hidden=true;
     P.querySelector('#dR').innerHTML=ok?`<p class="fb good" style="font-size:24px">נכון! כתבתם <b>${esc(w)}</b></p>`:`<div class="ex" style="text-align:start"><div class="fb bad" style="margin:0 0 6px">עוד לא מדויק</div>כתבתם: <span class="diff" style="font-size:26px">${diff(t,w)}</span><br>הכתיב הנכון: <b style="font-size:26px">${esc(w)}</b></div>`;
     P.querySelector('#dR').insertAdjacentHTML('beforeend',`<div class="row"><button class="btn" id="dN">${i+1<words.length?'למילה הבאה':'לסיכום'}</button></div>`);
     const nb=P.querySelector('#dN');nb.onclick=()=>{i++;r()};nb.focus()};
   };
-  const end=()=>{const good=res.filter(x=>x.ok).length,bad=res.filter(x=>!x.ok);if(good===res.length){SFX.win();confetti(200);addStars(3)}else if(good>=res.length*.6){SFX.win();confetti(90)}
+  const end=()=>{const good=res.filter(x=>x.ok).length,bad=res.filter(x=>!x.ok);if(good===res.length){SFX.win();cannons(4,80);setTimeout(()=>fireworks(6),900);addStars(3);praise('הכתבה מושלמת!',true);say(`הכתבה מושלמת! כל הכבוד ${PR()?.name||''}`)}else if(good>=res.length*.6){SFX.win();cannons(2,60)}
    P.innerHTML=`<div class="panel"><div class="big">${good} / ${res.length}</div><p style="text-align:center">${good===res.length?'הכתבה מושלמת!':'כל הכבוד על המאמץ. הנה מה שכדאי לתרגל:'}</p>
    <div class="scroll"><table class="res"><thead><tr><th>המילה</th><th>מה נכתב</th><th></th></tr></thead><tbody>${res.map(x=>`<tr><td><b>${esc(x.w)}</b></td><td>${esc(x.t)}</td><td class="${x.ok?'y':'n'}">${x.ok?'✓':'✗'}</td></tr>`).join('')}</tbody></table></div>
    <div class="row">${bad.length?'<button class="btn" id="dB">תרגול רק של השגויות</button>':''}<button class="btn alt" id="dA">הכתבה מההתחלה</button></div></div>`;
@@ -672,7 +752,7 @@ $('#libList').addEventListener('click',async e=>{const b=e.target.closest('[data
 function drawAcct(){const c=C(),a=$('#acct');if(c.mode!=='cloud'){a.innerHTML='';return}
  a.innerHTML=c.user?`${c.user.photo?`<img src="${esc(c.user.photo)}" alt="" referrerpolicy="no-referrer">`:''}<span>${esc(c.user.name.split(' ')[0]||'')}</span><button data-logout>יציאה</button>`:'<button data-login>כניסה עם Google</button>'}
 document.addEventListener('click',e=>{if(e.target.closest('[data-login]'))C().signIn().catch(()=>{});if(e.target.closest('[data-logout]'))C().signOut()});
-addEventListener('cloud',()=>{drawAcct();const h=location.hash.slice(1);if(h==='lists'||h==='library'||h.startsWith('list-'))route()});
+addEventListener('cloud',()=>{drawAcct();const u=window.cloud?.user?.uid||null;if(u!==profUid)loadProfiles();const h=location.hash.slice(1);if(h==='lists'||h==='library'||h.startsWith('list-'))route()});
 
 /* ---------- router ---------- */
 const RUN={count:el=>quiz(el,genCount),letters:el=>quiz(el,genLetter),plus:el=>quiz(el,genPlus),mult:el=>quiz(el,genMult),frac5:el=>quiz(el,genF5),frac7:el=>quiz(el,genF7),english,dict};
@@ -695,7 +775,7 @@ function route(){
 }
 document.addEventListener('click',e=>{const s=e.target.closest('[data-say]');if(s)say(s.dataset.say);const n=e.target.closest('[data-en]');if(n)sayEn(n.dataset.en)});
 addEventListener('hashchange',route);
-mountOwls();drawHud();
+loadProfiles();mountOwls();drawHud();
 route();
 }
 </script>
