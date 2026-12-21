@@ -1,0 +1,32 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // רשימת מילים של משפחה. פרטית, אלא אם shared == true.
+    match /lists/{listId} {
+      function signedIn() { return request.auth != null; }
+      function isOwner(d) { return signedIn() && d.owner == request.auth.uid; }
+      function valid(d) {
+        return d.keys().hasOnly(['owner', 'type', 'title', 'grade', 'words', 'shared', 'createdAt', 'updatedAt'])
+          && d.owner is string
+          && d.type in ['dict', 'english']
+          && d.title is string && d.title.size() > 0 && d.title.size() <= 80
+          && d.grade in ['gan', 'ab', 'cd', 'ef', 'zh']
+          && d.words is list && d.words.size() > 0 && d.words.size() <= 300
+          && d.shared is bool;
+      }
+
+      allow read: if resource.data.shared == true || isOwner(resource.data);
+      allow create: if isOwner(request.resource.data) && valid(request.resource.data);
+      allow update: if isOwner(resource.data)
+        && request.resource.data.owner == resource.data.owner
+        && valid(request.resource.data);
+      allow delete: if isOwner(resource.data);
+    }
+
+    // כל השאר סגור.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
