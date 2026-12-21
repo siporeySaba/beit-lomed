@@ -151,7 +151,7 @@ function ttsPanel(){let d=document.querySelector('.ttshelp');if(!d){d=document.c
 function ttsDiag(k){loadV();const m=voices.filter(v=>vl(v).startsWith(k)),ua=navigator.userAgent,br=(ua.match(/(SamsungBrowser|EdgA|Edg|Firefox|CriOS|Chrome|Version)\/[\d.]+/)||[''])[0];
  return `<details class="diag"><summary>פרטים טכניים (לשליחה אם זה לא מסתדר)</summary><div dir="ltr">voices: ${voices.length} · ${k}: ${m.length}${m.length?' — '+m.slice(0,3).map(v=>esc(v.name)+(v.localService?'':' (net)')).join(', '):''}<br>result: ${esc(ttsLast[k]||'-')}<br>${esc(br)} · ${ANDROID?'Android':IOS?'iOS':'desktop'}</div></details>`}
 function showTtsHelp(k,msg=''){const d=ttsPanel();d.innerHTML=`<button class="tx" data-ttsx aria-label="סגירה">✕</button>${msg?`<div class="tmsg bad">${msg}</div>`:''}${ttsHelpHTML(k)}<div class="row" style="margin-top:8px"><button class="btn sm" data-ttstest="${k}">🔊 בדיקת קול</button></div>${ttsDiag(k)}`}
-function ttsFail(k,why){ttsLast[k]=why;if(ttsOK[k]||ttsWarned[k])return;ttsWarned[k]=true;console.warn('tts',k,why);showTtsHelp(k)}
+function ttsFail(k,why){ttsLast[k]=why;console.warn('tts',k,why)}
 function ttsTest(k){const d=ttsPanel();d.innerHTML=`<div class="tmsg">🔊 מנסים להשמיע משפט ב${k==='en'?'אנגלית':'עברית'}...</div>`;ttsWarned[k]=true;ttsOK[k]=false;ttsLast[k]='';
  say(k==='en'?'Hello! I can speak English.':'שלום! אני יודעת לדבר עברית.',k==='en'?'en-US':'he-IL');
  setTimeout(()=>{if(ttsOK[k]){d.innerHTML='<div class="tmsg ok">הקול עובד! 🎉</div><div class="row" style="margin-top:6px"><button class="btn sm" data-ttsx>סגירה</button></div>'}else{if(!ttsLast[k])ttsLast[k]='no start';showTtsHelp(k,'עדיין לא נשמע קול.')}},3500)}
@@ -674,7 +674,6 @@ function english(el){
  el.querySelector('#enSrc').onchange=e=>{if(e.target.id==='enSel'){enCat=e.target.value;if(enCat!=='list')store.set('bl-encat',enCat);draw()}if(e.target.id==='enColSel'){enCol=+e.target.value;store.set('bl-encol',enCol);draw()}};
  el.querySelector('#enSub').onchange=e=>{if(e.target.id==='enNew'){onlyNew=e.target.checked;draw()}};
  el.querySelector('#enTabs').onclick=e=>{const b=e.target.closest('[data-m]');if(b){enMode=b.dataset.m;draw()}};
- setTimeout(()=>{if(!hasV('en')&&!ttsOK.en)el.querySelector('#enWarn').innerHTML='<div class="warn">'+ttsHelpHTML('en')+'<button class="btn sm" data-ttstest="en">בדיקת קול</button></div>'},1500);
  draw();
 }
 function enList(a,redraw){
