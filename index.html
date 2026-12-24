@@ -676,14 +676,15 @@ function english(el){
  el.querySelector('#enTabs').onclick=e=>{const b=e.target.closest('[data-m]');if(b){enMode=b.dataset.m;draw()}};
  draw();
 }
+let enHide='',enShown=new Set();
 function enList(a,redraw){
- let hide='';
+ let hide=enHide;const sh=w=>enShown.has(w.en);
  const r=()=>{const ws=enWords();a.innerHTML=`<div class="panel"><div class="seg" role="group" aria-label="בוחנים את עצמכם"><span>בוחנים את עצמכם:</span>${[['','הכל גלוי'],['he','מסתירים עברית'],['en','מסתירים אנגלית']].map(([k,n])=>`<button class="${hide===k?'on':''}" data-h="${k}">${n}</button>`).join('')}</div>
   <p class="hint" style="text-align:start">${hide?'לוחצים על שורה כדי לגלות את התשובה. ':''}לוחצים על הרמקול כדי לשמוע. הסימון ✓ אומר שכבר יודעים את המילה.</p>
-  <div class="wl">${ws.map((w,k)=>`<div class="wr${known.has(w.en)?' kn1':''}" data-k="${k}"><button class="spk" data-en="${esc(w.en)}" aria-label="השמעה של ${esc(w.en)}">${SPK}</button><span class="we${hide==='en'?' hid':''}">${esc(w.en)}</span><span class="wh${hide==='he'?' hid':''}">${esc(w.he)}</span><button class="ck" data-ck="${k}" aria-label="יודעים את המילה">✓</button></div>`).join('')}</div></div>`;
-  a.onclick=e=>{const h=e.target.closest('[data-h]');if(h){hide=h.dataset.h;r();return}
+  <div class="wl">${ws.map((w,k)=>`<div class="wr${known.has(w.en)?' kn1':''}" data-k="${k}"><button class="spk" data-en="${esc(w.en)}" aria-label="השמעה של ${esc(w.en)}">${SPK}</button><span class="we${hide==='en'&&!sh(w)?' hid':''}">${esc(w.en)}</span><span class="wh${hide==='he'&&!sh(w)?' hid':''}">${esc(w.he)}</span><button class="ck" data-ck="${k}" aria-label="יודעים את המילה">✓</button></div>`).join('')}</div></div>`;
+  a.onclick=e=>{const h=e.target.closest('[data-h]');if(h){hide=enHide=h.dataset.h;enShown.clear();r();return}
    const c=e.target.closest('[data-ck]');if(c){const w=ws[+c.dataset.ck];setKnown(w.en,!known.has(w.en));redraw();return}
-   if(e.target.closest('.spk'))return;const row=e.target.closest('.wr');if(row)row.querySelectorAll('.hid').forEach(x=>x.classList.remove('hid'))};
+   if(e.target.closest('.spk'))return;const row=e.target.closest('.wr');if(row){enShown.add(ws[+row.dataset.k].en);row.querySelectorAll('.hid').forEach(x=>x.classList.remove('hid'))}};
  };r();
 }
 let cardsAPI=null;
