@@ -7,7 +7,7 @@
 <meta name="description" content="שלומית לומדת: משחקי לימוד צבעוניים לילדים בעברית לפי גילאים. חשבון, שברים, אותיות, אנגלית עם כרטיסיות והקראה, הכתבה בעברית, וכוכבים על כל הצלחה.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=20261221b">
+<link rel="stylesheet" href="css/site.css?v=20261224b">
 </head>
 <body>
 <header class="top">
@@ -658,7 +658,7 @@ function english(el){
   <div class="enlbl">איך משחקים?</div>
   <div class="enmodes" id="enTabs"></div></div>
   <div id="enArea"></div><div class="ttsrow"><button class="linkb" data-ttstest="en">🔊 לא שומעים את ההקראה? בדיקת קול</button></div><div id="enWarn"></div>`;
- const M=[['list','דף מילים','📋','#7b5cff'],['cards','כרטיסיות','🃏','#2f7bff'],['match','התאמה','🔗','#16a889'],['listen','שמע ובחר','👂','#ef7d0a'],['read','קרא ובחר','👀','#ef4b5b'],['memory','זיכרון','🧠','#e0509b']];
+ const M=[['list','דף מילים','📋','#7b5cff'],['cards','כרטיסיות','🃏','#2f7bff'],['match','התאמה','🔗','#16a889'],['listen','שמע ובחר','👂','#ef7d0a'],['read','קרא ובחר','👀','#ef4b5b'],['memory','זיכרון','🧠','#e0509b'],['balloon','בלונים עפים','🎈','#ff5f6d'],['catch','גשם כוכבים','🌟','#5b5bd6'],['climb','טיפוס להר','⛰️','#16a889'],['exam','מבחן דמה','📝','#2f7bff']];
  const draw=()=>{
   if(enCat!=='list'&&enMode==='list')enMode='cards';
   const t=enCat==='list',hasList=EN.some(c=>c.id==='list'),cs=cols(),all=t?curCat().w.filter(x=>!enCol||x.col===enCol):[],kn=all.filter(x=>known.has(x.en)).length;
@@ -669,7 +669,7 @@ function english(el){
    <label class="tog sm"><input type="checkbox" id="enNew"${onlyNew?' checked':''}> רק מה שעוד לא יודעים</label></div>`:'';
   el.querySelector('#enTabs').innerHTML=M.filter(([k])=>t||k!=='list').map(([k,n,ic,c])=>`<button class="mode${k===enMode?' on':''}" style="--mc:${c}" data-m="${k}" aria-pressed="${k===enMode}"><span class="mic">${ic}</span><span>${n}</span></button>`).join('');
   const a=el.querySelector('#enArea');a.onclick=null;
-  ({list:enList,cards:enCards,match:enMatch,listen:enListen,read:enRead,memory:enMemory})[enMode](a,draw);
+  ({list:enList,cards:enCards,match:enMatch,listen:enListen,read:enRead,memory:enMemory,balloon:enBalloon,catch:enCatch,climb:enClimb,exam:enExam})[enMode](a,draw);
  };
  el.querySelector('#enSrc').onchange=e=>{if(e.target.id==='enSel'){enCat=e.target.value;if(enCat!=='list')store.set('bl-encat',enCat);draw()}if(e.target.id==='enColSel'){enCol=+e.target.value;store.set('bl-encol',enCol);draw()}};
  el.querySelector('#enSub').onchange=e=>{if(e.target.id==='enNew'){onlyNew=e.target.checked;draw()}};
@@ -748,6 +748,259 @@ function enMemory(a){
     if(++found===N){const got=Math.max(2,10-Math.max(0,moves-N));addStars(got);setTimeout(()=>{SFX.win();cannons(3,70);setTimeout(()=>fireworks(4),800);praise('מצאתם הכל!',true);a.querySelector('#mEnd').innerHTML=`<p class="fb good" style="width:100%">מצאתם את כל הזוגות ב־${moves} מהלכים! <span class="plus">${STAR}+${got}</span></p><button class="btn" id="mg">משחק חדש</button>`;a.querySelector('#mg').onclick=()=>enMemory(a)},700)}}
    else{lock=true;setTimeout(()=>{SFX.pop();open.forEach(o=>o.classList.remove('open'));open=[];lock=false},1100)}}};
 }
+
+/* ---------- משחקי אתגר באנגלית: בלונים עפים, גשם כוכבים, הינשופה מטפסת, מבחן דמה ---------- */
+const ARC_DEF={dir:'en',len:10,time:15,lives:3,speed:2,race:60,goal:15,xlen:20,xear:1};
+let arcCfg={...ARC_DEF,...store.get('bl-arc',{})};
+const BLC=['#ff5f6d','#2f7bff','#16b36a','#ff9a2e','#9b5cff','#ff6fb5'];
+const ASSIF='💡 הרעיון למשחק הבלונים: אסיף זולדן';
+const enAllW=()=>EN.filter(c=>c.id!=='list').flatMap(c=>c.w);
+const uniqW=ws=>{const s=new Set();return ws.filter(w=>!s.has(w.en)&&s.add(w.en))};
+const arcPool=only=>uniqW(only||enWords());
+const arcDistr=()=>{const d=uniqW(enWords());return d.length>=4?d:uniqW([...d,...enAllW()])};
+const arcDeck=(pool,len)=>{len=len||pool.length;let d=[];while(d.length<len){let s=shuf(pool);if(d.length&&s[0]===d[d.length-1]&&s.length>1)s.push(s.shift());d.push(...s)}return d.slice(0,len)};
+function arcQ(w,dir){const d=dir==='mix'?pick(['en','he','ear']):dir;
+ const others=shuf(arcDistr().filter(x=>x.en!==w.en&&x.he!==w.he)).slice(0,3);
+ return{w,d,opts:shuf([w,...others])}}
+const aLab=(x,d)=>d==='he'?`<span class="aen">${esc(x.en)}</span>`:x.p?pic(x):`<span class="ahe">${esc(x.he)}</span>`;
+const aTxt=(x,d)=>d==='he'?x.en:x.he;
+const aPrompt=q=>{const w=q.w;
+ if(q.d==='en')return`<small>מה הפירוש של</small><span class="apw"><span class="aen big">${esc(w.en)}</span><button class="say ico" data-en="${esc(w.en)}" aria-label="השמעה">${SPK}</button></span>`;
+ if(q.d==='he')return`<small>איך אומרים באנגלית?</small><span class="apw">${w.p?pic(w):''}<span class="ahe big">${esc(w.he)}</span></span>`;
+ return`<small>הקשיבו ובחרו</small><button class="say" data-en="${esc(w.en)}">${SPK}שמעו שוב</button>`};
+const aSay=q=>{if(q.d!=='he')setTimeout(()=>sayEn(q.w.en),200)};
+const hearts=(l,m)=>m?Array.from({length:m},(_,k)=>`<span class="ht${k<l?'':' off'}">${k<l?'❤️':'🤍'}</span>`).join(''):'';
+const aHud=()=>`<div class="ahud"><span class="hq" id="hQ"></span><span class="hl" id="hL"></span><span id="hK"></span><span class="plus" id="hS"></span><button class="hp" id="hP" aria-label="עצירה">⏸</button></div>`;
+const aPause=()=>`<div class="apause" id="aPs" hidden><b>עצרנו רגע</b><button class="btn" id="aRes">ממשיכים ▶</button></div>`;
+let arcKeyFn=null;
+document.addEventListener('keydown',e=>{if(arcKeyFn&&!e.target.matches('input,textarea,select'))arcKeyFn(e)});
+
+const AF={dir:['איך משחקים?',[['en','רואים אנגלית ← בוחרים עברית'],['he','רואים עברית ← בוחרים אנגלית'],['ear','רק שומעים ← בוחרים'],['mix','הכל מעורבב']]],
+ len:['כמה שאלות?',[[10,'10'],[20,'20'],[0,'כל המילים']]],
+ xlen:['כמה שאלות במבחן?',[[10,'10'],[20,'20'],[30,'30'],[0,'כל המילים']]],
+ xear:['שאלות הקשבה במבחן',[[1,'כן'],[0,'בלי הקשבה']]],
+ time:['זמן לכל שאלה',[[0,'בלי שעון'],[20,'20 שניות'],[15,'15 שניות'],[10,'10 שניות']]],
+ lives:['לבבות',[[3,'3 ❤️'],[5,'5 ❤️'],[0,'בלי לבבות']]],
+ speed:['מהירות',[[1,'🐢 לאט'],[2,'🐇 רגיל'],[3,'🚀 מהר']]],
+ race:['זמן למרוץ',[[45,'45 שניות'],[60,'דקה'],[90,'דקה וחצי'],[0,'בלי שעון']]],
+ goal:['כמה גבוה ההר?',[[10,'10 צעדים'],[15,'15 צעדים'],[20,'20 צעדים']]]};
+function arcSetup(a,g){const n=arcPool().length,cat=enCat==='all'?'כל הנושאים':curCat().n;arcKeyFn=null;
+ a.innerHTML=`<div class="panel aset" style="--gc:${g.c}"><div class="ahead"><span class="aic">${g.ic}</span><div><h3>${g.t}</h3><p>${g.desc}</p></div></div>
+ ${g.f.map(k=>`<div class="aopt"><b>${AF[k][0]}</b><div class="chips" role="group" aria-label="${AF[k][0]}">${AF[k][1].map(([v,t])=>{const on=String(arcCfg[k])===String(v);return`<button data-k="${k}" data-v="${v}" class="${on?'on':''}" aria-pressed="${on}">${t}</button>`}).join('')}</div></div>`).join('')}
+ <div class="row"><button class="btn go" id="aGo"${n<2?' disabled':''}>${g.ic} מתחילים!</button></div>
+ <p class="hint">${n<2?'צריך לפחות 2 מילים כדי לשחק. בחרו נושא אחר למעלה.':`מתרגלים ${n} מילים: ${esc(cat)}`}</p>${g.credit?`<p class="credit">${g.credit}</p>`:''}</div>`;
+ a.onclick=e=>{const b=e.target.closest('[data-k]');if(b){const k=b.dataset.k,v=b.dataset.v;arcCfg[k]=isNaN(+v)?v:+v;store.set('bl-arc',arcCfg);b.parentNode.querySelectorAll('button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',String(x===b))});SFX.pop();return}
+  if(e.target.closest('#aGo')){a.onclick=null;SFX.ding();g.run(a)}};
+}
+function arcEnd(a,g,r){
+ const f=r.total?r.right/r.total:0,st=f>=.9?3:f>=.6?2:f>=.3?1:0,key='en-'+g.id,nb=st>(BEST()[key]||0),nm=PR()?.name||'',miss=uniqW(r.miss);
+ if(nb)setBest(key,st);a.onclick=null;arcKeyFn=null;
+ a.innerHTML=`<div class="panel win st${st}"><div class="rays"></div><div class="wtop"><div class="owl-s">${OWL(st>=2?'dance':st?'happy':'',true,PR()?.color)}</div>${MEDAL(st)}</div>
+ <h2 class="wt">${r.title||(st===3?'מושלם!':st===2?'כל הכבוד!':st===1?'יפה!':'ננסה שוב?')}${nm&&st?' '+esc(nm):''}</h2><div class="stars3">${STAR.repeat(st)}${STAR0.repeat(3-st)}</div>${nb?'<div class="newbest">שיא חדש!</div>':''}
+ <div class="big">${r.big||`<span id="wsc">0</span> / ${r.total}`}</div>${r.sub?`<p style="font-size:19px">${r.sub}</p>`:''}
+ <div class="row" style="margin-top:4px"><span class="plus">${STAR}+${r.stars} כוכבים</span></div>
+ ${miss.length?`<div class="missbox"><h4>מילים שכדאי לחזור עליהן (${miss.length})</h4><div class="misses">${miss.map(w=>`<button class="mw" data-en="${esc(w.en)}" aria-label="השמעה של ${esc(w.en)}"><b>${esc(w.en)}</b><span>${esc(w.he)}</span></button>`).join('')}</div></div>`:''}
+ <div class="row">${miss.length?'<button class="btn orange" id="aMiss">🔁 חוזרים רק על הטעויות</button>':''}<button class="btn" id="aAgain">עוד סבב</button><button class="btn alt" id="aSet">⚙️ הגדרות</button></div>${g.credit?`<p class="credit">${g.credit}</p>`:''}</div>`;
+ const w=a.querySelector('#wsc');if(w)countUp(w,r.right);
+ if(st===3){SFX.win();cannons(4,80);setTimeout(()=>fireworks(6),900);say(`כל הכבוד ${nm}`)}else if(st===2){SFX.win();cannons(2,60)}else if(st===1){SFX.ok();confetti(80)}
+ a.querySelector('#aAgain').onclick=()=>g.run(a);
+ a.querySelector('#aSet').onclick=()=>arcSetup(a,g);
+ const m=a.querySelector('#aMiss');if(m)m.onclick=()=>g.run(a,miss);
+}
+/* מוסיף עצירה + כוכב + רצף לשאלה נכונה; מחזיר כמה כוכבים נוספו */
+function arcGood(streak,el){addStars(1,el);praise(pick(CHEERS));let s=1;
+ if(streak===3)setTimeout(()=>{praise('3 ברצף! 🔥',true);SFX.streak()},450);
+ if(streak%5===0){s+=2;addStars(2);setTimeout(()=>{SFX.streak();cannons(2,50);praise(`${streak} ברצף! בונוס`,true)},450)}
+ return s}
+
+/* 🎈 בלונים עפים */
+const GBAL={id:'balloon',t:'בלונים עפים',ic:'🎈',c:'#ff5f6d',desc:'בלונים עם תשובות עפים למעלה. מפוצצים את הבלון הנכון לפני שהוא בורח!',f:['dir','len','time','lives'],credit:ASSIF,run:runBalloons};
+function runBalloons(a,only){
+ const pool=arcPool(only),deck=arcDeck(pool,only?pool.length:arcCfg.len),N=deck.length,LV=only?0:arcCfg.lives,T=arcCfg.time,D=T||11;
+ let i=0,right=0,streak=0,got=0,lives=LV,miss=[],paused=false,q=null,bs=[],el=0,lock=true,last=0;
+ a.onclick=null;arcKeyFn=null;
+ a.innerHTML=`<div class="panel arc">${aHud()}<div class="atime${T?'':' off'}"><i id="aT"></i></div><div class="q aq" id="aQ"></div>
+  <div class="sky" id="sky"><span class="cl c1"></span><span class="cl c2"></span><span class="cl c3"></span>${aPause()}</div><div class="fb" id="aF" aria-live="polite"></div>
+  <p class="credit">${ASSIF}</p></div>`;
+ const sky=a.querySelector('#sky'),F=a.querySelector('#aF'),Q=a.querySelector('#aQ'),TB=a.querySelector('#aT'),PS=a.querySelector('#aPs');
+ const hud=()=>{a.querySelector('#hQ').textContent=`שאלה ${Math.min(i+1,N)} / ${N}`;a.querySelector('#hL').innerHTML=hearts(lives,LV);a.querySelector('#hK').innerHTML=streak>=2?`<span class="streak hot">${FLAME}${streak}</span>`:'';a.querySelector('#hS').innerHTML=`${STAR}${got}`};
+ function next(){bs.forEach(b=>b.el.remove());bs=[];
+  if(i>=N||(LV&&lives<=0))return done();
+  q=arcQ(deck[i],arcCfg.dir);Q.innerHTML=aPrompt(q);aSay(q);F.textContent='';F.className='fb';hud();
+  const lanes=shuf([0,1,2,3]),W=sky.clientWidth;
+  bs=q.opts.map((w,k)=>{const e=document.createElement('button');e.className='bln';e.dataset.k=k;e.style.setProperty('--bc',BLC[(i+k)%BLC.length]);
+   e.innerHTML=`<span class="bb"><span class="bt">${aLab(w,q.d)}</span></span><i class="str"></i>`;e.setAttribute('aria-label',aTxt(w,q.d));sky.appendChild(e);
+   return{el:e,w,x:lanes[k]*(W/4)+(W/4-e.offsetWidth)/2,off:k*.07+Math.random()*.07,ph:Math.random()*6,h:e.offsetHeight,y:sky.clientHeight+40}});
+  el=0;lock=false;
+ }
+ function loop(t){if(!sky.isConnected)return;const dt=Math.min(.25,(t-(last||t))/1000);last=t;
+  if(!paused){
+   if(!lock){el+=dt;if(T){TB.style.width=Math.max(0,100*(1-el/T))+'%';if(el>=T)timeout()}}
+   const H=sky.clientHeight;
+   for(const b of bs){if(b.gone)continue;
+    if(b.drop)b.y+=520*dt;else if(b.fly)b.y-=760*dt;else if(!lock){let p=el/D-b.off;if(!T&&p>1.08)p=(p%1.08);b.y=H+6-(H+b.h+12)*p}
+    b.el.style.transform=`translate(${b.x+Math.sin(el*1.7+b.ph)*10}px,${b.y}px)`}}
+  requestAnimationFrame(loop)}
+ function hit(b){if(lock||paused||!b)return;lock=true;
+  if(b.w===q.w){right++;streak++;b.gone=true;b.el.classList.add('popd');SFX.pop();setTimeout(SFX.ok,70);
+   const r=b.el.getBoundingClientRect();emit(44+streak*8,r.left+r.width/2,r.top+r.height*.4,{spread:Math.PI*2,sp:9});
+   got+=arcGood(streak,b.el);F.textContent=pick(CHEERS);F.className='fb good';bs.forEach(x=>{if(x!==b)x.fly=true});i++;hud();setTimeout(next,1050)}
+  else wrong(b,'כמעט!')}
+ function wrong(b,msg){streak=0;miss.push(q.w);if(LV){lives--;const h=a.querySelector('#hL');h.classList.remove('hurt');void h.offsetWidth;h.classList.add('hurt')}SFX.bad();
+  if(b){b.drop=true;b.el.classList.add('flop')}
+  const c=bs.find(x=>x.w===q.w);if(c)c.el.classList.add('right');
+  F.innerHTML=`${msg} <span class="ans"><b>${esc(q.w.en)}</b> = ${esc(q.w.he)}</span>`;F.className='fb bad';
+  i++;hud();setTimeout(()=>bs.forEach(x=>{if(x!==b)x.fly=true}),1300);setTimeout(next,1900)}
+ function timeout(){lock=true;wrong(null,'נגמר הזמן!')}
+ function done(){const out=LV&&lives<=0;
+  arcEnd(a,GBAL,{right,total:i,miss,stars:got,title:out?'נגמרו הלבבות!':null,sub:out?`הגעתם עד שאלה ${i} מתוך ${N}. עוד סבב?`:null})}
+ sky.addEventListener('pointerdown',e=>{const be=e.target.closest('.bln');if(!be)return;e.preventDefault();hit(bs[+be.dataset.k])});
+ sky.addEventListener('click',e=>{const be=e.target.closest('.bln');if(be&&e.detail===0)hit(bs[+be.dataset.k])});
+ const pz=v=>{paused=v;PS.hidden=!v;a.querySelector('#hP').textContent=v?'▶':'⏸'};
+ a.querySelector('#hP').onclick=()=>pz(!paused);a.querySelector('#aRes').onclick=()=>pz(false);
+ next();requestAnimationFrame(loop);
+}
+
+/* 🌠 גשם כוכבים: תופסים עם הסל */
+const GCAT={id:'catch',t:'גשם כוכבים',ic:'🌟',c:'#5b5bd6',desc:'כוכבים עם מילים נופלים מהשמיים. מזיזים את הינשופה עם הסל ותופסים רק את הכוכב הנכון!',f:['dir','len','speed','lives'],run:runCatch};
+function runCatch(a,only){
+ const pool=arcPool(only),deck=arcDeck(pool,only?pool.length:arcCfg.len),N=deck.length,LV=only?0:arcCfg.lives,V=[0,.1,.15,.22][arcCfg.speed]||.15;
+ let i=0,right=0,streak=0,got=0,lives=LV,miss=[],paused=false,q=null,its=[],lane=1,lock=true,last=0,drag=false;
+ a.onclick=null;
+ a.innerHTML=`<div class="panel arc">${aHud()}<div class="q aq" id="aQ"></div>
+  <div class="space" id="spc"><i class="ln l1"></i><i class="ln l2"></i><i class="ln l3"></i><div class="bask" id="bk"><span class="bo">${OWL('',false,PR()?.color)}</span><span class="basket"></span></div>${aPause()}</div>
+  <div class="fb" id="aF" aria-live="polite"></div><p class="hint">מזיזים את הסל: נוגעים במסלול, גוררים, או חיצים במקלדת ⬅️ ➡️</p></div>`;
+ const S=a.querySelector('#spc'),F=a.querySelector('#aF'),Q=a.querySelector('#aQ'),bk=a.querySelector('#bk'),PS=a.querySelector('#aPs');
+ const LW=()=>S.clientWidth/4,lx=(l,w)=>l*LW()+(LW()-w)/2;
+ const setLane=l=>{if(paused)return;lane=Math.max(0,Math.min(3,l));bk.style.transform=`translateX(${lx(lane,bk.offsetWidth)}px)`};
+ const hud=()=>{a.querySelector('#hQ').textContent=`שאלה ${Math.min(i+1,N)} / ${N}`;a.querySelector('#hL').innerHTML=hearts(lives,LV);a.querySelector('#hK').innerHTML=streak>=2?`<span class="streak hot">${FLAME}${streak}</span>`:'';a.querySelector('#hS').innerHTML=`${STAR}${got}`};
+ function next(){its.forEach(x=>x.el.remove());its=[];
+  if(i>=N||(LV&&lives<=0))return done();
+  q=arcQ(deck[i],arcCfg.dir);Q.innerHTML=aPrompt(q);aSay(q);F.textContent='';F.className='fb';hud();
+  const lanes=shuf([0,1,2,3]),ord=shuf(q.opts.map((_,k)=>k)),H=S.clientHeight;
+  its=q.opts.map((w,k)=>{const e=document.createElement('div');e.className='met';e.innerHTML=`<span class="mt">${aLab(w,q.d)}</span>`;S.insertBefore(e,bk);
+   const h=e.offsetHeight;return{el:e,w,lane:lanes[k],h,y:-h-ord[k]*H*.24}});
+  lock=false}
+ function loop(t){if(!S.isConnected){arcKeyFn=null;return}const dt=Math.min(.25,(t-(last||t))/1000);last=t;
+  if(!paused&&!lock){const H=S.clientHeight,top=H-bk.offsetHeight*.72;
+   for(const it of its){if(it.out)continue;it.y+=V*H*dt;
+    if(it.lane===lane&&it.y+it.h>=top&&it.y+it.h<top+40){catchIt(it);break}
+    if(it.y>H){it.out=true;if(it.w===q.w){lock=true;wrong(null,'הכוכב הנכון נפל!')}}}}
+  for(const it of its)it.el.style.transform=`translate(${lx(it.lane,it.el.offsetWidth)}px,${it.y}px)`;
+  requestAnimationFrame(loop)}
+ function catchIt(it){lock=true;bk.classList.remove('gulp');void bk.offsetWidth;bk.classList.add('gulp');
+  if(it.w===q.w){right++;streak++;it.el.classList.add('got');SFX.ok();const r=it.el.getBoundingClientRect();emit(50+streak*8,r.left+r.width/2,r.top+r.height/2,{spread:Math.PI*2,sp:9});
+   got+=arcGood(streak,bk);F.textContent=pick(CHEERS);F.className='fb good';its.forEach(x=>{if(x!==it)x.el.classList.add('fade')});i++;hud();setTimeout(next,1000)}
+  else{it.el.classList.add('bad');wrong(it,'אופס, זה לא הכוכב הנכון!')}}
+ function wrong(it,msg){streak=0;miss.push(q.w);if(LV){lives--;const h=a.querySelector('#hL');h.classList.remove('hurt');void h.offsetWidth;h.classList.add('hurt')}SFX.bad();
+  const c=its.find(x=>x.w===q.w);if(c){c.el.classList.add('right');if(c.y>S.clientHeight-c.h-bk.offsetHeight)c.y=S.clientHeight*.35}
+  its.forEach(x=>{if(x!==c&&x!==it)x.el.classList.add('fade')});
+  F.innerHTML=`${msg} <span class="ans"><b>${esc(q.w.en)}</b> = ${esc(q.w.he)}</span>`;F.className='fb bad';i++;hud();setTimeout(next,2000)}
+ function done(){const out=LV&&lives<=0;arcKeyFn=null;
+  arcEnd(a,GCAT,{right,total:i,miss,stars:got,title:out?'נגמרו הלבבות!':null,sub:out?`הגעתם עד שאלה ${i} מתוך ${N}. עוד סבב?`:null})}
+ const laneAt=e=>{const r=S.getBoundingClientRect();return Math.floor((e.clientX-r.left)/(r.width/4))};
+ S.onpointerdown=e=>{if(e.target.closest('.apause'))return;drag=true;setLane(laneAt(e));try{S.setPointerCapture(e.pointerId)}catch(_){}};
+ S.onpointermove=e=>{if(drag)setLane(laneAt(e))};S.onpointerup=S.onpointercancel=()=>drag=false;
+ arcKeyFn=e=>{if(!S.isConnected){arcKeyFn=null;return}if(e.key==='ArrowLeft'){e.preventDefault();setLane(lane-1)}else if(e.key==='ArrowRight'){e.preventDefault();setLane(lane+1)}};
+ const pz=v=>{paused=v;PS.hidden=!v;a.querySelector('#hP').textContent=v?'▶':'⏸'};
+ a.querySelector('#hP').onclick=()=>pz(!paused);a.querySelector('#aRes').onclick=()=>pz(false);
+ setLane(1);next();requestAnimationFrame(loop);
+}
+
+/* ⛰️ הינשופה מטפסת: מרוץ נגד השעון */
+const GCLM={id:'climb',t:'הינשופה מטפסת',ic:'⛰️',c:'#16a889',desc:'כל תשובה נכונה = צעד למעלה. טעות = מחליקים צעד אחד אחורה. מגיעים לפסגה לפני שהזמן נגמר!',f:['dir','race','goal'],run:runClimb};
+function runClimb(a,only){
+ const pool=arcPool(only),G=only?Math.max(5,Math.min(arcCfg.goal,pool.length*2)):arcCfg.goal,R=arcCfg.race;
+ let step=0,left=R,right=0,streak=0,got=0,miss=[],q=null,lock=false,last=0,over=false,paused=false,deck=[],prev=null;
+ const pts=Array.from({length:G+1},(_,k)=>{const f=k/G;return[11+f*78+(k&&k<G?(k%2?3:-3):0),88-f*72]});
+ const ridge=pts.map(p=>`${p[0]},${p[1]-5}`).join(' ');
+ a.onclick=null;arcKeyFn=null;
+ a.innerHTML=`<div class="panel arc climb">${aHud()}<div class="atime${R?'':' off'}"><i id="aT"></i></div>
+  <div class="mtn" id="mtn"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon class="m0" points="0,100 0,62 14,44 26,58 40,30 52,46 70,22 84,40 100,26 100,100"/><polygon class="m1" points="0,100 0,90 ${ridge} 100,40 100,100"/><polyline class="trail" points="${pts.map(p=>p.join(',')).join(' ')}"/></svg>
+  ${pts.map((p,k)=>`<i class="stp${k===G?' top':''}" style="left:${p[0]}%;top:${p[1]}%"></i>`).join('')}<span class="flag" style="left:${pts[G][0]}%;top:${pts[G][1]}%">🚩</span><span class="cowl" id="cowl">${OWL('',false,PR()?.color)}</span>${aPause()}</div>
+  <div class="q aq" id="aQ"></div><div class="opts" id="aO"></div><div class="fb" id="aF" aria-live="polite"></div></div>`;
+ const Q=a.querySelector('#aQ'),O=a.querySelector('#aO'),F=a.querySelector('#aF'),TB=a.querySelector('#aT'),ow=a.querySelector('#cowl'),PS=a.querySelector('#aPs');
+ const place=()=>{const p=pts[step];ow.style.left=p[0]+'%';ow.style.top=p[1]+'%'};
+ const hud=()=>{a.querySelector('#hQ').textContent=`צעד ${step} / ${G}`;a.querySelector('#hL').textContent=R?`⏱ ${Math.ceil(left)}`:'';a.querySelector('#hK').innerHTML=streak>=2?`<span class="streak hot">${FLAME}${streak}</span>`:'';a.querySelector('#hS').innerHTML=`${STAR}${got}`};
+ const draw1=()=>{if(!deck.length){deck=shuf(pool);if(deck[0]===prev&&deck.length>1)deck.push(deck.shift())}return prev=deck.shift()};
+ function next(){if(over)return;q=arcQ(draw1(),arcCfg.dir);Q.innerHTML=aPrompt(q);aSay(q);
+  O.innerHTML=q.opts.map((w,k)=>`<button class="opt" data-k="${k}">${aLab(w,q.d)}</button>`).join('');lock=false;hud()}
+ O.onclick=e=>{const b=e.target.closest('.opt');if(!b||lock||paused||over)return;lock=true;const w=q.opts[+b.dataset.k];
+  O.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(q.opts[+x.dataset.k]===q.w)x.classList.add('ok')});
+  if(w===q.w){right++;streak++;step++;place();ow.classList.remove('hop');void ow.offsetWidth;ow.classList.add('hop');SFX.ok();b.classList.add('boom');confetti(36+streak*6,ow);got+=arcGood(streak,b);F.textContent=pick(CHEERS);F.className='fb good';
+   if(step>=G)return win();hud();setTimeout(next,450)}
+  else{b.classList.add('no');streak=0;miss.push(q.w);SFX.bad();if(step>0){step--;place();ow.classList.remove('slip');void ow.offsetWidth;ow.classList.add('slip')}
+   F.innerHTML=`מחליקים צעד אחורה… <span class="ans"><b>${esc(q.w.en)}</b> = ${esc(q.w.he)}</span>`;F.className='fb bad';hud();setTimeout(next,1300)}};
+ function win(){over=true;hud();got+=5;addStars(5);SFX.win();cannons(3,70);setTimeout(()=>fireworks(5),600);praise('הגעתם לפסגה!',true);a.querySelector('.flag').classList.add('wave');
+  setTimeout(()=>arcEnd(a,GCLM,{right:step,total:G,miss,stars:got,title:'הגעתם לפסגה!',big:`${G} / ${G} צעדים`,sub:R?`בתוך ${Math.round(R-left)} שניות! נסו לנצח את הזמן בפעם הבאה.`:'מטפסים אמיתיים!'}),1800)}
+ function lose(){over=true;lock=true;O.querySelectorAll('.opt').forEach(x=>x.disabled=true);SFX.bad();praise('נגמר הזמן!',true);
+  setTimeout(()=>arcEnd(a,GCLM,{right:step,total:G,miss,stars:got,title:'נגמר הזמן!',big:`${step} / ${G} צעדים`,sub:`עוד ${G-step} צעדים לפסגה. עוד ניסיון?`}),1300)}
+ function loop(t){if(!ow.isConnected||over)return;const dt=Math.min(.25,(t-(last||t))/1000);last=t;
+  if(R&&!paused){left-=dt;TB.style.width=Math.max(0,100*left/R)+'%';const s=Math.ceil(left);if(s!==loop.s){loop.s=s;hud();if(s<=5&&s>0)SFX.pop()}if(left<=0)return lose()}
+  requestAnimationFrame(loop)}
+ const pz=v=>{paused=v;PS.hidden=!v;a.querySelector('#hP').textContent=v?'▶':'⏸'};
+ a.querySelector('#hP').onclick=()=>pz(!paused);a.querySelector('#aRes').onclick=()=>pz(false);
+ place();next();requestAnimationFrame(loop);
+}
+
+/* 📝 מבחן דמה + חזרה על הטעויות */
+const GEX={id:'exam',t:'מבחן דמה',ic:'📝',c:'#2f7bff',desc:'כמו מבחן אמיתי: שאלות מכל הסוגים, בלי רמזים באמצע. בסוף מקבלים ציון ומתרגלים בדיוק את מה שטעינו.',f:['xlen','xear'],run:runExam};
+function runExam(a,only){
+ const pool=arcPool(only),deck=arcDeck(pool,only?pool.length:(arcCfg.xlen||pool.length)),N=deck.length,types=arcCfg.xear?['en','en','he','he','ear','tf']:['en','en','he','he','tf'];
+ const qs=deck.map(w=>{const t=pick(types);if(t==='tf'){const ds=arcDistr().filter(x=>x.he!==w.he&&x.en!==w.en),tr=Math.random()<.5||!ds.length;return{t,w,tr,sh:tr?w:pick(ds)}}return{t,...arcQ(w,t)}});
+ const cor=q=>q.t==='tf'?(q.tr?0:1):q.opts.indexOf(q.w);
+ const ops=q=>q.t==='tf'?['✓ נכון','✗ לא נכון']:q.opts.map(x=>aLab(x,q.t));
+ const otx=(q,k)=>k==null?'לא ענו':q.t==='tf'?(k?'לא נכון':'נכון'):aTxt(q.opts[k],q.t);
+ const pr=q=>q.t==='tf'?`<small>נכון או לא נכון?</small><div class="tfp"><span class="aen">${esc(q.w.en)}</span><span>=</span><span class="ahe">${esc(q.sh.he)}</span></div>`:aPrompt({...q,d:q.t});
+ const nm=PR()?.name||'',today=new Date().toLocaleDateString('he-IL');
+ let cur=0,warn=false;const ans=Array(N).fill(null);
+ a.onclick=null;arcKeyFn=null;
+ const r=()=>{const q=qs[cur],n=ans.filter(x=>x!=null).length;
+  a.innerHTML=`<div class="panel exam"><div class="exhead"><b>📝 מבחן באנגלית</b><span>שם: ${nm?esc(nm):'__________'}</span><span>${today}</span></div>
+   <div class="exnav" aria-label="מעבר בין שאלות">${qs.map((_,k)=>`<button class="${k===cur?'c ':''}${ans[k]!=null?'a':''}" data-g="${k}" aria-label="שאלה ${k+1}">${k+1}</button>`).join('')}</div>
+   <div class="exq"><span class="exn">שאלה ${cur+1} מתוך ${N}</span><div class="q">${pr(q)}</div></div>
+   <div class="exo${q.t==='tf'?' tf':''}">${ops(q).map((o,k)=>`<button class="exa${ans[cur]===k?' on':''}" data-a="${k}"><span class="exl">${'אבגד'[k]}</span><span class="ext">${o}</span></button>`).join('')}</div>
+   <div class="row"><button class="btn alt" id="eP"${cur?'':' disabled'}>→ הקודמת</button>${cur<N-1?'<button class="btn alt" id="eN">הבאה ←</button>':''}<button class="btn green" id="eS">${warn?`יש ${N-n} שאלות בלי תשובה. להגיש בכל זאת?`:`הגשת המבחן (${n}/${N})`}</button></div></div>`;
+  if(q.t==='ear')setTimeout(()=>sayEn(q.w.en),200)};
+ a.onclick=e=>{const g=e.target.closest('[data-g]');if(g){cur=+g.dataset.g;warn=false;r();return}
+  const o=e.target.closest('[data-a]');if(o){ans[cur]=+o.dataset.a;warn=false;SFX.pop();a.querySelectorAll('.exa').forEach(x=>x.classList.toggle('on',x===o));
+   const nb=a.querySelector(`[data-g="${cur}"]`);if(nb)nb.classList.add('a');const sb=a.querySelector('#eS');if(sb)sb.textContent=`הגשת המבחן (${ans.filter(x=>x!=null).length}/${N})`;
+   const nx=ans.findIndex((x,k)=>x==null&&k>cur);if(nx>=0)setTimeout(()=>{if(a.querySelector('.exam')){cur=nx;r()}},380);return}
+  if(e.target.closest('#eP')&&cur){cur--;r();return}
+  if(e.target.closest('#eN')){cur++;r();return}
+  if(e.target.closest('#eS')){if(ans.some(x=>x==null)&&!warn){warn=true;r();return}grade()}};
+ function grade(){a.onclick=null;
+  const res=qs.map((q,k)=>({q,k,ok:ans[k]===cor(q)})),right=res.filter(x=>x.ok).length,g=Math.round(100*right/N),bad=res.filter(x=>!x.ok),miss=uniqW(bad.map(x=>x.q.w));
+  const st=g>=90?3:g>=70?2:g>=50?1:0,s=Math.ceil(right/2)+(g===100?5:0);addStars(s);const key='en-exam';if(st>(BEST()[key]||0))setBest(key,st);
+  const msg=g===100?'מאה! מושלם!':g>=90?'מצוין!':g>=70?'טוב מאוד!':g>=50?'עברתם! עוד קצת תרגול':'בואו נתרגל ונחזור';
+  const qtx=x=>x.q.t==='tf'?`${esc(x.q.w.en)} = ${esc(x.q.sh.he)}?`:x.q.t==='he'?esc(x.q.w.he):`${esc(x.q.w.en)}${x.q.t==='ear'?' 🔊':''}`;
+  const rtx=x=>x.q.t==='tf'?(x.q.tr?'נכון':`לא נכון (${esc(x.q.w.en)} = ${esc(x.q.w.he)})`):`${esc(x.q.w.en)} = ${esc(x.q.w.he)}`;
+  a.innerHTML=`<div class="panel win exres st${st}"><div class="rays"></div><div class="grade g${st}"><span id="gN">0</span></div><h2 class="wt">${msg}${nm&&st?' '+esc(nm):''}</h2><div class="stars3">${STAR.repeat(st)}${STAR0.repeat(3-st)}</div>
+   <p style="font-size:19px">${right} תשובות נכונות מתוך ${N}</p><div class="row" style="margin-top:4px"><span class="plus">${STAR}+${s} כוכבים</span></div>
+   ${bad.length?`<div class="extabw"><table class="res extab"><tr><th>#</th><th>השאלה</th><th>התשובה הנכונה</th><th>מה סימנתם</th></tr>${bad.map(x=>`<tr><td>${x.k+1}</td><td>${qtx(x)}</td><td class="y">${rtx(x)}</td><td class="n">${esc(otx(x.q,ans[x.k]))}</td></tr>`).join('')}</table></div>`:''}
+   <div class="row">${miss.length?'<button class="btn orange" id="eM">🔁 מתרגלים רק את הטעויות</button>':''}<button class="btn" id="eA">מבחן חדש</button><button class="btn alt" id="eSet">⚙️ הגדרות</button></div></div>`;
+  countUp(a.querySelector('#gN'),g,1200);
+  if(st===3){SFX.win();cannons(4,80);setTimeout(()=>fireworks(6),900);say(`כל הכבוד ${nm}! ציון ${g}`)}else if(st===2){SFX.win();cannons(2,60)}else{SFX.ok();confetti(80)}
+  const m=a.querySelector('#eM');if(m)m.onclick=()=>exReview(a,miss);
+  a.querySelector('#eA').onclick=()=>runExam(a);a.querySelector('#eSet').onclick=()=>arcSetup(a,GEX)}
+ r();
+}
+function exReview(a,ws){let queue=shuf(ws),done=0,got=0;const tot=ws.length;arcKeyFn=null;
+ const r=()=>{if(!queue.length)return fin();const w=queue[0],q=arcQ(w,pick(['en','he']));
+  a.innerHTML=`<div class="panel"><div class="meta"><span>חוזרים על הטעויות: נשארו ${queue.length}</span><span class="plus">${STAR}${got}</span></div><div class="rvbar"><i style="width:${done/tot*100}%"></i></div>
+   <div class="qwrap"><div class="owl-s">${OWL('',true,PR()?.color)}</div><div class="q">${aPrompt(q)}</div></div><div class="opts">${q.opts.map((o,k)=>`<button class="opt" data-k="${k}">${aLab(o,q.d)}</button>`).join('')}</div>
+   <div class="fb" id="rf" aria-live="polite"></div><p class="hint">מילה שטועים בה חוזרת לסוף התור, עד שכולן נכונות.</p></div>`;
+  aSay(q);
+  a.onclick=e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;a.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(q.opts[+x.dataset.k]===w)x.classList.add('ok')});
+   const f=a.querySelector('#rf');
+   if(q.opts[+b.dataset.k]===w){queue.shift();done++;got++;addStars(1,b);SFX.ok();confetti(60,b);b.classList.add('boom');praise(pick(CHEERS));f.className='fb good';f.textContent=pick(CHEERS);setTimeout(r,900)}
+   else{b.classList.add('no');SFX.bad();queue.push(queue.shift());f.className='fb bad';f.innerHTML=`<b>${esc(w.en)}</b> = ${esc(w.he)}. המילה תחזור שוב בהמשך.`;setTimeout(r,1900)}}};
+ const fin=()=>{a.onclick=null;SFX.win();cannons(3,70);setTimeout(()=>fireworks(4),700);praise('כל הטעויות תוקנו!',true);
+  a.innerHTML=`<div class="panel win st3"><div class="rays"></div><div class="wtop"><div class="owl-s">${OWL('dance',true,PR()?.color)}</div>${MEDAL(3)}</div><h2 class="wt">תיקנתם את כל הטעויות!</h2><p style="font-size:19px">עכשיו הזמן למבחן חוזר.</p><div class="row"><span class="plus">${STAR}+${got} כוכבים</span></div>
+   <div class="row"><button class="btn" id="eA">מבחן חוזר</button><button class="btn alt" id="eB">מבחן רק על המילים האלה</button></div></div>`;
+  a.querySelector('#eA').onclick=()=>runExam(a);a.querySelector('#eB').onclick=()=>runExam(a,ws)};
+ r()}
+const enBalloon=a=>arcSetup(a,GBAL),enCatch=a=>arcSetup(a,GCAT),enClimb=a=>arcSetup(a,GCLM),enExam=a=>arcSetup(a,GEX);
 
 /* ---------- Hebrew dictation ---------- */
 let dictList=null;
