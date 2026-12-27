@@ -609,3 +609,12 @@ body.playing .btn.go{min-height:52px;padding:10px 30px;font-size:20px}
 body.playing .ghelp .ttsrow{margin-top:8px}
 body.playing .aset .hint{margin:6px 0 0;font-size:14.5px}body.playing .aset .credit{margin-top:4px}body.playing .aset .row{margin-top:12px}
 @media (max-width:520px){body.playing .enpick .pkw{display:none}body.playing .enpick .pkc{padding:4px 10px;font-size:16px}body.playing .enpick{gap:6px;padding:6px 8px}body.playing .enpick .mic{font-size:24px}body.playing .enpick b{font-size:16px}.gbar{gap:6px}.gb{width:40px;height:40px}.gstars{padding:4px 9px;font-size:17px}}
+/* setup screens: label and chips on one line so the whole screen fits */
+body.playing .aset .ahead{padding:8px 12px;gap:10px;margin-bottom:2px}body.playing .aset .aic{font-size:34px}body.playing .aset h3{font-size:20px}body.playing .aset .ahead p{font-size:14px;line-height:1.35}
+body.playing .aopt{display:flex;align-items:center;gap:8px;margin-top:7px}body.playing .aopt>b{flex:none;width:5.2em;margin:0;font-size:14.5px;line-height:1.2}
+body.playing .aopt .chips{flex:1;min-width:0;gap:5px}body.playing .aopt .chips button{min-height:36px;padding:4px 11px;font-size:14.5px}
+body.playing .aset .row{margin-top:10px}body.playing .aset .btn.go{min-height:48px;padding:8px 28px;font-size:19px}
+body.playing .aset .hint{margin:4px 0 0;font-size:13.5px}body.playing .aset .credit{margin:2px 0 0;font-size:13px}
+@media (max-width:400px){body.playing .aopt>b{width:4.4em;font-size:13.5px}body.playing .aopt .chips button{padding:3px 9px;font-size:13.5px;min-height:34px}}
+@media (max-height:720px){body.playing .aset .ahead p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}body.playing .aopt{margin-top:5px}body.playing .aset .row{margin-top:8px}}
+@media (max-width:400px){body.playing .panel.aset{padding-inline:12px}body.playing .aopt{gap:6px}body.playing .aopt>b{width:4em}body.playing .aopt .chips{gap:4px}body.playing .aopt .chips button{padding:3px 8px}}

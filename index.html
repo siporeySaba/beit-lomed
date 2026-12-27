@@ -7,7 +7,7 @@
 <meta name="description" content="שלומית לומדת: משחקי לימוד צבעוניים לילדים בעברית לפי גילאים. חשבון, שברים, אותיות, אנגלית עם כרטיסיות והקראה, הכתבה בעברית, וכוכבים על כל הצלחה.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=20261227e">
+<link rel="stylesheet" href="css/site.css?v=20261227h">
 </head>
 <body>
 <header class="top">
@@ -785,11 +785,11 @@ const aPause=()=>`<div class="apause" id="aPs" hidden><b>עצרנו רגע</b><b
 let arcKeyFn=null;
 document.addEventListener('keydown',e=>{if(arcKeyFn&&!e.target.matches('input,textarea,select'))arcKeyFn(e)});
 
-const AF={dir:['איך משחקים?',[['en','רואים אנגלית ← בוחרים עברית'],['he','רואים עברית ← בוחרים אנגלית'],['ear','רק שומעים ← בוחרים'],['mix','הכל מעורבב']]],
+const AF={dir:['רואים ← בוחרים',[['en','אנגלית ← עברית'],['he','עברית ← אנגלית'],['ear','🔊 רק שומעים'],['mix','🔀 מעורבב']]],
  len:['כמה שאלות?',[[10,'10'],[20,'20'],[0,'כל המילים']]],
  xlen:['כמה שאלות במבחן?',[[10,'10'],[20,'20'],[30,'30'],[0,'כל המילים']]],
  xear:['שאלות הקשבה במבחן',[[1,'כן'],[0,'בלי הקשבה']]],
- time:['זמן לכל שאלה',[[0,'בלי שעון'],[20,'20 שניות'],[15,'15 שניות'],[10,'10 שניות']]],
+ time:['שניות לשאלה',[[0,'בלי שעון'],[20,'20'],[15,'15'],[10,'10']]],
  lives:['לבבות',[[3,'3 ❤️'],[5,'5 ❤️'],[0,'בלי לבבות']]],
  speed:['מהירות',[[1,'🐢 לאט'],[2,'🐇 רגיל'],[3,'🚀 מהר']]],
  race:['זמן למרוץ',[[45,'45 שניות'],[60,'דקה'],[90,'דקה וחצי'],[0,'בלי שעון']]],
