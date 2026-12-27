@@ -117,7 +117,7 @@
 <canvas id="fx" aria-hidden="true"></canvas>
 <div id="profModal" class="modal" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="pmT"><button class="mclose" id="pmClose" type="button" aria-label="סגירה">✕</button><h2 id="pmT">מי משחק עכשיו?</h2><div id="pmBody"></div></div></div>
 
-<script src="js/grammar.js?v=9"></script>
+<script src="js/grammar.js?v=10"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -364,7 +364,7 @@ setInterval(()=>{if($('#vHome').hidden||document.hidden)return;hi=(hi+1)%HELLO.l
 
 /* ---------- quiz engine ---------- */
 let curGame='';
-function quiz(el,gen,n=10){
+function quiz(el,gen,n=10,qopt={}){
  let i=0,score=0,streak=0,bonus=0,cur,marks=[];
  const pos=k=>`calc(${n>1?k/(n-1):0} * (100% - 14px))`;
  const shell=()=>{marks=[];el.innerHTML=`<div class="panel"><div class="meta"><span id="qn"></span><span id="qk"></span><span class="plus" id="qs"></span></div>
@@ -391,7 +391,9 @@ function quiz(el,gen,n=10){
    let msg=pick(CHEERS);praise(msg);
    if(streak===3)setTimeout(()=>{praise('3 ברצף! 🔥',true);SFX.streak();confetti(90)},500);
    if(streak%5===0){bonus+=2;addStars(2);msg=`${streak} ברצף! בונוס של 2 כוכבים`;setTimeout(()=>{SFX.streak();cannons(2,50);praise(`${streak} ברצף!`,true)},450)}
-   f.textContent=msg;f.className='fb good';i++;hud();track();setTimeout(next,cur.ex?1700:1000);if(cur.ex)el.querySelector('#qx').innerHTML=`<div class="ex">${cur.ex}</div>`}
+   f.textContent=msg;f.className='fb good';i++;hud();track();
+   if(qopt.stay&&cur.ex){el.querySelector('#qx').innerHTML=`<div class="ex">${cur.ex}</div><div class="row"><button class="btn" id="qnext">לשאלה הבאה</button></div>`;el.querySelector('#qnext').onclick=next}
+   else{setTimeout(next,cur.ex?1700:1000);if(cur.ex)el.querySelector('#qx').innerHTML=`<div class="ex">${cur.ex}</div>`}}
   else{streak=0;marks[i]='no';SFX.bad();owlMood(o,'sad');f.textContent='כמעט! התשובה הנכונה מסומנת בירוק.';f.className='fb bad';i++;hud();track();
    el.querySelector('#qx').innerHTML=(cur.ex?`<div class="ex">${cur.ex}</div>`:'')+`<div class="row"><button class="btn" id="qnext">לשאלה הבאה</button></div>`;el.querySelector('#qnext').onclick=next;el.querySelector('#qnext').focus()}
  }
@@ -982,7 +984,7 @@ function gram(el){let t=store.get('bl-gram','mix');const recent=[];
   gHelpSet(`<p>${cur.rule?`<b>${cur.n}${cur.page?' · ספר עמוד '+cur.page:''}</b><br>${cur.rule}`:'בוחרים נושא למעלה, או מתרגלים הכל מעורבב. אחרי כל תשובה רואים את הכלל, ואפשר לשמוע את המשפט.'}</p><p><a class="btn alt" href="${GWS}" target="_blank">📝 דף עבודה: פותרים במסך או מדפיסים</a></p>`);
   el.querySelector('.gtop').onclick=e=>{const b=e.target.closest('[data-t]');if(!b||b.dataset.t===t)return;t=b.dataset.t;store.set('bl-gram',t);recent.length=0;SFX.pop();draw()};
   el.querySelector('.gtop .on')?.scrollIntoView({block:'nearest',inline:'center'});
-  t==='build'?gbuild(el.querySelector('#gq')):quiz(el.querySelector('#gq'),gen)};
+  t==='build'?gbuild(el.querySelector('#gq')):quiz(el.querySelector('#gq'),gen,10,{stay:true})};
  draw()}
 /* ✍️ בונים משפט: לוחצים על המילים לפי הסדר (יש מילה אחת מיותרת) */
 function gbuild(el){const N=8,recent=[];let i=0,score=0,got=0,streak=0,tries=0,cur,ans=[],lock=false;
@@ -993,7 +995,7 @@ function gbuild(el){const N=8,recent=[];let i=0,score=0,got=0,streak=0,tries=0,c
  const $b=q=>el.querySelector(q);
  const hud=()=>{$b('#bn').textContent=`משפט ${Math.min(i+1,N)} מתוך ${N}`;$b('#bs').innerHTML=`${STAR}${got}`;$b('#bk').innerHTML=streak>=2?`<span class="streak hot">${FLAME}${streak} ברצף</span>`:''};
  function next(){if(i>=N)return end();let g=0;do cur=GRAM.build1();while(recent.includes(cur.s)&&g++<30);recent.push(cur.s);if(recent.length>12)recent.shift();
-  ans=[];tries=0;lock=false;$b('#bp').textContent=cur.pic;$b('#bf').textContent='';$b('#bf').className='fb';$b('#bx').innerHTML='';$b('#ba').className='bans';hud();draw()}
+  ans=[];tries=0;lock=false;$b('#bt').style.display='';$b('#bp').textContent=cur.pic;$b('#bf').textContent='';$b('#bf').className='fb';$b('#bx').innerHTML='';$b('#ba').className='bans';hud();draw()}
  function draw(){const n=cur.words.length;
   $b('#ba').innerHTML=ans.map((k,j)=>`<button class="tile in" data-j="${j}">${esc(cur.tiles[k])}</button>`).join('')+Array.from({length:Math.max(0,n-ans.length)},()=>'<span class="slot"></span>').join('')+'<span class="dot">.</span>';
   $b('#bt').innerHTML=cur.tiles.map((w,k)=>ans.includes(k)?`<span class="tile ghost">${esc(w)}</span>`:`<button class="tile" data-k="${k}">${esc(w)}</button>`).join('')}
@@ -1003,12 +1005,12 @@ function gbuild(el){const N=8,recent=[];let i=0,score=0,got=0,streak=0,tries=0,c
   else if(u){ans.splice(+u.dataset.j,1);draw()}}
  function check(){const ok=ans.map(k=>cur.tiles[k]).join(' ')===cur.words.join(' '),A=$b('#ba'),F=$b('#bf');
   if(ok){lock=true;if(!tries)score++;streak++;got++;A.classList.add('ok');addStars(1,A);SFX.ok();confetti(60+streak*10,A);
-   let msg=pick(CHEERS);if(streak%5===0){got+=2;addStars(2);msg=`${streak} ברצף! בונוס`;cannons(2,50)}praise(msg);F.textContent=msg;F.className='fb good';sayEn(cur.s);hud();
-   setTimeout(()=>{i++;next()},1900);return}
+   let msg=pick(CHEERS);if(streak%5===0){got+=2;addStars(2);msg=`${streak} ברצף! בונוס`;cannons(2,50)}praise(msg);F.textContent=msg;F.className='fb good';sayEn(cur.s);hud();$b('#bt').style.display='none';
+   $b('#bx').innerHTML=`<div class="ex"><div class="gfull" dir="ltr"><b>${esc(cur.s)}</b><button class="say ico" data-en="${esc(cur.s)}" aria-label="השמעה">${SPK}</button></div><div class="grule">${cur.ex}</div></div><div class="row"><button class="btn" id="bnext">למשפט הבא</button></div>`;return}
   streak=0;tries++;SFX.bad();A.classList.add('no');hud();
   if(tries<2){F.textContent='כמעט! בדקו את הסדר, ואם צריך is או are, have או has.';F.className='fb bad';lock=true;setTimeout(()=>{ans=[];A.classList.remove('no');lock=false;draw()},900);return}
   lock=true;F.textContent='זה המשפט הנכון:';F.className='fb bad';
-  $b('#bx').innerHTML=`<div class="ex"><div class="gfull" dir="ltr"><b>${esc(cur.s)}</b><button class="say ico" data-en="${esc(cur.s)}" aria-label="השמעה">${SPK}</button></div><div class="grule">המילה המיותרת: <b dir="ltr">${esc(cur.extra)}</b></div></div><div class="row"><button class="btn" id="bnext">למשפט הבא</button></div>`}
+  $b('#bx').innerHTML=`<div class="ex"><div class="gfull" dir="ltr"><b>${esc(cur.s)}</b><button class="say ico" data-en="${esc(cur.s)}" aria-label="השמעה">${SPK}</button></div><div class="grule">${cur.ex}</div></div><div class="row"><button class="btn" id="bnext">למשפט הבא</button></div>`}
  function end(){const st=score>=N*.9?3:score>=N*.6?2:score>=N*.3?1:0,nb=st>(BEST()['gram-build']||0);if(nb)setBest('gram-build',st);const nm=PR()?.name||'';
   el.innerHTML=`<div class="panel win st${st}"><div class="rays"></div><div class="wtop"><div class="owl-s">${OWL(st>=2?'dance':st?'happy':'',true,PR()?.color)}</div>${MEDAL(st)}</div><h2 class="wt">${st===3?'מושלם!':st===2?'כל הכבוד!':st===1?'יפה!':'ננסה שוב?'}${nm&&st?' '+esc(nm):''}</h2><div class="stars3">${STAR.repeat(st)}${STAR0.repeat(3-st)}</div>${nb?'<div class="newbest">שיא חדש!</div>':''}<div class="big"><span id="wsc">0</span> / ${N}</div>
    <div class="row" style="margin-top:4px"><span class="plus">${STAR}+${got} כוכבים</span></div><p style="font-size:19px">משפטים שנבנו נכון כבר בניסיון הראשון</p>
