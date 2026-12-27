@@ -175,19 +175,20 @@ const N=[
 ['brush','brushes','es','🖌️'],['hobby','hobbies','ies','🎨'],['person','people','irr','🧑'],
 ['box','boxes','es','📦'],['bus','buses','es','🚌'],['watch','watches','es','⌚'],['dress','dresses','es','👗'],['tomato','tomatoes','es','🍅'],['baby','babies','ies','👶'],['party','parties','ies','🎉'],['day','days','ys','☀️'],
 ['child','children','irr','🧒'],['man','men','irr','👨'],['woman','women','irr','👩'],['foot','feet','irr','🦶'],['tooth','teeth','irr','🦷'],['mouse','mice','irr','🐭'],['sheep','sheep','same','🐑'],['fish','fish','same','🐟']];
-const PL_EX={s:'ברוב המילים מוסיפים <b>s</b> בסוף.',es:'מילה שנגמרת ב־<b>s, x, sh, ch</b> או <b>o</b> מקבלת <b>es</b>.',ies:'עיצור ואחריו <b>y</b>: מורידים את ה־y ומוסיפים <b>ies</b>.',ys:'תנועה (a, e, o) ואחריה <b>y</b>: רק מוסיפים <b>s</b>.',irr:'מילה מיוחדת: את הרבים שלה זוכרים בעל פה.',same:'המילה הזאת לא משתנה ברבים: one sheep, two sheep.'};
-const IRRW={men:['mans','mens'],women:['womans','womens'],children:['childs','childrens'],feet:['foots','feets'],teeth:['tooths','teeths'],mice:['mouses','mices'],people:['persons','peoples'],sheep:['sheeps','sheepes'],fish:['fishs','fishes']};
-const plWrong=([w,p])=>shuf(uniq([...(IRRW[p]||[]),w+'s',w+'es',w.replace(/y$/,'ies')]).filter(x=>x!==p&&x!==w)).slice(0,2);
+const PL_EX={s:'ברוב המילים מוסיפים <b>s</b> בסוף.',es:'מילה שנגמרת ב־<b>s, x, sh, ch</b> או <b>o</b> מקבלת <b>es</b>.',ies:'עיצור ואחריו <b>y</b>: מורידים את ה־y ומוסיפים <b>ies</b>.',ys:'תנועה (a, e, o) ואחריה <b>y</b>: רק מוסיפים <b>s</b>.',irr:'מילה מיוחדת: את הרבים שלה זוכרים בעל פה.'};
+const SAME_HE={sheep:'שתי כבשים',fish:'שני דגים'};
+const IRRW={men:['mans','mens'],women:['womans','womens'],children:['childs','childrens'],feet:['foots','feets'],teeth:['tooths','teeths'],mice:['mouses','mices'],people:['persons','peoples'],sheep:['sheeps','sheepes'],fish:['fishs','fishis']};
+const plWrong=([w,p])=>shuf(uniq([...(IRRW[p]||[]),w+'s',w+'es',w.replace(/y$/,'ies')]).filter(x=>x!==p&&x!==w&&x!=='fishes')).slice(0,2);
 const NUMW=['zero','one','two','three','four','five','six'];
 const BIGN=['thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety','a hundred'];
 function plural(){const n=pick(Math.random()<.65?N.slice(0,17):N),[w,p,k,e]=n,r=Math.random(),num=2+Math.floor(Math.random()*4);
- const ex=L(`<b>${w} → ${p}</b>`)+`<br>${PL_EX[k]}`;
+ const ex=k==='same'?`${L(`<b>one ${w}, two ${p}</b>`)}<br>המילה ${L(w)} לא משתנה ברבים. זוכרים אותה בעל פה.`:L(`<b>${w} → ${p}</b>`)+`<br>${PL_EX[k]}`;
  if(r<.45)return Q('plural','מה הרבים של המילה?',`one ${w} → ${NUMW[num]} ${B}`,p,plWrong(n),`one ${w}, ${NUMW[num]} ${p}`,ex,e?e+' → '+e.repeat(num):'');
  if(r<.65){const bn=pick(BIGN.slice(0,15)),s=`I have ${bn} ${B}.`;return Q('plural','השלימו את המילה ברבים',s,p,uniq([w,...plWrong(n)]),s.replace(B,p),ex,e)}
  if(r<.82)return Q('plural','מה היחיד של המילה?',`${NUMW[num]} ${p} → one ${B}`,w,shuf(uniq([p,w+'s',k==='ies'?w.replace(/y$/,'ie'):'',p.replace(/s$/,'')].filter(Boolean))).filter(x=>x!==w).slice(0,2),`${NUMW[num]} ${p}, one ${w}`,ex,e);
- if(k==='same')return Q('plural','איך אומרים "שתי"?',`two ${B}`,p,[p+'s',p+'es'],`two ${p}`,ex,e);
+ if(k==='same')return Q('plural',`איך אומרים "${SAME_HE[w]}"?`,`two ${B}`,p,IRRW[p],`two ${p}`,ex,e);
  const sing=Math.random()<.5,word=sing?w:p;
- return Q('plural','יחיד או רבים?',word,sing?'יחיד':'רבים',[sing?'רבים':'יחיד'],word,`${sing?L(`<b>${w}</b>`)+' זה אחד.':L(`<b>${p}</b>`)+' זה כמה.'}<br>${PL_EX[k]}`,e?(sing?e:e+e):'');
+ return Q('plural','יחיד או רבים?',word,sing?'יחיד':'רבים',[sing?'רבים':'יחיד'],word,`${sing?L(`<b>${w}</b>`)+' זה אחד.':L(`<b>${p}</b>`)+' זה כמה.'}<br>${k==='same'?`המילה ${L(w)} נראית אותו דבר ביחיד וברבים.`:PL_EX[k]}`,e?(sing?e:e+e):'');
 }
 
 /* ---------- כינויי גוף ---------- */
