@@ -7,7 +7,7 @@
 <meta name="description" content="שלומית לומדת: משחקי לימוד צבעוניים לילדים בעברית לפי גילאים. חשבון, שברים, אותיות, אנגלית עם כרטיסיות והקראה, הכתבה בעברית, וכוכבים על כל הצלחה.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=20261224b">
+<link rel="stylesheet" href="css/site.css?v=20261227e">
 </head>
 <body>
 <header class="top">
@@ -58,12 +58,17 @@
  </section>
 </main>
 
-<main id="vPlay" class="band sec" hidden>
- <div class="play">
-  <a class="back" href="#home">→ חזרה לכל המשחקים</a>
-  <div class="phead"><span class="owl-s" data-owl="head"></span><h2 id="pTitle"></h2></div>
-  <div id="pBody"></div>
+<main id="vPlay" class="sec" hidden>
+ <div class="gbar">
+  <a class="gb" href="#home" aria-label="חזרה לכל המשחקים" title="לכל המשחקים"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.8V20h4.8v-5.5h3.4V20h4.8V9.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <h2 id="pTitle"></h2>
+  <span class="gstars" id="gStars"><span id="gStarsI"></span><b id="gStarsN">0</b></span>
+  <button class="gb" id="gHelp" type="button" aria-label="איך משחקים" aria-expanded="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M9.4 9.3a2.7 2.7 0 1 1 3.7 2.5c-.7.3-1.1.9-1.1 1.6v.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17.4" r="1.3" fill="currentColor"/></svg></button>
+  <button class="gb" id="gMute" type="button" aria-label="צלילים"></button>
+  <button class="gb" id="gFull" type="button" aria-label="מסך מלא" title="מסך מלא" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
  </div>
+ <div class="ghelp" id="gHelpT" hidden></div>
+ <div id="pBody"></div>
 </main>
 
 <main id="vLists" class="band sec" hidden>
@@ -109,7 +114,7 @@
  <div class="wrap"><span>שלומית לומדת · משחקי לימוד לכל המשפחה</span><span>ההקראה משתמשת בקול של המכשיר</span></div>
 </footer>
 <canvas id="fx" aria-hidden="true"></canvas>
-<div id="profModal" class="modal" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="pmT"><button class="mx" id="pmClose" type="button" aria-label="סגירה">✕</button><h2 id="pmT">מי משחק עכשיו?</h2><div id="pmBody"></div></div></div>
+<div id="profModal" class="modal" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="pmT"><button class="mclose" id="pmClose" type="button" aria-label="סגירה">✕</button><h2 id="pmT">מי משחק עכשיו?</h2><div id="pmBody"></div></div></div>
 
 <script>
 {
@@ -209,8 +214,9 @@ let stars=0,muted=store.get('bl-mute',false);
 const LV=['גוזל','ינשוף קטן','ינשוף סקרן','ינשוף חכם','ינשוף גאון','פרופסור ינשוף'];
 const lvAt=l=>15*l*l;
 const level=(s=stars)=>{let l=0;while(l<LV.length-1&&s>=lvAt(l+1))l++;return l};
-const bumpChip=()=>{const c=$('#profBtn');if(!c)return;c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')};
-function drawHud(bump){const p=PR();$('#starsN').textContent=stars;$('#profName').textContent=p?p.name:'';$('#profOwl').innerHTML=OWL('',false,p?.color);$('#muteBtn').innerHTML=muted?SND_OFF:SND_ON;$('#muteBtn').setAttribute('aria-pressed',String(!muted));if(bump)bumpChip()}
+const starTo=()=>document.body.classList.contains('playing')?$('#gStars'):$('#profBtn');
+const bumpChip=()=>{const c=starTo();if(!c)return;c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')};
+function drawHud(bump){const p=PR();if($('#gStarsN')){$('#gStarsN').textContent=stars;$('#gStarsI').innerHTML=STAR;$('#gMute').innerHTML=muted?SND_OFF:SND_ON;$('#gMute').setAttribute('aria-pressed',String(!muted))}$('#starsN').textContent=stars;$('#profName').textContent=p?p.name:'';$('#profOwl').innerHTML=OWL('',false,p?.color);$('#muteBtn').innerHTML=muted?SND_OFF:SND_ON;$('#muteBtn').setAttribute('aria-pressed',String(!muted));if(bump)bumpChip()}
 function addStars(n,from){if(n<=0)return;const p=PR(),l0=level();p.stars+=n;stars=p.stars;saveProf();cloudOp(c=>c.addStars(p.id,n));
  if(from)flyStar(from,n);else drawHud(true);setTimeout(()=>drawHud(),from?900:0);
  if(level()>l0)setTimeout(()=>{SFX.win();cannons(3);fireworks(5);praise('עליתם שלב!',true);toast(`${p.name}, עכשיו את/ה ${LV[level()]}!`);say(`כל הכבוד ${p.name}! עלית שלב`)},700)}
@@ -244,7 +250,7 @@ function fxLoop(){const c=$('#fx'),x=c.getContext('2d');FX.run=true;
 function confetti(n=140,el){const r=el?.getBoundingClientRect?.();if(r)emit(n,r.left+r.width/2,r.top+r.height/2,{sp:10,spread:Math.PI*1.7});else emit(n,innerWidth/2,innerHeight/3,{sp:15,spread:Math.PI*2})}
 function cannons(rounds=3,n=70){for(let k=0;k<rounds;k++)setTimeout(()=>{const H=innerHeight;emit(n,0,H,{ang:-Math.PI/3,spread:.6,sp:24});emit(n,innerWidth,H,{ang:-Math.PI*2/3,spread:.6,sp:24})},k*420)}
 function fireworks(n=6){for(let k=0;k<n;k++)setTimeout(()=>{emit(55,innerWidth*(.15+Math.random()*.7),innerHeight*(.12+Math.random()*.35),{spread:Math.PI*2,sp:9});SFX.ding()},k*320)}
-function flyStar(from,n=1){const t=$('#profBtn'),a=from.getBoundingClientRect(),b=t.getBoundingClientRect();if(RM()||!a.width){drawHud(true);return}
+function flyStar(from,n=1){const t=starTo(),a=from.getBoundingClientRect(),b=t.getBoundingClientRect();if(RM()||!a.width){drawHud(true);return}
  const x0=a.left+a.width/2,y0=a.top+a.height/2,x1=b.left+30,y1=Math.max(b.top+b.height/2,10);
  for(let k=0;k<Math.min(n,6);k++){const s=document.createElement('span');s.className='fly';s.innerHTML=STAR;document.body.appendChild(s);
   const an=s.animate([{transform:`translate(${x0}px,${y0}px) scale(.4) rotate(0)`},{transform:`translate(${(x0+x1)/2+(k-2)*30}px,${Math.min(y0,y1)-90}px) scale(1.8) rotate(180deg)`,offset:.45},{transform:`translate(${x1}px,${y1}px) scale(.6) rotate(360deg)`}],{duration:850+k*110,easing:'cubic-bezier(.5,0,.5,1)'});
@@ -256,7 +262,7 @@ function owlMood(o,m){if(!o)return;o.classList.remove('happy','sad','dance');voi
 function countUp(el,to,ms=900){if(RM()){el.textContent=to;return}const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/ms);el.textContent=Math.round(to*k*(2-k));if(k<1)requestAnimationFrame(f)})(t0)}
 const MEDAL=st=>{const c=[null,['#e0915a','#b86a35'],['#d9dde6','#a3aab8'],['#ffd45c','#e0a000']][st];if(!c)return'';return `<svg class="medal" viewBox="0 0 120 150" aria-hidden="true"><path d="M30 0h22l14 50H44zM90 0H68L54 50h22z" fill="${st===3?'#ff5f6d':st===2?'#2f7bff':'#22c7a0'}"/><circle cx="60" cy="92" r="46" fill="${c[1]}"/><circle cx="60" cy="92" r="38" fill="${c[0]}"/><path d="M60 64l8 17 18 2-13 12 4 18-17-9-17 9 4-18-13-12 18-2z" fill="#fff" opacity=".9"/></svg>`};
 const mountOwls=()=>document.querySelectorAll('[data-owl]').forEach(e=>{if(!e.firstChild)e.innerHTML=OWL('',e.dataset.owl!=='logo')});
-$('#muteBtn').onclick=()=>{muted=!muted;store.set('bl-mute',muted);drawHud();if(!muted)SFX.pop()};
+$('#muteBtn').onclick=$('#gMute').onclick=()=>{muted=!muted;store.set('bl-mute',muted);drawHud();if(!muted)SFX.pop()};
 
 /* ---------- profiles: one per child, saved on the device or in the account ---------- */
 const OWLC={purple:['#7b5cff','#5a3fd6','#6a4cf0'],blue:['#3b8bff','#1f62d6','#2f76f0'],pink:['#ff6fb5','#d94a92','#f05ea6'],green:['#2fc27a','#1d9259','#27ad6b'],orange:['#ff9a2e','#d9761a','#f08a22'],red:['#ff5f6d','#d63a4a','#f04e5d'],teal:['#18b8c9','#0e8d9b','#14a3b3'],brown:['#b07a4f','#8a5a35','#9c6a42']};
@@ -643,7 +649,7 @@ const TEST=TEST_RAW.split('\n').map(l=>{const [c,en,he]=l.split('|');return{col:
 /* רשימות מובנות שמופיעות בספרייה המשותפת לכולם */
 const BUILTIN=[{id:'b-en-5col',type:'english',title:'מילים באנגלית: 103 מילים ב־5 עמודות',grade:'cd',words:TEST,shared:true,builtin:true}];
 const pic=w=>!w.p?`<span class="hw">${esc(w.he)}</span>`:w.p[0]==='#'?`<span class="sw" style="background:${w.p}"></span>`:`<span class="pic">${w.p}</span>`;
-let enCat=store.get('bl-encat','animals'),enMode='cards',enCol=0,onlyNew=false;
+let enCat=store.get('bl-encat','animals'),enMode='cards',enCol=0,onlyNew=false,enOpen=!store.get('bl-enpicked',false);
 if(enCat!=='all'&&!EN.some(c=>c.id===enCat))enCat='animals';
 /* פותח רשימת מילים (שלי או משותפת) באזור האנגלית */
 function useEnList(l){const i=EN.findIndex(c=>c.id==='list');if(i>=0)EN.splice(i,1);EN.unshift({id:'list',n:l.title,w:l.words.map(w=>({en:w.en,he:w.he,col:w.col||0}))});enCat='list';enCol=0;onlyNew=false;enMode='list'}
@@ -655,11 +661,14 @@ function english(el){
  el.innerHTML=`<div class="enbox">
   <div class="ensrc" id="enSrc"></div>
   <div id="enSub"></div>
-  <div class="enlbl">איך משחקים?</div>
-  <div class="enmodes" id="enTabs"></div></div>
-  <div id="enArea"></div><div class="ttsrow"><button class="linkb" data-ttstest="en">🔊 לא שומעים את ההקראה? בדיקת קול</button></div><div id="enWarn"></div>`;
+  <button class="enpick" id="enPick" type="button" aria-expanded="false" aria-controls="enTabs"></button>
+  <div class="enmodes" id="enTabs" hidden></div></div>
+  <div id="enArea"></div><div id="enWarn"></div>`;
+ gHelpSet('בוחרים נושא ומשחק למעלה. לוחצים על הרמקול כדי לשמוע את המילה, ואף פעם לא צריך לכתוב באנגלית.<div class="ttsrow"><button class="linkb" data-ttstest="en">🔊 לא שומעים את ההקראה? בדיקת קול</button></div>');
  const M=[['list','דף מילים','📋','#7b5cff'],['cards','כרטיסיות','🃏','#2f7bff'],['match','התאמה','🔗','#16a889'],['listen','שמע ובחר','👂','#ef7d0a'],['read','קרא ובחר','👀','#ef4b5b'],['memory','זיכרון','🧠','#e0509b'],['balloon','בלונים עפים','🎈','#ff5f6d'],['catch','גשם כוכבים','🌟','#5b5bd6'],['climb','טיפוס להר','⛰️','#16a889'],['exam','מבחן דמה','📝','#2f7bff']];
- const draw=()=>{
+ const pkDraw=()=>{const cm=M.find(x=>x[0]===enMode)||M[1],pk=el.querySelector('#enPick'),tb=el.querySelector('#enTabs');
+  pk.style.setProperty('--mc',cm[3]);pk.innerHTML=`<span class="mic">${cm[2]}</span><span class="pkt"><small>משחקים עכשיו</small><b>${cm[1]}</b></span><span class="pkc"><span class="pkw">${enOpen?'סגירה':'החלפה'} </span>${enOpen?'▴':'▾'}</span>`;pk.setAttribute('aria-expanded',String(enOpen));tb.hidden=!enOpen};
+ const draw=()=>{pkDraw();
   if(enCat!=='list'&&enMode==='list')enMode='cards';
   const t=enCat==='list',hasList=EN.some(c=>c.id==='list'),cs=cols(),all=t?curCat().w.filter(x=>!enCol||x.col===enCol):[],kn=all.filter(x=>known.has(x.en)).length;
   const L=EN.find(c=>c.id==='list');
@@ -673,7 +682,8 @@ function english(el){
  };
  el.querySelector('#enSrc').onchange=e=>{if(e.target.id==='enSel'){enCat=e.target.value;if(enCat!=='list')store.set('bl-encat',enCat);draw()}if(e.target.id==='enColSel'){enCol=+e.target.value;store.set('bl-encol',enCol);draw()}};
  el.querySelector('#enSub').onchange=e=>{if(e.target.id==='enNew'){onlyNew=e.target.checked;draw()}};
- el.querySelector('#enTabs').onclick=e=>{const b=e.target.closest('[data-m]');if(b){enMode=b.dataset.m;draw()}};
+ el.querySelector('#enTabs').onclick=e=>{const b=e.target.closest('[data-m]');if(b){enMode=b.dataset.m;enOpen=false;store.set('bl-enpicked',true);draw()}};
+ el.querySelector('#enPick').onclick=()=>{enOpen=!enOpen;pkDraw();SFX.pop()};
  draw();
 }
 let enHide='',enShown=new Set();
@@ -1232,9 +1242,14 @@ $('#vAdmin').addEventListener('input',e=>{if(e.target.id!=='admQ')return;const q
 /* ---------- router ---------- */
 const RUN={count:el=>quiz(el,genCount),letters:el=>quiz(el,genLetter),plus:el=>quiz(el,genPlus),mult:el=>quiz(el,genMult),frac5:el=>quiz(el,genF5),frac7:el=>quiz(el,genF7),colors:el=>quiz(el,genColor),shapes:el=>quiz(el,genShape),abc:el=>quiz(el,genAbc),ennum:el=>quiz(el,genEnNum),encol:el=>quiz(el,genEnColor),enani:el=>quiz(el,genEnAni),enfood:el=>quiz(el,genEnFood),pattern:el=>quiz(el,genPattern),opp:el=>quiz(el,genOpp),clock:el=>quiz(el,genClock),pct:el=>quiz(el,genPct),eq:el=>quiz(el,genEq),english,dict};
 const INTRO={colors:'הקשיבו לשם הצבע ולחצו עליו. לחיצה על הרמקול משמיעה שוב.',shapes:'הקשיבו לשם הצורה ולחצו עליה.',enfood:'הקשיבו לשם הפרי או הירק באנגלית ולחצו על התמונה. לחיצה על הרמקול משמיעה שוב.',enani:'הקשיבו לשם החיה באנגלית ולחצו על התמונה. לחיצה על הרמקול משמיעה שוב.',encol:'הקשיבו לצבע באנגלית ולחצו עליו. לחיצה על הרמקול משמיעה שוב.',ennum:'הקשיבו למספר באנגלית ובחרו אותו. לחיצה על הרמקול משמיעה שוב.',abc:'הקשיבו לאות באנגלית ומצאו אותה. לחיצה על הרמקול משמיעה שוב.',clock:'המחוג הקצר מראה שעות, המחוג הארוך מראה דקות.',frac5:'מתרגלים שברים כמו בכיתה ה׳: לזהות, להשוות, להרחיב ולחבר.',frac7:'מתרגלים שברים כמו בכיתה ז׳: מכנה משותף, כפל, חילוק, צמצום ומספרים שליליים.',dict:'הכתבה בעברית: שומעים מילה, כותבים, ומיד יודעים אם זה נכון.'};
+function gHelpSet(t){const b=$('#gHelp'),p=$('#gHelpT');b.hidden=!t;p.hidden=true;p.innerHTML=t;b.setAttribute('aria-expanded','false')}
+$('#gHelp').onclick=()=>{const p=$('#gHelpT');p.hidden=!p.hidden;$('#gHelp').setAttribute('aria-expanded',String(!p.hidden))};
+$('#gHelpT').onclick=e=>{if(e.target.closest('button,a'))return;$('#gHelpT').hidden=true;$('#gHelp').setAttribute('aria-expanded','false')};
+if(document.documentElement.requestFullscreen){$('#gFull').hidden=false;$('#gFull').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}}
 function route(){
  const h=location.hash.slice(1)||'home';try{speechSynthesis.cancel()}catch(e){}
  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===h));
+ const playing=h.startsWith('play-')||h.startsWith('list-');document.body.classList.toggle('playing',playing);gHelpSet('');if(!playing&&document.fullscreenElement)document.exitFullscreen?.().catch(()=>{});
  $('#vHome').hidden=$('#vPlay').hidden=$('#vWs').hidden=$('#vLists').hidden=$('#vLib').hidden=$('#vAdmin').hidden=true;
  const keep=pendingOpen;pendingOpen=false;if(h==='play-dict'&&!keep)dictList=null;
  if(h.startsWith('list-')){const id=h.slice(5);$('#vPlay').hidden=false;$('#pTitle').textContent='טוען רשימה…';$('#pBody').innerHTML='';
@@ -1244,7 +1259,7 @@ function route(){
  if(h==='lists'){$('#vLists').hidden=false;drawLists()}
  else if(h==='library'){$('#vLib').hidden=false;drawLib()}
  else if(h==='admin'){$('#vAdmin').hidden=false;drawAdmin()}
- else if(h.startsWith('play-')&&RUN[h.slice(5)]&&(!hiddenG(h.slice(5))||isAdm)){const id=h.slice(5),g=GAMES.find(x=>x.id===id);curGame=id;cardsAPI=null;$('#vPlay').hidden=false;$('#pTitle').textContent=g.t;const b=$('#pBody');b.onclick=null;b.innerHTML='';if(INTRO[id])b.insertAdjacentHTML('beforeend',`<p>${INTRO[id]}</p>`);const box=document.createElement('div');b.appendChild(box);RUN[id](box)}
+ else if(h.startsWith('play-')&&RUN[h.slice(5)]&&(!hiddenG(h.slice(5))||isAdm)){const id=h.slice(5),g=GAMES.find(x=>x.id===id);curGame=id;cardsAPI=null;$('#vPlay').hidden=false;$('#pTitle').textContent=g.t;const b=$('#pBody');b.onclick=null;b.innerHTML='';gHelpSet(INTRO[id]||'');const box=document.createElement('div');b.appendChild(box);RUN[id](box)}
  else if(h==='worksheets'){$('#vWs').hidden=false;drawWs()}
  else{$('#vHome').hidden=false;drawHome()}
  scrollTo(0,0);

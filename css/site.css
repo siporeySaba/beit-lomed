@@ -307,7 +307,7 @@ footer .wrap{display:flex;gap:10px 24px;flex-wrap:wrap;justify-content:space-bet
 .modal[hidden]{display:none}
 .mbox{position:relative;background:var(--card,#fff);color:var(--ink);border-radius:28px;padding:26px 22px 20px;width:min(640px,100%);max-height:90vh;overflow:auto;box-shadow:0 30px 80px #0006;animation:popIn .35s cubic-bezier(.3,1.6,.5,1)}
 .mbox h2{text-align:center;margin:0 0 16px;font-family:Fredoka,Rubik,sans-serif;font-size:30px}
-.mx{position:absolute;top:12px;inset-inline-end:12px;width:40px;height:40px;border-radius:50%;border:0;background:#0000000f;color:inherit;font-size:18px;cursor:pointer}
+.mclose{position:absolute;top:12px;inset-inline-end:12px;width:40px;height:40px;border-radius:50%;border:0;background:#0000000f;color:inherit;font-size:18px;cursor:pointer}
 .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px}
 .pt{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 8px;border-radius:22px;border:3px solid transparent;background:light-dark(#f4f0ff,#2a2660);color:inherit;font:inherit;cursor:pointer;transition:transform .2s}
 .pt:hover{transform:translateY(-4px) rotate(-1deg)}.pt.on{border-color:var(--purple)}
@@ -540,3 +540,72 @@ i.var{font-family:Georgia,serif;font-style:italic}
 @media (max-width:560px){.exo{grid-template-columns:1fr}.aset .aic{font-size:42px}.aset h3{font-size:23px}.chips button{padding:7px 12px;font-size:15px}.bln .str{height:34px}}
 @media (prefers-reduced-motion:reduce){.aset .aic,.sky .cl{animation:none}}
 .cowl,.bask .bo{aspect-ratio:200/232}.cowl svg,.bask .bo svg{position:absolute;inset:0;height:100%}
+
+/* ---------- full-screen game mode ---------- */
+body.playing{overflow:hidden}
+body.playing .top,body.playing footer{display:none}
+body.playing #vPlay{height:100vh;height:100dvh;display:flex;flex-direction:column;padding:max(8px,env(safe-area-inset-top)) max(10px,2vw) max(8px,env(safe-area-inset-bottom));overflow:hidden}
+.gbar{display:flex;align-items:center;gap:8px;flex:none;width:100%;max-width:1000px;margin:0 auto 6px}
+.gbar h2{flex:1;min-width:0;margin:0;font-family:Fredoka,Rubik,sans-serif;font-size:clamp(20px,4.6vw,28px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gb{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;padding:0;box-shadow:0 3px 0 var(--line)}
+.gb svg{width:22px;height:22px}.gb[hidden]{display:none}
+.gb[aria-expanded="true"]{background:var(--purple);border-color:var(--purple);color:#fff}
+.gstars{flex:none;display:inline-flex;align-items:center;gap:5px;background:light-dark(#fff3cc,#3a3466);border-radius:999px;padding:5px 12px 5px 10px;font-weight:800;font-size:19px;font-family:Fredoka,Rubik,sans-serif}
+.gstars svg{width:22px;height:22px}.gstars.bump{animation:bump .4s}
+.ghelp{flex:none;width:100%;max-width:1000px;margin:0 auto 6px;background:light-dark(#efe9ff,#2c2f6e);border-radius:16px;padding:10px 14px;font-size:16.5px;cursor:pointer}
+.ghelp[hidden]{display:none}
+#pBody{flex:1 1 auto;min-height:0;width:100%;max-width:1000px;margin:0 auto;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;scrollbar-width:thin}
+#pBody>div{flex:1 0 auto;display:flex;flex-direction:column}
+body.playing .panel{margin-top:6px;padding:clamp(12px,2.4vw,24px);border-radius:24px}
+body.playing #pBody>div>.panel:first-child{margin-top:0}
+body.playing .enbox{margin-bottom:6px;padding:10px;gap:8px;flex:none}
+#enArea{flex:1 0 auto;display:flex;flex-direction:column}
+#enArea>.panel{flex:1 0 auto}
+body.playing .ttsrow{margin-top:6px;flex:none}
+.enpick{--mc:var(--blue);display:flex;align-items:center;gap:10px;width:100%;border:2px solid color-mix(in srgb,var(--mc) 45%,transparent);background:color-mix(in srgb,var(--mc) 12%,var(--card));color:var(--ink);border-radius:16px;padding:6px 12px;min-height:54px;text-align:start}
+.enpick .mic{font-size:28px;line-height:1}
+.enpick .pkt{flex:1;display:grid;line-height:1.2}.enpick small{color:var(--mute);font-size:13px;font-weight:600}.enpick b{font-size:18px}
+.enpick .pkc{flex:none;background:var(--mc);color:#fff;border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px}
+.enmodes[hidden]{display:none}
+/* arcade fields grow to fill the screen */
+body.playing .panel.arc{display:flex;flex-direction:column}
+body.playing .sky,body.playing .space{height:auto;flex:1 1 0;min-height:260px;max-height:640px}
+body.playing .mtn{height:clamp(150px,26vh,260px)}
+body.playing .arc .aq{margin:4px 0 6px}
+body.playing .arc .fb{min-height:34px;margin-top:6px}
+/* quiz: reserve room so feedback doesn't push things around */
+body.playing #qx{min-height:0}
+body.playing .q{margin:4px 0 12px}
+@media (max-height:700px){body.playing .qwrap .owl-s{width:60px}body.playing .opt{min-height:64px;font-size:24px}body.playing .q{font-size:clamp(22px,3.2vw,28px)}}
+/* compact layout so games fit a phone screen */
+body.playing .enbox{display:flex;flex-wrap:wrap;align-items:stretch}
+body.playing #enSrc{order:1;flex:1 1 160px}
+body.playing #enPick{order:2;flex:1 1 170px;width:auto;min-height:50px}
+body.playing #enSub{order:3;flex-basis:100%}body.playing #enSub:empty{display:none}
+body.playing #enTabs{order:4;flex-basis:100%}
+body.playing .ensel>span{display:none}
+body.playing .enpick small{display:none}
+body.playing .row{margin-top:10px}
+body.playing .btn{min-height:46px;padding:8px 18px}
+body.playing .say{min-height:44px;padding:8px 18px}
+body.playing .deck{height:clamp(190px,34vh,300px);margin-top:8px}
+body.playing .deck~.hint{display:none}
+body.playing .pdots{margin-top:8px}
+body.playing .mem{max-width:min(100%,48vh);margin-inline:auto;gap:8px}
+body.playing .match .col{gap:8px}body.playing .mi{min-height:64px}
+body.playing .mtn{height:clamp(120px,21vh,240px)}
+body.playing .climb .opt{min-height:56px;font-size:21px}
+body.playing .opts{gap:10px}
+body.playing .sky,body.playing .space{min-height:200px}
+body.playing .exnav{gap:4px;margin:8px 0}body.playing .exnav button{width:30px;height:30px;font-size:13px;border-radius:8px}
+body.playing .exhead{font-size:15px;padding-bottom:6px}body.playing .exhead b{font-size:19px}
+body.playing .exo{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+body.playing .exa{min-height:52px;font-size:17px;padding:8px;gap:6px}body.playing .exa .exl{width:28px;height:28px}
+body.playing .exq{padding:8px 10px}body.playing .exq .q{margin:4px 0}
+body.playing .aset .ahead{padding:10px 12px}body.playing .aset .aic{font-size:40px}body.playing .aset h3{font-size:22px}body.playing .aset .ahead p{font-size:15px}
+body.playing .aopt{margin-top:8px}body.playing .aopt>b{margin-bottom:4px;font-size:15px}
+body.playing .chips{gap:6px}body.playing .chips button{min-height:38px;padding:5px 12px;font-size:15px}
+body.playing .btn.go{min-height:52px;padding:10px 30px;font-size:20px}
+body.playing .ghelp .ttsrow{margin-top:8px}
+body.playing .aset .hint{margin:6px 0 0;font-size:14.5px}body.playing .aset .credit{margin-top:4px}body.playing .aset .row{margin-top:12px}
+@media (max-width:520px){body.playing .enpick .pkw{display:none}body.playing .enpick .pkc{padding:4px 10px;font-size:16px}body.playing .enpick{gap:6px;padding:6px 8px}body.playing .enpick .mic{font-size:24px}body.playing .enpick b{font-size:16px}.gbar{gap:6px}.gb{width:40px;height:40px}.gstars{padding:4px 9px;font-size:17px}}
