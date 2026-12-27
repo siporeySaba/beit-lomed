@@ -618,3 +618,21 @@ body.playing .aset .hint{margin:4px 0 0;font-size:13.5px}body.playing .aset .cre
 @media (max-width:400px){body.playing .aopt>b{width:4.4em;font-size:13.5px}body.playing .aopt .chips button{padding:3px 9px;font-size:13.5px;min-height:34px}}
 @media (max-height:720px){body.playing .aset .ahead p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}body.playing .aopt{margin-top:5px}body.playing .aset .row{margin-top:8px}}
 @media (max-width:400px){body.playing .panel.aset{padding-inline:12px}body.playing .aopt{gap:6px}body.playing .aopt>b{width:4em}body.playing .aopt .chips{gap:4px}body.playing .aopt .chips button{padding:3px 8px}}
+/* ---------- English grammar game ---------- */
+.gtop{flex-wrap:nowrap!important;overflow-x:auto;padding:2px 2px 8px;margin-bottom:6px;scrollbar-width:thin}
+.gtop button{flex:none;white-space:nowrap}
+.gs{font-size:clamp(24px,3.6vw,32px);line-height:1.4;unicode-bidi:isolate;max-width:100%}
+.gs .blank{display:inline-block;min-width:2.4em;border-bottom:4px solid var(--purple,#7b5cff);color:var(--purple,#7b5cff);text-align:center;margin:0 .15em}
+.gpic{font-size:40px;line-height:1.1;letter-spacing:2px}
+.opts.gram .opt{font-size:26px;min-height:68px;font-family:Fredoka,Rubik,sans-serif}
+.opts.gram.long{grid-template-columns:1fr!important}
+.opts.gram.long .opt{font-size:21px;min-height:56px}
+.gfull{font-size:22px;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;font-family:Fredoka,Rubik,sans-serif}
+.gfull .say.ico{width:44px;min-height:44px}
+.grule{font-size:16.5px;margin-top:4px;color:var(--ink)}
+body.playing .gtop{padding-bottom:6px;margin-bottom:2px}body.playing .gtop button{min-height:38px;padding:5px 12px;font-size:15px}
+body.playing .gpic{font-size:34px}
+@media (max-height:700px){body.playing .gs{font-size:22px}body.playing .opts.gram .opt{min-height:54px;font-size:22px}body.playing .opts.gram.long .opt{min-height:46px;font-size:18px}body.playing .gpic{font-size:28px}}
+body.playing .opts.gram{gap:8px}body.playing .opts.gram .opt{min-height:56px;font-size:23px}body.playing .opts.gram.long .opt{min-height:44px;font-size:18px}
+body.playing #gq .ex{padding:6px 10px;margin-top:6px}body.playing .gfull{font-size:18px;gap:6px}body.playing .gfull .say.ico{width:38px;min-height:38px;padding:0}
+body.playing .grule{font-size:14px;line-height:1.4}body.playing #gq .fb{margin:4px 0 0;min-height:0}
