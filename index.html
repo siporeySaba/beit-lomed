@@ -7,7 +7,7 @@
 <meta name="description" content="שלומית לומדת: משחקי לימוד צבעוניים לילדים בעברית לפי גילאים. חשבון, שברים, אותיות, אנגלית עם כרטיסיות והקראה, הכתבה בעברית, וכוכבים על כל הצלחה.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=20261227j">
+<link rel="stylesheet" href="css/site.css?v=20261228a">
 </head>
 <body>
 <header class="top">
@@ -117,7 +117,7 @@
 <canvas id="fx" aria-hidden="true"></canvas>
 <div id="profModal" class="modal" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="pmT"><button class="mclose" id="pmClose" type="button" aria-label="סגירה">✕</button><h2 id="pmT">מי משחק עכשיו?</h2><div id="pmBody"></div></div></div>
 
-<script src="js/grammar.js?v=6"></script>
+<script src="js/grammar.js?v=8"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -546,109 +546,7 @@ const EN=[
  ['colors','צבעים',[['red','אדום','#e53935'],['blue','כחול','#1e63e9'],['green','ירוק','#22a04b'],['yellow','צהוב','#ffd21f'],['black','שחור','#111'],['white','לבן','#fff'],['pink','ורוד','#ff7eb6'],['purple','סגול','#8a3fd1'],['brown','חום','#8b5a2b'],['gray','אפור','#8c8c8c']]]
 ].map(([id,n,w])=>({id,n,w:w.map(([en,he,p])=>({en,he,p}))}));
 /* מילים למבחן: עמודה|English|עברית */
-const TEST_RAW=`1|a hundred|מאה
-1|a lot of|הרבה
-1|age|גיל
-1|also|גם
-1|always|תמיד
-1|April|אפריל
-1|at night|בלילה
-1|August|אוגוסט
-1|beautiful|יפה / יפהפה
-1|because|בגלל / כי
-1|begin|להתחיל
-1|best|הכי טוב
-1|better|טוב יותר
-1|birthday|יום הולדת
-1|break|לשבור / הפסקה
-1|but|אבל
-1|call|לקרוא / להתקשר
-1|closed|סגור
-1|blanket|שמיכה
-1|brush|מברשת / להבריש
-1|chess|שחמט
-2|cry|לבכות
-2|December|דצמבר
-2|different|שונה
-2|eighteen|שמונה עשרה (18)
-2|eighty|שמונים (80)
-2|every|כל
-2|fast|מהיר / מהר
-2|February|פברואר
-2|fifteen|חמישה עשר (15)
-2|fifty|חמישים (50)
-2|find|למצוא
-2|first|ראשון / קודם
-2|flower|פרח
-2|for|בשביל / עבור / למשך
-2|forty|ארבעים (40)
-2|fourteen|ארבעה עשר (14)
-2|give|לתת
-2|hard|קשה
-2|choose|לבחור
-2|hobby|תחביב
-2|information|מידע
-3|help|לעזור / עזרה
-3|I'm sorry.|אני מצטער/ת. / סליחה
-3|idea|רעיון
-3|if|אם
-3|important|חשוב
-3|into|לתוך
-3|January|ינואר
-3|July|יולי
-3|June|יוני
-3|kid|ילד / ילדה
-3|learn|ללמוד
-3|like|לאהוב / כמו
-3|March|מרץ
-3|May|מאי
-3|money|כסף
-3|month|חודש
-3|more|יותר / עוד
-3|near|קרוב / ליד
-3|look for|לחפש
-3|pool|בריכה
-3|race|מרוץ / להתחרות
-4|next|הבא / הבאה
-4|nice|נחמד / נעים
-4|nineteen|תשעה עשר (19)
-4|ninety|תשעים (90)
-4|November|נובמבר
-4|now|עכשיו
-4|October|אוקטובר
-4|old|זקן / ישן / בן (בגיל)
-4|other|אחר / אחרת
-4|people|אנשים
-4|perhaps|אולי
-4|put|לשים / להניח
-4|road|כביש / דרך
-4|September|ספטמבר
-4|seventeen|שבעה עשר (17)
-4|seventy|שבעים (70)
-4|sick|חולה
-4|sixteen|שישה עשר (16)
-4|secret|סוד / סודי
-4|take care of|לטפל ב־ / לדאוג ל־
-4|team|קבוצה / צוות
-5|sixty|שישים (60)
-5|special|מיוחד
-5|tell a story|לספר סיפור
-5|the same|אותו הדבר / זהה
-5|their|שלהם / שלהן
-5|thirteen|שלושה עשר (13)
-5|thirty|שלושים (30)
-5|time|זמן / פעם
-5|together|ביחד / יחד
-5|too|גם / יותר מדי
-5|twenty|עשרים (20)
-5|use|להשתמש
-5|wait|לחכות / להמתין
-5|wash|לשטוף / לרחוץ
-5|with|עם
-5|year|שנה
-5|young|צעיר
-5|toy|צעצוע
-5|win|לנצח`;
+const TEST_RAW=GRAM.W103; /* 103 המילים נמצאות ב־js/grammar.js */
 const TEST=TEST_RAW.split('\n').map(l=>{const [c,en,he]=l.split('|');return{col:+c,en,he}});
 /* רשימות מובנות שמופיעות בספרייה המשותפת לכולם */
 const BUILTIN=[{id:'b-en-5col',type:'english',title:'מילים באנגלית: 103 מילים ב־5 עמודות',grade:'cd',words:TEST,shared:true,builtin:true}];
@@ -1084,8 +982,39 @@ function gram(el){let t=store.get('bl-gram','mix');const recent=[];
   gHelpSet(`<p>${cur.rule?`<b>${cur.n}${cur.page?' · ספר עמוד '+cur.page:''}</b><br>${cur.rule}`:'בוחרים נושא למעלה, או מתרגלים הכל מעורבב. אחרי כל תשובה רואים את הכלל, ואפשר לשמוע את המשפט.'}</p><p><a class="btn alt" href="${GWS}" target="_blank">📝 דף עבודה: פותרים במסך או מדפיסים</a></p>`);
   el.querySelector('.gtop').onclick=e=>{const b=e.target.closest('[data-t]');if(!b||b.dataset.t===t)return;t=b.dataset.t;store.set('bl-gram',t);recent.length=0;SFX.pop();draw()};
   el.querySelector('.gtop .on')?.scrollIntoView({block:'nearest',inline:'center'});
-  quiz(el.querySelector('#gq'),gen)};
+  t==='build'?gbuild(el.querySelector('#gq')):quiz(el.querySelector('#gq'),gen)};
  draw()}
+/* ✍️ בונים משפט: לוחצים על המילים לפי הסדר (יש מילה אחת מיותרת) */
+function gbuild(el){const N=8,recent=[];let i=0,score=0,got=0,streak=0,tries=0,cur,ans=[],lock=false;
+ const shell=()=>{i=0;score=0;got=0;streak=0;el.onclick=click;
+  el.innerHTML=`<div class="panel gbuild"><div class="meta"><span id="bn"></span><span id="bk"></span><span class="plus" id="bs"></span></div>
+  <div class="gpic gbp" id="bp"></div><small class="bins">לוחצים על המילים לפי הסדר. <b>יש מילה אחת מיותרת!</b></small>
+  <div class="bans" id="ba" dir="ltr"></div><div class="btiles" id="bt" dir="ltr"></div><div class="fb" id="bf" aria-live="polite"></div><div id="bx"></div></div>`;next()};
+ const $b=q=>el.querySelector(q);
+ const hud=()=>{$b('#bn').textContent=`משפט ${Math.min(i+1,N)} מתוך ${N}`;$b('#bs').innerHTML=`${STAR}${got}`;$b('#bk').innerHTML=streak>=2?`<span class="streak hot">${FLAME}${streak} ברצף</span>`:''};
+ function next(){if(i>=N)return end();let g=0;do cur=GRAM.build1();while(recent.includes(cur.s)&&g++<30);recent.push(cur.s);if(recent.length>12)recent.shift();
+  ans=[];tries=0;lock=false;$b('#bp').textContent=cur.pic;$b('#bf').textContent='';$b('#bf').className='fb';$b('#bx').innerHTML='';$b('#ba').className='bans';hud();draw()}
+ function draw(){const n=cur.words.length;
+  $b('#ba').innerHTML=ans.map((k,j)=>`<button class="tile in" data-j="${j}">${esc(cur.tiles[k])}</button>`).join('')+Array.from({length:Math.max(0,n-ans.length)},()=>'<span class="slot"></span>').join('')+'<span class="dot">.</span>';
+  $b('#bt').innerHTML=cur.tiles.map((w,k)=>ans.includes(k)?`<span class="tile ghost">${esc(w)}</span>`:`<button class="tile" data-k="${k}">${esc(w)}</button>`).join('')}
+ function click(e){if(e.target.closest('#bagain')){shell();return}if(e.target.closest('#bnext')){i++;next();return}if(lock)return;
+  const t=e.target.closest('[data-k]'),u=e.target.closest('[data-j]');
+  if(t){ans.push(+t.dataset.k);SFX.pop();draw();if(ans.length===cur.words.length)check()}
+  else if(u){ans.splice(+u.dataset.j,1);draw()}}
+ function check(){const ok=ans.map(k=>cur.tiles[k]).join(' ')===cur.words.join(' '),A=$b('#ba'),F=$b('#bf');
+  if(ok){lock=true;if(!tries)score++;streak++;got++;A.classList.add('ok');addStars(1,A);SFX.ok();confetti(60+streak*10,A);
+   let msg=pick(CHEERS);if(streak%5===0){got+=2;addStars(2);msg=`${streak} ברצף! בונוס`;cannons(2,50)}praise(msg);F.textContent=msg;F.className='fb good';sayEn(cur.s);hud();
+   setTimeout(()=>{i++;next()},1900);return}
+  streak=0;tries++;SFX.bad();A.classList.add('no');hud();
+  if(tries<2){F.textContent='כמעט! בדקו את הסדר, ואם צריך is או are, have או has.';F.className='fb bad';lock=true;setTimeout(()=>{ans=[];A.classList.remove('no');lock=false;draw()},900);return}
+  lock=true;F.textContent='זה המשפט הנכון:';F.className='fb bad';
+  $b('#bx').innerHTML=`<div class="ex"><div class="gfull" dir="ltr"><b>${esc(cur.s)}</b><button class="say ico" data-en="${esc(cur.s)}" aria-label="השמעה">${SPK}</button></div><div class="grule">המילה המיותרת: <b dir="ltr">${esc(cur.extra)}</b></div></div><div class="row"><button class="btn" id="bnext">למשפט הבא</button></div>`}
+ function end(){const st=score>=N*.9?3:score>=N*.6?2:score>=N*.3?1:0,nb=st>(BEST()['gram-build']||0);if(nb)setBest('gram-build',st);const nm=PR()?.name||'';
+  el.innerHTML=`<div class="panel win st${st}"><div class="rays"></div><div class="wtop"><div class="owl-s">${OWL(st>=2?'dance':st?'happy':'',true,PR()?.color)}</div>${MEDAL(st)}</div><h2 class="wt">${st===3?'מושלם!':st===2?'כל הכבוד!':st===1?'יפה!':'ננסה שוב?'}${nm&&st?' '+esc(nm):''}</h2><div class="stars3">${STAR.repeat(st)}${STAR0.repeat(3-st)}</div>${nb?'<div class="newbest">שיא חדש!</div>':''}<div class="big"><span id="wsc">0</span> / ${N}</div>
+   <div class="row" style="margin-top:4px"><span class="plus">${STAR}+${got} כוכבים</span></div><p style="font-size:19px">משפטים שנבנו נכון כבר בניסיון הראשון</p>
+   <div class="row"><button class="btn" id="bagain">עוד סבב</button><a class="btn alt" href="#home">לכל המשחקים</a></div></div>`;
+  countUp(el.querySelector('#wsc'),score);if(st===3){SFX.win();cannons(4,80);setTimeout(()=>fireworks(6),900)}else if(st===2){SFX.win();cannons(2,60)}else if(st===1){SFX.ok();confetti(80)}}
+ shell()}
 
 /* ---------- worksheets ---------- */
 /* דף חדש: מוסיפים את הקובץ לתיקייה worksheets ושורה כאן, למשל {t:'שברים: דף 1',cat:'חשבון',age:'ef',href:'worksheets/fractions-1.pdf'} */

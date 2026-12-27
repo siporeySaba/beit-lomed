@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>חזרה למבחן באנגלית: דקדוק · שלומית לומדת</title>
+<title>חזרה למבחן באנגלית · שלומית לומדת</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -65,6 +65,34 @@ li .mk{flex:none;font-size:18px;min-width:22px}
 .res.st3{background:#e3f9ec}.res .msg{font-size:18px;font-weight:600}
 .cf{position:fixed;top:-40px;font-size:28px;pointer-events:none;z-index:50;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+/* מבנה כמו במבחן */
+.grp{font-family:Fredoka,Rubik,sans-serif;font-weight:700;font-size:13px;color:#9a8fd0;letter-spacing:.06em;direction:ltr;text-align:right;margin-top:6px}
+.sec h2 .en{font-size:16px}
+.ins.sub{margin-top:8px}
+.bank{display:flex;flex-wrap:wrap;gap:6px 10px;justify-content:center;align-items:center;border:2px solid #c9bdf2;border-radius:12px;padding:6px 12px;margin:4px auto 8px;width:fit-content;max-width:100%;font-family:Fredoka,Rubik,sans-serif;font-weight:700;font-size:17px}
+.bank i{color:#b9aee6;font-style:normal}
+.ln{display:none;letter-spacing:1px;color:#8a80b8}
+.mt{display:grid;grid-template-columns:1.35fr 1fr;gap:6px 22px}
+.mh{font-family:Fredoka,Rubik,sans-serif;font-weight:700;color:var(--purple);margin-bottom:2px}
+.mrow{display:flex;gap:8px;align-items:baseline;direction:ltr;justify-content:flex-end}
+.lets{display:flex;flex-wrap:wrap;gap:3px;justify-content:flex-end;margin-top:2px}
+.lets button.o{min-width:27px;min-height:28px;padding:0 4px;font-size:15px;border:2px solid #e3dcf3;font-family:Fredoka,Rubik,sans-serif;font-weight:700}
+.k.let{background:#fff3cc;font-family:Fredoka,Rubik,sans-serif}
+.bw{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pic.big{font-size:34px}
+.bt{display:flex;flex-wrap:wrap;gap:6px}
+.tl{font:600 17px Fredoka,Rubik,sans-serif;background:#fff;color:var(--ink);border:2px solid #e3dcf3;border-radius:10px;padding:4px 10px;min-height:36px;cursor:pointer;box-shadow:0 3px 0 #e3dcf3}
+.tl.used{opacity:.25;cursor:default}
+.tl.in{background:var(--purple);color:#fff;border-color:var(--purple);box-shadow:0 3px 0 #5a3fd6}
+.ba{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:44px;border:2px dashed #d9d1f0;border-radius:12px;padding:4px 8px;margin-top:6px}
+.ba .ph{color:#a9a3c9;font:500 14px Rubik,sans-serif;direction:rtl}
+.ba .dot{font:700 20px Fredoka,Rubik,sans-serif}
+li.ok .ba{border-color:#1f9d55;background:#e3f9ec}li.no .ba{border-color:#e5484d;background:#ffecec}
+.wl{display:none;border-bottom:1.5px dotted #888;height:30px;margin-top:4px}
+.sol{display:none;font-family:Fredoka,Rubik,sans-serif;color:#1f9d55;font-weight:700;margin-top:4px}
+.show li.no .sol,.show li.empty .sol{display:block}
+@media (max-width:600px){.mt{grid-template-columns:1fr}.mb{order:-1;background:#faf8ff;border-radius:12px;padding:6px 8px}}
+@media print{.scr{display:none!important}.ln{display:inline}.ba,.sol{display:none!important}.wl{display:block}.tl{box-shadow:none;border:1.5px solid #bbb;cursor:default}.tl.used{opacity:1}.mt{grid-template-columns:1fr 1fr}}
 @media screen{.key{display:none}.revealed .key{display:block}}
 @media print{.chk,.res,li .mk{display:none!important}button.o{border-color:transparent!important;background:none!important;text-decoration:none!important;box-shadow:none!important}.nokey .key{display:none!important}.key{display:block}}
 @media (max-width:600px){.bar{position:static}.sheet{padding:16px 14px;margin:8px 0;border-radius:0}.hd{flex-direction:column;align-items:flex-start}li{font-size:16px}}
@@ -82,67 +110,122 @@ li .mk{flex:none;font-size:18px;min-width:22px}
  <button class="pri" id="new">🔀 דף חדש</button>
  <button class="pri" id="print">🖨️ הדפסה</button>
  <div class="tp" id="topics"></div>
- <label>שאלות בכל נושא <select id="cnt"><option>5</option><option selected>6</option><option>8</option><option>10</option></select></label>
+ <label>שאלות בכל חלק <select id="cnt"><option>5</option><option selected>6</option><option>8</option><option>10</option></select></label>
  <label><input type="checkbox" id="withKey" checked> דף תשובות בסוף</label>
 </div>
 <div class="sheet" id="sheet"></div>
-<script src="../js/grammar.js?v=6"></script>
+<script src="../js/grammar.js?v=8"></script>
 <script>
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const HEB=/[\u0590-\u05FF]/;
+const pick=a=>a[Math.floor(Math.random()*a.length)];
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const LS='bl-gramws';
+const LET='abcdefghij';
+const TT=Object.fromEntries(GRAM.T.map(t=>[t.id,t]));
+/* החלקים של הדף, לפי הסדר של המבחן לדוגמה */
+const SECS=[
+ {id:'vm',grp:'Vocabulary',n:'התאמת מילים',en:'Match A to B',kind:'match',topic:'vocab',ins:'מתאימים את המילה ב־A לפירוש שלה ב־B. כותבים את האות על הקו.'},
+ {id:'vb',grp:'Vocabulary',n:'השלמת משפטים',en:'Complete the sentences',kind:'bank',topic:'vocab',ins:'משלימים כל משפט במילה מהמחסן. כל מילה פעם אחת.'},
+ {id:'be1',grp:'Grammar',n:'am / is / are',en:'Complete the sentences',kind:'fix',bank:['am','is','are'],topic:'be',gen:()=>GRAM.make('be','fill'),ins:'משלימים את המשפטים עם am, is או are.'},
+ {id:'be2',grp:'Grammar',n:'שלילה ושאלות',en:'Circle the answers',kind:'choice',topic:'be',gen:()=>GRAM.make('be',pick(['neg','neg','q','q','short','form'])),ins:'מקיפים את התשובה הנכונה כדי להשלים כל משפט.'},
+ {id:'hv',grp:'Grammar',n:'have / has',en:'Complete the sentences',kind:'fix',bank:['have','has'],topic:'have',gen:()=>GRAM.make('have','fill'),ins:'משלימים את המשפטים עם have או has.'},
+ {id:'there',grp:'Grammar',n:'there is / are',en:'Circle the answers',kind:'choice',topic:'there',gen:()=>GRAM.make('there')},
+ {id:'aan',grp:'Grammar',n:'a / an',en:'Circle the answers',kind:'choice',topic:'aan',gen:()=>GRAM.make('aan')},
+ {id:'plural',grp:'Grammar',n:'יחיד ורבים',en:'Circle the answers',kind:'choice',topic:'plural',gen:()=>GRAM.make('plural')},
+ {id:'pron',grp:'Grammar',n:'כינויי גוף',en:'Circle the answers',kind:'choice',topic:'pron',gen:()=>GRAM.make('pron')},
+ {id:'rd',grp:'Reading',n:'חצאי משפטים',en:'Match A to B',kind:'halves',topic:'read',ins:'מתאימים את תחילת המשפט ב־A לסוף שלו ב־B.'},
+ {id:'wr',grp:'Writing',n:'כותבים משפטים',en:'Write sentences',kind:'build',topic:'build',ins:'מסדרים את המילים למשפט על התמונה. יש מילה אחת מיותרת!'}
+];
+const LS='bl-gramws2';
 let cfg={};try{cfg=JSON.parse(localStorage.getItem(LS))||{}}catch(e){}
-const on=cfg.on||GRAM.T.map(t=>t.id);
-document.getElementById('topics').innerHTML=GRAM.T.map(t=>`<label><input type="checkbox" value="${t.id}"${on.includes(t.id)?' checked':''}> ${t.n}</label>`).join('');
+const on=cfg.on||SECS.map(s=>s.id);
+document.getElementById('topics').innerHTML=SECS.map(s=>`<label><input type="checkbox" value="${s.id}"${on.includes(s.id)?' checked':''}> ${s.n}</label>`).join('');
 if(cfg.cnt)document.getElementById('cnt').value=cfg.cnt;
 if(cfg.key===false)document.getElementById('withKey').checked=false;
 const optTxt=o=>HEB.test(o)?esc(o):`<span class="en">${esc(o)}</span>`;
-const ob=(o,r)=>`<button type="button" class="o${o===r?' right':''}">${optTxt(o)}</button>`;
+const ob=(o,r,lbl)=>`<button type="button" class="o${o===r?' right':''}">${lbl||optTxt(o)}</button>`;
+const LN='<span class="ln">__________</span>';
+/* שאלת בחירה (מקיפים) */
 function item(q,order){
- const r=q.opts[q.a];
- const pic=q.pic?`<span class="pic">${q.pic}</span>`:'';
+ const r=q.opts[q.a],pic=q.pic?`<span class="pic">${q.pic}</span>`:'';
  const ch=`<span class="ch" dir="ltr">( ${order.map(o=>ob(o,r)).join(' / ')} )</span>`;
  if(q.s&&q.s.includes('___'))return `<div class="lt" dir="ltr">${pic}<span class="en">${esc(q.s).replace('___',`</span> ${ch} <span class="en">`)}</span></div>`;
  if(q.s&&!HEB.test(q.s))return `<div class="lt" dir="ltr">${pic}<span class="en">${esc(q.s)}</span></div><div>${ch}</div>`;
- if(q.s)return `${pic}${HEB.test(q.s)?`<b>${esc(q.s)}</b>`:`<span class="en">${esc(q.s)}</span>`} ← ${ch}`;
+ if(q.s)return `${pic}<b>${esc(q.s)}</b> ← ${ch}`;
  return `${pic}<div class="opts">${order.map(o=>ob(o,r)).join('')}</div>`;
+}
+/* משפט עם מקום ריק: במסך בוחרים מהמחסן, בהדפסה כותבים על הקו */
+function blank(s,right,bank){const ch=`<span class="ch scr" dir="ltr">( ${bank.map(o=>ob(o,right)).join(' / ')} )</span>${LN}`;
+ return `<div class="lt" dir="ltr"><span class="en">${esc(s).replace('___',`</span> ${ch} <span class="en">`)}</span></div>`}
+const bankBox=w=>`<div class="bank" dir="ltr">${w.map(x=>`<span>${esc(x)}</span>`).join('<i>•</i>')}</div>`;
+let KEY=[];
+function sec(s,i,n){const t=TT[s.topic]||{},pg=t.page?` <span class="pg">ספר עמוד ${t.page}</span>`:'';
+ let h=`<section class="sec"><div class="grp">${s.grp}</div><h2><span class="n">${i+1}</span>${s.n}<span class="en">${s.en}</span>${pg}</h2>`;
+ if(t.rule)h+=`<div class="rule">${t.rule}</div>`;
+ if(s.ins)h+=`<div class="ins">${s.ins}</div>`;
+ const li=(k,c,extra='')=>`<li${extra}><span class="k">${k}</span><div class="c">${c}</div><span class="mk"></span></li>`;
+ let key=[];
+ if(s.kind==='choice'){const seen=new Set(),qs=[];let g=0;
+  while(qs.length<n&&g++<400){const q=s.gen(),k=q.ins+'|'+q.s.replace(/\b(two|three|four|five|six)\b/g,'#')+'|'+q.opts[q.a];if(seen.has(k))continue;seen.add(k);qs.push(q)}
+  qs.sort((a,b)=>a.ins.localeCompare(b.ins));let last='';h+='<ol>';
+  qs.forEach((q,k)=>{if(q.ins!==last&&qs.some(x=>x.ins!==qs[0].ins)){h+=`</ol><div class="ins sub">${q.ins}</div><ol>`;last=q.ins}h+=li(k+1,item(q,shuf(q.opts)));key.push(optTxt(q.opts[q.a]))});h+='</ol>'}
+ if(s.kind==='fix'){const seen=new Set(),qs=[];let g=0;
+  while(qs.length<n&&g++<400){const q=s.gen();if(seen.has(q.s))continue;seen.add(q.s);qs.push(q)}
+  h+=bankBox(s.bank)+'<ol>'+qs.map((q,k)=>(key.push(optTxt(q.opts[q.a])),li(k+1,blank(q.s,q.opts[q.a],s.bank)))).join('')+'</ol>'}
+ if(s.kind==='bank'){const it=GRAM.ws.bank(5),bank=shuf(it.map(x=>x.w));
+  h+=bankBox(bank)+'<ol>'+it.map((x,k)=>(key.push(optTxt(x.w)),li(k+1,blank(x.s,x.w,bank)))).join('')+'</ol>'}
+ if(s.kind==='match'||s.kind==='halves'){const m=Math.min(s.kind==='match'?10:5,n+(s.kind==='match'?4:0));
+  const it=s.kind==='match'?GRAM.ws.match(Math.max(6,m)).map(x=>({a:x.en,b:x.he})):GRAM.ws.halves(5);
+  const ord=shuf(it.map((_,k)=>k)),L=it.length;
+  h+=`<div class="mt"><div class="ma"><div class="mh">A</div><ol>${it.map((x,k)=>{const r=LET[ord.indexOf(k)];key.push(`${k+1}-${r}`);
+   return li(k+1,`<div class="mrow"><span class="ln sm">____</span><span class="en">${esc(x.a)}</span></div><div class="ch scr lets" dir="ltr">${LET.slice(0,L).split('').map(c=>ob(c,r,c)).join('')}</div>`)}).join('')}</ol></div>
+   <div class="mb"><div class="mh">B</div><ol>${ord.map((k,j)=>`<li><span class="k let">${LET[j]}</span><div class="c">${HEB.test(it[k].b)?esc(it[k].b):`<span class="en">${esc(it[k].b)}</span>`}</div></li>`).join('')}</ol></div></div>`}
+ if(s.kind==='build'){const it=GRAM.ws.build(Math.min(5,Math.max(3,n-2)));
+  h+='<ol>'+it.map((b,k)=>{key.push(`<span class="en">${esc(b.s)}</span>`);
+   return li(k+1,`<div class="bw"><span class="pic big">${b.pic}</span><div class="bt" dir="ltr">${b.tiles.map(w=>`<button type="button" class="tl">${esc(w)}</button>`).join('')}</div></div><div class="ba scr" dir="ltr"><span class="ph">לוחצים על המילים לפי הסדר…</span></div><div class="wl"></div><div class="sol" dir="ltr">${esc(b.s)}</div>`,` data-kind="build" data-ans="${esc(b.words.join(' '))}"`)}).join('')+'</ol>'}
+ KEY.push({n:s.n,en:s.en,key});
+ return h+'</section>';
 }
 function build(){
  const ids=[...document.querySelectorAll('#topics input:checked')].map(i=>i.value),n=+document.getElementById('cnt').value,key=document.getElementById('withKey').checked;
  localStorage.setItem(LS,JSON.stringify({on:ids,cnt:n,key}));
- document.body.classList.toggle('nokey',!key);
- const secs=GRAM.T.filter(t=>ids.includes(t.id)).map(t=>{
-  const seen=new Set(),qs=[];let g=0;
-  while(qs.length<n&&g++<400){const q=GRAM.make(t.id),k=q.ins+'|'+q.s.replace(/\b(two|three|four|five|six)\b/g,'#')+'|'+q.opts[q.a];if(seen.has(k))continue;seen.add(k);qs.push(q)}
-  qs.sort((a,b)=>a.ins.localeCompare(b.ins));
-  return{t,qs:qs.map(q=>({q,order:shuf(q.opts)}))}});
- let h=`<div class="hd"><div><h1>חזרה למבחן באנגלית: דקדוק</h1><p>שלומית לומדת · דף חזרה</p></div><div class="nm">שם:<span></span> &nbsp; תאריך:<span style="min-width:24mm"></span></div></div>
- <div class="how">👆 <b>במסך:</b> לוחצים על התשובה הנכונה, ובסוף לוחצים "בדיקה". · ✏️ <b>בדף מודפס:</b> מקיפים בעיגול. לא צריך לכתוב באנגלית.</div>`;
- if(!secs.length)h+='<p>בחרו לפחות נושא אחד למעלה.</p>';
- secs.forEach((s,i)=>{let last='';
-  h+=`<section class="sec"><h2><span class="n">${i+1}</span>${s.t.n}${s.t.en!==s.t.n?` <span class="en">${s.t.en}</span>`:''} <span class="pg">ספר עמוד ${s.t.page}</span></h2><div class="rule">${s.t.rule}</div><ol>`;
-  s.qs.forEach(({q,order},k)=>{if(q.ins!==last){h+=`</ol><div class="ins">${q.ins}</div><ol>`;last=q.ins}h+=`<li><span class="k">${k+1}</span><div class="c">${item(q,order)}</div><span class="mk"></span></li>`});
-  h+='</ol></section>'});
- if(secs.length)h+=`<div class="key"><h2>✅ תשובות</h2>${secs.map((s,i)=>`<div class="ks"><b>${i+1}. ${s.t.n}</b>${s.qs.map(({q},k)=>`<span>${k+1}. ${optTxt(q.opts[q.a])}</span>`).join('')}</div>`).join('')}</div>`;
- if(secs.length)h+=`<div class="chk"><button id="check">✅ בדיקה</button><button class="alt" id="reveal" hidden>👀 להראות את התשובות הנכונות</button><button class="alt" id="again" hidden>🔀 דף חדש</button></div><div class="res" id="res" aria-live="polite"></div>`;
+ document.body.classList.toggle('nokey',!key);KEY=[];
+ const list=SECS.filter(s=>ids.includes(s.id));
+ let h=`<div class="hd"><div><h1>Unit 1 · חזרה למבחן באנגלית</h1><p>שלומית לומדת · מילים מרשימת 103 המילים, דקדוק, קריאה וכתיבה</p></div><div class="nm">שם:<span></span> &nbsp; תאריך:<span style="min-width:24mm"></span></div></div>
+ <div class="how">👆 <b>במסך:</b> לוחצים על התשובות, ובסוף לוחצים "בדיקה". · ✏️ <b>בדף מודפס:</b> מקיפים, כותבים על הקווים ומתאימים אותיות, כמו במבחן.</div>`;
+ if(!list.length)h+='<p>בחרו לפחות חלק אחד למעלה.</p>';
+ list.forEach((s,i)=>h+=sec(s,i,n));
+ if(list.length)h+=`<div class="chk"><button id="check">✅ בדיקה</button><button class="alt" id="reveal" hidden>👀 להראות את התשובות הנכונות</button><button class="alt" id="again" hidden>🔀 דף חדש</button></div><div class="res" id="res" aria-live="polite"></div>
+  <div class="key"><h2>✅ תשובות</h2>${KEY.map((s,i)=>`<div class="ks"><b>${i+1}. ${s.n}</b>${s.key.map((a,k)=>`<span>${/^\d+-/.test(a)?a:`${k+1}. ${a}`}</span>`).join('')}</div>`).join('')}</div>`;
  h+='<div class="foot">שלומית לומדת · siporeysaba.github.io/beit-lomed · לתרגול נוסף: המשחק "דקדוק באנגלית" באתר</div>';
  document.getElementById('sheet').innerHTML=h.replace(/<ol><\/ol>/g,'');
  document.body.classList.remove('show','revealed');
 }
 const sheet=document.getElementById('sheet');
-sheet.addEventListener('click',e=>{const b=e.target.closest('button.o');
- if(b){const li=b.closest('li');li.querySelectorAll('button.o').forEach(x=>x.classList.toggle('sel',x===b&&!x.classList.contains('sel')));li.classList.remove('ok','no','empty');li.querySelector('.mk').textContent='';return}
+const clearMark=li=>{li.classList.remove('ok','no','empty');li.querySelector('.mk').textContent=''};
+function drawBuilt(li){const tl=[...li.querySelectorAll('.tl')],used=tl.filter(b=>b.dataset.p!=null).sort((a,b)=>a.dataset.p-b.dataset.p);
+ li.querySelector('.ba').innerHTML=used.length?used.map(b=>`<button type="button" class="tl in" data-i="${tl.indexOf(b)}">${b.textContent}</button>`).join('')+'<span class="dot">.</span>':'<span class="ph">לוחצים על המילים לפי הסדר…</span>';
+ tl.forEach(b=>b.classList.toggle('used',b.dataset.p!=null))}
+sheet.addEventListener('click',e=>{
+ const t=e.target.closest('.tl');
+ if(t){const li=t.closest('li'),tl=[...li.querySelectorAll('.bt .tl')];clearMark(li);
+  if(t.classList.contains('in')){const b=tl[+t.dataset.i];const p=+b.dataset.p;delete b.dataset.p;tl.forEach(x=>{if(x.dataset.p!=null&&+x.dataset.p>p)x.dataset.p=+x.dataset.p-1})}
+  else if(t.dataset.p==null){t.dataset.p=tl.filter(x=>x.dataset.p!=null).length}
+  drawBuilt(li);return}
+ const b=e.target.closest('button.o');
+ if(b){const li=b.closest('li');li.querySelectorAll('button.o').forEach(x=>x.classList.toggle('sel',x===b&&!x.classList.contains('sel')));clearMark(li);return}
  if(e.target.closest('#check'))check();
  if(e.target.closest('#reveal')){document.body.classList.add('show','revealed');e.target.closest('#reveal').hidden=true}
  if(e.target.closest('#again')){build();scrollTo({top:0,behavior:'smooth'})}});
 const CHEER=['כל הכבוד!','מעולה!','אלופות ואלופים!','איזה יופי!'];
-function check(){const lis=[...sheet.querySelectorAll('li')];let ok=0,empty=0;
- lis.forEach(li=>{const sel=li.querySelector('button.o.sel'),mk=li.querySelector('.mk');li.classList.remove('ok','no','empty');
-  if(!sel){li.classList.add('empty');mk.textContent='❔';empty++}else if(sel.classList.contains('right')){li.classList.add('ok');mk.textContent='✔️';ok++}else{li.classList.add('no');mk.textContent='❌'}});
- const n=lis.length,f=ok/n,st=f===1?3:f>=.8?2:f>=.5?1:0,res=document.getElementById('res');
+function check(){const lis=[...sheet.querySelectorAll('li')].filter(li=>li.querySelector('.mk'));let ok=0,empty=0;
+ lis.forEach(li=>{const mk=li.querySelector('.mk');clearMark(li);let st;
+  if(li.dataset.kind==='build'){const tl=[...li.querySelectorAll('.bt .tl')].filter(b=>b.dataset.p!=null).sort((a,b)=>a.dataset.p-b.dataset.p).map(b=>b.textContent).join(' ');st=!tl?'empty':tl===li.dataset.ans?'ok':'no'}
+  else{const sel=li.querySelector('button.o.sel');st=!sel?'empty':sel.classList.contains('right')?'ok':'no'}
+  li.classList.add(st);mk.textContent=st==='ok'?'✔️':st==='no'?'❌':'❔';if(st==='ok')ok++;if(st==='empty')empty++});
+ const n=lis.length,f=ok/n,st=f===1?3:f>=.8?2:f>=.5?1:0,res=document.getElementById('res'),bad=n-ok-empty;
  res.className='res on st'+st;
- res.innerHTML=`<div class="big">${ok} / ${n}</div><div style="font-size:28px">${'⭐'.repeat(st)}${'☆'.repeat(3-st)}</div><div class="msg">${st===3?'מושלם! כל התשובות נכונות 🎉':st===2?CHEER[Math.floor(Math.random()*CHEER.length)]+' כמעט הכל נכון.':st===1?'יפה! יש עוד כמה לתקן.':'לא נורא, מתרגלים ומשתפרים.'}</div>${n-ok?`<p>${empty?(empty===1?'שאלה אחת בלי תשובה (❔). ':`${empty} שאלות בלי תשובה (❔). `):''}${n-ok-empty?(n-ok-empty===1?'תשובה אחת לא נכונה (❌). ':`${n-ok-empty} תשובות לא נכונות (❌). `):''}אפשר לתקן וללחוץ שוב "בדיקה".</p>`:''}`;
+ res.innerHTML=`<div class="big">${ok} / ${n}</div><div style="font-size:28px">${'⭐'.repeat(st)}${'☆'.repeat(3-st)}</div><div class="msg">${st===3?'מושלם! כל התשובות נכונות 🎉':st===2?pick(CHEER)+' כמעט הכל נכון.':st===1?'יפה! יש עוד כמה לתקן.':'לא נורא, מתרגלים ומשתפרים.'}</div>${n-ok?`<p>${empty?(empty===1?'שאלה אחת בלי תשובה (❔). ':`${empty} שאלות בלי תשובה (❔). `):''}${bad?(bad===1?'תשובה אחת לא נכונה (❌). ':`${bad} תשובות לא נכונות (❌). `):''}אפשר לתקן וללחוץ שוב "בדיקה".</p>`:''}`;
  document.getElementById('reveal').hidden=ok===n;document.getElementById('again').hidden=false;
  if(st>=2)burst(st===3?60:25);
  res.scrollIntoView({behavior:'smooth',block:'center'});

@@ -636,3 +636,19 @@ body.playing .gpic{font-size:34px}
 body.playing .opts.gram{gap:8px}body.playing .opts.gram .opt{min-height:56px;font-size:23px}body.playing .opts.gram.long .opt{min-height:44px;font-size:18px}
 body.playing #gq .ex{padding:6px 10px;margin-top:6px}body.playing .gfull{font-size:18px;gap:6px}body.playing .gfull .say.ico{width:38px;min-height:38px;padding:0}
 body.playing .grule{font-size:14px;line-height:1.4}body.playing #gq .fb{margin:4px 0 0;min-height:0}
+/* ✍️ sentence builder */
+.gbuild{text-align:center}
+.gbp{font-size:54px;margin:4px 0}
+.bins{display:block;color:var(--mute);font-size:16px;margin-bottom:8px}
+.bans{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;min-height:62px;padding:8px;border:3px dashed #d9d1f0;border-radius:18px;margin:0 auto 12px;max-width:620px;transition:border-color .2s,background .2s}
+.bans.ok{border-color:#22c7a0;background:color-mix(in srgb,#22c7a0 12%,transparent)}
+.bans.no{border-color:#ff5f6d;animation:shake .4s}
+.bans .dot{font:700 28px Fredoka,Rubik,sans-serif}
+.slot{display:inline-block;width:62px;height:44px;border-bottom:4px solid #d9d1f0;border-radius:4px}
+.btiles{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:6px}
+.tile{font:700 24px Fredoka,Rubik,sans-serif;border:0;border-radius:14px;padding:8px 16px;min-height:50px;min-width:50px;background:#fff;color:#22204a;border:3px solid #e6e0f5;box-shadow:0 5px 0 #d9d1f0;cursor:pointer;transition:transform .1s}
+.tile:active{transform:translateY(3px)}
+.tile.in{background:var(--purple,#7b5cff);color:#fff;border-color:var(--purple,#7b5cff);box-shadow:0 5px 0 #5a3fd6}
+.tile.ghost{opacity:.25;box-shadow:none;cursor:default}
+body.playing .gbp{font-size:44px}
+@media (max-height:700px){body.playing .gbp{font-size:36px}body.playing .tile{font-size:20px;min-height:44px;padding:6px 12px}}
