@@ -6,57 +6,47 @@
 <title>שלומית לומדת</title>
 <meta name="description" content="שלומית לומדת: משחקי לימוד צבעוניים לילדים בעברית לפי גילאים. חשבון, שברים, אותיות, אנגלית עם כרטיסיות והקראה, הכתבה בעברית, וכוכבים על כל הצלחה.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=20261228a">
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Assistant:wght@400;600;700;800&family=Karantina:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v=20261230c">
 </head>
 <body>
 <header class="top">
  <div class="wrap">
   <a class="logo" href="#home"><span data-owl="logo"></span>שלומית <b>לומדת</b></a>
-  <nav id="nav">
-   <a href="#home" data-v="home">משחקים</a>
-   <a href="#play-english" data-v="play-english">אנגלית</a>
-   <a href="#play-gram" data-v="play-gram">דקדוק</a>
-   <a href="#play-dict" data-v="play-dict">הכתבה</a>
-   <a href="#play-frac5" data-v="play-frac5">שברים ה׳</a>
-   <a href="#play-frac7" data-v="play-frac7">שברים ז׳</a>
-   <a href="#lists" data-v="lists">הרשימות שלי</a>
-   <a href="#library" data-v="library">ספרייה משותפת</a>
-   <a href="#worksheets" data-v="worksheets">דפי חזרה</a>
-   <a href="#admin" data-v="admin" id="navAdmin" class="adm" hidden>ניהול</a>
-  </nav>
   <div class="hud">
    <button class="chipb prof" id="profBtn" type="button" title="מי משחק? (החלפת ילד/ה)"><span class="po" id="profOwl"></span><span class="pn" id="profName"></span><span class="ps"><span data-star></span><span id="starsN">0</span></span></button>
-   <button class="chipb" id="muteBtn" type="button" aria-label="צלילים"></button>
+   <button class="chipb ic" id="muteBtn" type="button" aria-label="צלילים"></button>
+   <a class="chipb ic" id="parBtn" href="#parents" aria-label="פינת הורים" title="פינת הורים"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 4.3c.4-1.8 2.9-1.8 3.4 0a1.7 1.7 0 0 0 2.6 1.1c1.5-.9 3.3.8 2.4 2.4a1.7 1.7 0 0 0 1 2.5c1.8.4 1.8 2.9 0 3.4a1.7 1.7 0 0 0-1 2.6c.9 1.5-.8 3.3-2.4 2.4a1.7 1.7 0 0 0-2.6 1c-.4 1.8-2.9 1.8-3.4 0a1.7 1.7 0 0 0-2.5-1c-1.6.9-3.3-.8-2.4-2.4a1.7 1.7 0 0 0-1.1-2.6c-1.8-.4-1.8-2.9 0-3.4a1.7 1.7 0 0 0 1.1-2.5c-.9-1.6.8-3.3 2.4-2.4a1.7 1.7 0 0 0 2.5-1.1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
   </div>
-  <div id="acct" class="acct"></div>
  </div>
 </header>
 
-<main id="vHome">
+<main id="vHome" class="kid">
  <div id="ann" class="ann" role="status" hidden></div>
- <section class="hero band">
-  <svg class="cloud" style="top:10%;width:150px;animation-duration:55s" viewBox="0 0 150 60" aria-hidden="true"><path d="M20 55a20 20 0 0 1 4-39 26 26 0 0 1 48-8 22 22 0 0 1 38 10 19 19 0 0 1 20 37z" fill="#fff"/></svg>
-  <svg class="cloud" style="top:26%;width:100px;animation-duration:70s;animation-delay:-30s;opacity:.8" viewBox="0 0 150 60" aria-hidden="true"><path d="M20 55a20 20 0 0 1 4-39 26 26 0 0 1 48-8 22 22 0 0 1 38 10 19 19 0 0 1 20 37z" fill="#fff"/></svg>
-  <svg class="cloud" style="top:4%;width:120px;animation-duration:62s;animation-delay:-45s;opacity:.9" viewBox="0 0 150 60" aria-hidden="true"><path d="M20 55a20 20 0 0 1 4-39 26 26 0 0 1 48-8 22 22 0 0 1 38 10 19 19 0 0 1 20 37z" fill="#fff"/></svg>
-  <div class="floaters" id="floaters" aria-hidden="true"></div>
-  <div class="wrap">
-   <div class="txt">
-    <h1>שלומית <span>לומדת</span></h1>
-    <p>משחקים קצרים והצלחות גדולות. בוחרים גיל, אוספים כוכבים, ולומדים חשבון, עברית ואנגלית עם הינשופה החכמה.</p>
-    <div class="ages" id="ages"></div>
-   </div>
-   <div class="mascot"><div class="bubble" id="bubble" aria-live="polite">היי! מה נלמד היום?</div><button type="button" id="heroOwl" style="all:unset;cursor:pointer;display:block" aria-label="הינשופה"><span data-owl="hero"></span></button></div>
-  </div>
-  <div class="ground" aria-hidden="true"><svg viewBox="0 0 1200 200" preserveAspectRatio="none"><path d="M0 120C200 60 380 70 560 110S900 150 1200 70V200H0z" style="fill:var(--hill2)"/><path d="M0 160C260 110 470 120 700 150S1000 170 1200 130V200H0z" style="fill:var(--hill)"/><g fill="#fff"><circle cx="140" cy="160" r="5"/><circle cx="420" cy="150" r="4"/><circle cx="830" cy="168" r="5"/><circle cx="1080" cy="150" r="4"/></g><g fill="#ffc93c"><circle cx="140" cy="160" r="2"/><circle cx="420" cy="150" r="1.6"/><circle cx="830" cy="168" r="2"/><circle cx="1080" cy="150" r="1.6"/></g></svg></div>
- </section>
- <section class="band sec">
-  <div class="wrap">
-   <div class="me" id="me"></div>
-   <h2 id="gTitle" style="margin-top:30px">כל המשחקים</h2>
-   <div class="grid" id="games"></div>
-  </div>
- </section>
+ <div class="kwrap">
+  <div class="khi"><button type="button" id="heroOwl" class="kowl" aria-label="הינשופה"><span data-owl="hero"></span></button><div class="bubble" id="bubble" aria-live="polite">היי! מה נלמד היום?</div></div>
+  <div id="kGrade"></div>
+  <a class="today" id="today" href="#home"></a>
+  <h2 class="kh">או בוחרים לבד</h2>
+  <div class="doors" id="doors"></div>
+  <div class="me" id="me"></div>
+ </div>
+ <div class="hills" aria-hidden="true"><svg viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0 70C200 20 380 30 560 60S900 100 1200 30V120H0z" fill="#c3d6b3"/><path d="M0 100C260 60 470 70 700 95S1000 112 1200 80V120H0z" fill="#a3bf9f"/></svg></div>
+</main>
+
+<main id="vDoor" class="kid" hidden>
+ <div class="kwrap">
+  <div class="dhead"><a class="gb" href="#home" aria-label="חזרה הביתה" title="הביתה"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.8V20h4.8v-5.5h3.4V20h4.8V9.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><h2 id="dTitle"></h2></div>
+  <div class="grid" id="games"></div>
+ </div>
+ <div class="hills" aria-hidden="true"><svg viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0 70C200 20 380 30 560 60S900 100 1200 30V120H0z" fill="#c3d6b3"/><path d="M0 100C260 60 470 70 700 95S1000 112 1200 80V120H0z" fill="#a3bf9f"/></svg></div>
+</main>
+
+<main id="vPar" class="band sec2" hidden>
+ <div class="wrap">
+  <div class="phd"><h2>פינת הורים</h2><a class="btn alt sm" href="#home">חזרה למשחקים</a></div>
+  <div id="parBody"></div>
+ </div>
 </main>
 
 <main id="vPlay" class="sec" hidden>
@@ -74,6 +64,7 @@
 
 <main id="vLists" class="band sec" hidden>
  <div class="wrap">
+  <a class="pback" href="#parents">← פינת הורים</a>
   <h2>הרשימות שלי</h2>
   <p style="max-width:44em">כאן בונים רשימות להכתבה בעברית ולמילים באנגלית. רשימה חדשה פרטית: רק אתם רואים אותה. אפשר לסמן "לשתף עם כולם", ואז היא מופיעה בספרייה המשותפת ואפשר לשלוח קישור ישיר אליה.</p>
   <div id="lsMode"></div>
@@ -85,6 +76,7 @@
 
 <main id="vLib" class="band sec2" hidden>
  <div class="wrap">
+  <a class="pback" href="#parents">← פינת הורים</a>
   <h2>ספרייה משותפת</h2>
   <p style="max-width:44em">רשימות שמשפחות בחרו לשתף. אפשר לתרגל אותן מיד, או להעתיק לרשימות שלכם ולשנות.</p>
   <div class="flt"><b>סוג</b><div class="chips" id="libType"></div><b>גיל</b><div class="chips" id="libAge"></div></div>
@@ -94,6 +86,7 @@
 
 <main id="vAdmin" class="band sec2" hidden>
  <div class="wrap">
+  <a class="pback" href="#parents">← פינת הורים</a>
   <h2>ניהול האתר</h2>
   <div id="admBody"></div>
  </div>
@@ -101,8 +94,9 @@
 
 <main id="vWs" class="band sec2" hidden>
  <div class="wrap">
+  <a class="pback" href="#parents">← פינת הורים</a>
   <h2>דפי חזרה ולמידה</h2>
-  <p style="max-width:40em">כל הדפים של הבית במקום אחד, לפי נושא וגיל. דף חדש שעולה נכנס לבד לנושא ולגיל שלו.</p>
+  <p style="max-width:40em">דפים לפתרון במסך או להדפסה, לפי נושא וגיל.</p>
   <div class="flt">
    <b>נושא</b><div class="chips" id="wsCat"></div>
    <b>גיל</b><div class="chips" id="wsAge"></div>
@@ -112,7 +106,7 @@
 </main>
 
 <footer class="band" style="padding-block:20px">
- <div class="wrap"><span>שלומית לומדת · משחקי לימוד לכל המשפחה</span><span>ההקראה משתמשת בקול של המכשיר</span></div>
+ <div class="wrap"><span>שלומית לומדת · משחקי לימוד לכל המשפחה</span></div>
 </footer>
 <canvas id="fx" aria-hidden="true"></canvas>
 <div id="profModal" class="modal" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="pmT"><button class="mclose" id="pmClose" type="button" aria-label="סגירה">✕</button><h2 id="pmT">מי משחק עכשיו?</h2><div id="pmBody"></div></div></div>
@@ -189,26 +183,26 @@ const FLAME='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 6 6 
 const SND_ON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 const SND_OFF='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 const ART={
- gram:'<svg viewBox="0 0 120 120"><rect x="10" y="24" width="100" height="46" rx="16" fill="#fff"/><g font-family="Fredoka,Rubik" font-weight="700" text-anchor="middle"><text x="60" y="54" font-size="22" fill="#22204a" direction="ltr" unicode-bidi="embed">She <tspan fill="#7b5cff">is</tspan> …</text></g><rect x="14" y="80" width="42" height="26" rx="13" fill="#ffc93c"/><rect x="64" y="80" width="42" height="26" rx="13" fill="#22c7a0"/><g font-family="Fredoka,Rubik" font-weight="700" font-size="15" fill="#22204a" text-anchor="middle"><text x="35" y="98">a</text><text x="85" y="98">an</text></g></svg>',
- enfood:'<svg viewBox="0 0 120 120"><circle cx="60" cy="58" r="40" fill="#fff"/><text x="44" y="72" font-size="38" text-anchor="middle">🍎</text><text x="78" y="72" font-size="38" text-anchor="middle">🥕</text><rect x="26" y="90" width="68" height="22" rx="11" fill="#22a04b"/><text x="60" y="106" font-family="Fredoka,Rubik" font-weight="700" font-size="15" fill="#fff" text-anchor="middle">apple</text></svg>',
- enani:'<svg viewBox="0 0 120 120"><circle cx="60" cy="58" r="40" fill="#fff"/><text x="60" y="76" font-size="50" text-anchor="middle">🦁</text><rect x="30" y="90" width="60" height="22" rx="11" fill="#2f7bff"/><text x="60" y="106" font-family="Fredoka,Rubik" font-weight="700" font-size="15" fill="#fff" text-anchor="middle">lion</text></svg>',
- encol:'<svg viewBox="0 0 120 120"><circle cx="34" cy="40" r="20" fill="#e53935"/><circle cx="86" cy="40" r="20" fill="#1e63e9"/><circle cx="60" cy="74" r="20" fill="#ffd21f"/><g font-family="Fredoka,Rubik" font-weight="700" font-size="14" fill="#fff" text-anchor="middle"><text x="34" y="45">red</text><text x="86" y="45">blue</text></g><text x="60" y="110" font-family="Fredoka,Rubik" font-weight="700" font-size="15" fill="#fff" text-anchor="middle">yellow</text></svg>',
- ennum:'<svg viewBox="0 0 120 120"><rect x="10" y="26" width="100" height="68" rx="18" fill="#fff"/><g font-family="Fredoka,Rubik" font-weight="700" text-anchor="middle"><text x="60" y="62" font-size="34" fill="#2f7bff">123</text><text x="60" y="84" font-size="15" fill="#ff5f6d">one two three</text></g></svg>',
+ gram:'<svg viewBox="0 0 120 120"><rect x="10" y="24" width="100" height="46" rx="16" fill="#fff"/><g font-family="Assistant,sans-serif" font-weight="700" text-anchor="middle"><text x="60" y="54" font-size="22" fill="#22204a" direction="ltr" unicode-bidi="embed">She <tspan fill="#7b5cff">is</tspan> …</text></g><rect x="14" y="80" width="42" height="26" rx="13" fill="#ffc93c"/><rect x="64" y="80" width="42" height="26" rx="13" fill="#22c7a0"/><g font-family="Assistant,sans-serif" font-weight="700" font-size="15" fill="#22204a" text-anchor="middle"><text x="35" y="98">a</text><text x="85" y="98">an</text></g></svg>',
+ enfood:'<svg viewBox="0 0 120 120"><circle cx="60" cy="58" r="40" fill="#fff"/><text x="44" y="72" font-size="38" text-anchor="middle">🍎</text><text x="78" y="72" font-size="38" text-anchor="middle">🥕</text><rect x="26" y="90" width="68" height="22" rx="11" fill="#22a04b"/><text x="60" y="106" font-family="Assistant,sans-serif" font-weight="700" font-size="15" fill="#fff" text-anchor="middle">apple</text></svg>',
+ enani:'<svg viewBox="0 0 120 120"><circle cx="60" cy="58" r="40" fill="#fff"/><text x="60" y="76" font-size="50" text-anchor="middle">🦁</text><rect x="30" y="90" width="60" height="22" rx="11" fill="#2f7bff"/><text x="60" y="106" font-family="Assistant,sans-serif" font-weight="700" font-size="15" fill="#fff" text-anchor="middle">lion</text></svg>',
+ encol:'<svg viewBox="0 0 120 120"><circle cx="34" cy="40" r="20" fill="#e53935"/><circle cx="86" cy="40" r="20" fill="#1e63e9"/><circle cx="60" cy="74" r="20" fill="#ffd21f"/><g font-family="Assistant,sans-serif" font-weight="700" font-size="14" fill="#fff" text-anchor="middle"><text x="34" y="45">red</text><text x="86" y="45">blue</text></g><text x="60" y="110" font-family="Assistant,sans-serif" font-weight="700" font-size="15" fill="#fff" text-anchor="middle">yellow</text></svg>',
+ ennum:'<svg viewBox="0 0 120 120"><rect x="10" y="26" width="100" height="68" rx="18" fill="#fff"/><g font-family="Assistant,sans-serif" font-weight="700" text-anchor="middle"><text x="60" y="62" font-size="34" fill="#2f7bff">123</text><text x="60" y="84" font-size="15" fill="#ff5f6d">one two three</text></g></svg>',
  colors:'<svg viewBox="0 0 120 120"><circle cx="45" cy="48" r="28" fill="#ff5f6d"/><circle cx="75" cy="48" r="28" fill="#ffd21f" opacity=".9"/><circle cx="60" cy="74" r="28" fill="#2f7bff" opacity=".85"/></svg>',
  shapes:'<svg viewBox="0 0 120 120"><circle cx="36" cy="40" r="22" fill="#fff"/><rect x="64" y="18" width="42" height="42" rx="4" fill="#ffc93c"/><path d="M60 66 90 110H30z" fill="#ff5f6d"/></svg>',
- abc:'<svg viewBox="0 0 120 120"><rect x="6" y="30" width="36" height="40" rx="9" fill="#fff"/><rect x="42" y="50" width="36" height="40" rx="9" fill="#ffc93c"/><rect x="78" y="30" width="36" height="40" rx="9" fill="#fff"/><g font-family="Fredoka,Rubik" font-weight="700" font-size="28" text-anchor="middle"><text x="24" y="60" fill="#2f7bff">A</text><text x="60" y="80" fill="#22204a">B</text><text x="96" y="60" fill="#ff5f6d">C</text></g></svg>',
- pattern:'<svg viewBox="0 0 120 120"><circle cx="20" cy="60" r="13" fill="#fff"/><rect x="38" y="47" width="26" height="26" rx="5" fill="#ffc93c"/><circle cx="82" cy="60" r="13" fill="#fff"/><text x="106" y="72" font-family="Fredoka,Rubik" font-weight="700" font-size="34" fill="#fff" text-anchor="middle">?</text></svg>',
+ abc:'<svg viewBox="0 0 120 120"><rect x="6" y="30" width="36" height="40" rx="9" fill="#fff"/><rect x="42" y="50" width="36" height="40" rx="9" fill="#ffc93c"/><rect x="78" y="30" width="36" height="40" rx="9" fill="#fff"/><g font-family="Assistant,sans-serif" font-weight="700" font-size="28" text-anchor="middle"><text x="24" y="60" fill="#2f7bff">A</text><text x="60" y="80" fill="#22204a">B</text><text x="96" y="60" fill="#ff5f6d">C</text></g></svg>',
+ pattern:'<svg viewBox="0 0 120 120"><circle cx="20" cy="60" r="13" fill="#fff"/><rect x="38" y="47" width="26" height="26" rx="5" fill="#ffc93c"/><circle cx="82" cy="60" r="13" fill="#fff"/><text x="106" y="72" font-family="Assistant,sans-serif" font-weight="700" font-size="34" fill="#fff" text-anchor="middle">?</text></svg>',
  opp:'<svg viewBox="0 0 120 120"><path d="M38 96V30M22 46l16-16 16 16" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M82 24v66M66 74l16 16 16-16" stroke="#ffc93c" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
  clock:'<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="44" fill="#fff" stroke="#22204a" stroke-width="5"/><path d="M60 60V30" stroke="#2f7bff" stroke-width="5" stroke-linecap="round"/><path d="M60 60l20 10" stroke="#ff5f6d" stroke-width="7" stroke-linecap="round"/><circle cx="60" cy="60" r="5" fill="#22204a"/></svg>',
- pct:'<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="44" fill="#fff"/><path d="M60 60V16a44 44 0 0 1 44 44z" fill="#ff5f6d"/><text x="52" y="88" font-family="Fredoka,Rubik" font-weight="700" font-size="34" fill="#22204a" text-anchor="middle">%</text></svg>',
- eq:'<svg viewBox="0 0 120 120"><rect x="12" y="28" width="96" height="64" rx="16" fill="#fff"/><text x="60" y="72" font-family="Fredoka,Rubik" font-weight="700" font-size="30" fill="#7b5cff" text-anchor="middle">x = ?</text></svg>',
- count:'<svg viewBox="0 0 120 120"><path d="M30 70v40M60 62v48M90 70v40" stroke="#fff8" stroke-width="2"/><circle cx="30" cy="48" r="22" fill="#ff5f6d"/><circle cx="60" cy="38" r="24" fill="#ffc93c"/><circle cx="90" cy="48" r="22" fill="#22c7a0"/><g fill="#fff" font-family="Fredoka,Rubik" font-weight="700" font-size="26" text-anchor="middle"><text x="30" y="57">1</text><text x="60" y="47">2</text><text x="90" y="57">3</text></g><circle cx="24" cy="40" r="5" fill="#fff6"/><circle cx="54" cy="29" r="5" fill="#fff6"/><circle cx="84" cy="40" r="5" fill="#fff6"/></svg>',
- letters:'<svg viewBox="0 0 120 120"><path d="M60 14 104 36v50L60 108 16 86V36z" fill="#fff"/><path d="M60 58 104 36v50L60 108z" fill="#e2d8ff"/><path d="M60 58 16 36v50l44 22z" fill="#f4efff"/><path d="M16 36 60 14l44 22-44 22z" fill="#fff"/><text x="38" y="92" font-family="Fredoka,Rubik" font-weight="700" font-size="34" fill="#7b5cff" text-anchor="middle">א</text><text x="82" y="92" font-family="Fredoka,Rubik" font-weight="700" font-size="34" fill="#ff5f6d" text-anchor="middle">ב</text></svg>',
+ pct:'<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="44" fill="#fff"/><path d="M60 60V16a44 44 0 0 1 44 44z" fill="#ff5f6d"/><text x="52" y="88" font-family="Assistant,sans-serif" font-weight="700" font-size="34" fill="#22204a" text-anchor="middle">%</text></svg>',
+ eq:'<svg viewBox="0 0 120 120"><rect x="12" y="28" width="96" height="64" rx="16" fill="#fff"/><text x="60" y="72" font-family="Assistant,sans-serif" font-weight="700" font-size="30" fill="#7b5cff" text-anchor="middle">x = ?</text></svg>',
+ count:'<svg viewBox="0 0 120 120"><path d="M30 70v40M60 62v48M90 70v40" stroke="#fff8" stroke-width="2"/><circle cx="30" cy="48" r="22" fill="#ff5f6d"/><circle cx="60" cy="38" r="24" fill="#ffc93c"/><circle cx="90" cy="48" r="22" fill="#22c7a0"/><g fill="#fff" font-family="Assistant,sans-serif" font-weight="700" font-size="26" text-anchor="middle"><text x="30" y="57">1</text><text x="60" y="47">2</text><text x="90" y="57">3</text></g><circle cx="24" cy="40" r="5" fill="#fff6"/><circle cx="54" cy="29" r="5" fill="#fff6"/><circle cx="84" cy="40" r="5" fill="#fff6"/></svg>',
+ letters:'<svg viewBox="0 0 120 120"><path d="M60 14 104 36v50L60 108 16 86V36z" fill="#fff"/><path d="M60 58 104 36v50L60 108z" fill="#e2d8ff"/><path d="M60 58 16 36v50l44 22z" fill="#f4efff"/><path d="M16 36 60 14l44 22-44 22z" fill="#fff"/><text x="38" y="92" font-family="Assistant,sans-serif" font-weight="700" font-size="34" fill="#7b5cff" text-anchor="middle">א</text><text x="82" y="92" font-family="Assistant,sans-serif" font-weight="700" font-size="34" fill="#ff5f6d" text-anchor="middle">ב</text></svg>',
  plus:'<svg viewBox="0 0 120 120"><rect x="10" y="22" width="54" height="54" rx="16" fill="#fff"/><rect x="56" y="48" width="54" height="54" rx="16" fill="#ffc93c"/><path d="M37 36v26M24 49h26" stroke="#2f7bff" stroke-width="9" stroke-linecap="round"/><path d="M70 75h26" stroke="#22204a" stroke-width="9" stroke-linecap="round"/></svg>',
  mult:'<svg viewBox="0 0 120 120"><path d="M60 8l14 30 32 4-24 22 7 32-29-16-29 16 7-32-24-22 32-4z" fill="#ffc93c"/><path d="M46 46l28 28M74 46 46 74" stroke="#fff" stroke-width="10" stroke-linecap="round"/></svg>',
  frac5:'<svg viewBox="0 0 120 120"><circle cx="60" cy="62" r="46" fill="#fff"/><path d="M60 62V16a46 46 0 1 1-46 46z" fill="#ff5f6d"/><path d="M60 16v92M14 62h92" stroke="#22204a" stroke-width="4"/><circle cx="60" cy="62" r="46" fill="none" stroke="#22204a" stroke-width="5"/></svg>',
- frac7:'<svg viewBox="0 0 120 120"><rect x="14" y="20" width="92" height="80" rx="18" fill="#fff"/><text x="60" y="56" font-family="Fredoka,Rubik" font-weight="700" font-size="32" fill="#7b5cff" text-anchor="middle">2</text><path d="M36 64h48" stroke="#22204a" stroke-width="5" stroke-linecap="round"/><text x="60" y="94" font-family="Fredoka,Rubik" font-weight="700" font-size="32" fill="#7b5cff" text-anchor="middle">3</text><path d="M20 58h10" stroke="#ff5f6d" stroke-width="6" stroke-linecap="round"/></svg>',
- english:'<svg viewBox="0 0 120 120"><path d="M14 22h92a10 10 0 0 1 10 10v44a10 10 0 0 1-10 10H50l-22 20v-20H14A10 10 0 0 1 4 76V32a10 10 0 0 1 10-10z" fill="#fff"/><text x="60" y="66" font-family="Fredoka,Rubik" font-weight="700" font-size="34" text-anchor="middle"><tspan fill="#ff5f6d">A</tspan><tspan fill="#2f7bff">B</tspan><tspan fill="#22c7a0">C</tspan></text></svg>',
+ frac7:'<svg viewBox="0 0 120 120"><rect x="14" y="20" width="92" height="80" rx="18" fill="#fff"/><text x="60" y="56" font-family="Assistant,sans-serif" font-weight="700" font-size="32" fill="#7b5cff" text-anchor="middle">2</text><path d="M36 64h48" stroke="#22204a" stroke-width="5" stroke-linecap="round"/><text x="60" y="94" font-family="Assistant,sans-serif" font-weight="700" font-size="32" fill="#7b5cff" text-anchor="middle">3</text><path d="M20 58h10" stroke="#ff5f6d" stroke-width="6" stroke-linecap="round"/></svg>',
+ english:'<svg viewBox="0 0 120 120"><path d="M14 22h92a10 10 0 0 1 10 10v44a10 10 0 0 1-10 10H50l-22 20v-20H14A10 10 0 0 1 4 76V32a10 10 0 0 1 10-10z" fill="#fff"/><text x="60" y="66" font-family="Assistant,sans-serif" font-weight="700" font-size="34" text-anchor="middle"><tspan fill="#ff5f6d">A</tspan><tspan fill="#2f7bff">B</tspan><tspan fill="#22c7a0">C</tspan></text></svg>',
  dict:'<svg viewBox="0 0 120 120"><rect x="16" y="14" width="74" height="94" rx="10" fill="#fff"/><path d="M28 40h50M28 58h50M28 76h34" stroke="#c9c0e6" stroke-width="5" stroke-linecap="round"/><g transform="rotate(35 86 70)"><rect x="78" y="22" width="18" height="70" rx="4" fill="#ffc93c"/><rect x="78" y="22" width="18" height="12" rx="4" fill="#ff8fb5"/><path d="M78 92h18l-9 16z" fill="#f4d3a1"/><path d="M84 102h6l-3 6z" fill="#22204a"/></g></svg>'
 };
 
@@ -272,12 +266,18 @@ const OWLC={purple:['#7b5cff','#5a3fd6','#6a4cf0'],blue:['#3b8bff','#1f62d6','#2
 let profiles=[],curId=null,profMode='local',profUid=null;
 const PR=()=>profiles.find(p=>p.id===curId)||profiles[0];
 const newId=()=>'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-const normP=p=>({id:p.id,name:String(p.name||'שחקן').slice(0,30),color:OWLC[p.color]?p.color:'purple',stars:Math.max(0,p.stars|0),best:p.best||{},known:Array.isArray(p.known)?p.known:[]});
+const GRADES=['gan','ab','cd','ef','zh'];
+const normP=p=>({id:p.id,name:String(p.name||'שחקן').slice(0,30),color:OWLC[p.color]?p.color:'purple',stars:Math.max(0,p.stars|0),best:p.best||{},known:Array.isArray(p.known)?p.known:[],grade:GRADES.includes(p.grade)?p.grade:'',today:p.today&&typeof p.today==='object'?p.today:null});
+/* grade and today's game: kept on the device too, so they work even before the account rules allow them */
+let EXTRA=store.get('bl-pextra',{});
+const gradeOf=p=>p?(p.grade||EXTRA[p.id]?.grade||''):'';
+const todayOf=p=>{if(!p)return null;const a=p.today,b=EXTRA[p.id]?.today;const t=a&&b?((b.at||0)>(a.at||0)?b:a):(a||b||null);return t&&t.g?t:null};
+function setKidX(id,patch){EXTRA={...EXTRA,[id]:{...(EXTRA[id]||{}),...patch}};store.set('bl-pextra',EXTRA);const p=profiles.find(x=>x.id===id);if(p){Object.assign(p,patch);saveProf()}cloudOp(c=>c.update(id,patch))}
 function localProfiles(){let a=store.get('bl-profiles',null);if(!Array.isArray(a)||!a.length){a=[{id:newId(),name:'שחקן',color:'purple',stars:store.get('bl-stars',0),best:store.get('bl-best',{}),known:store.get('bl-en-known',[]),fresh:true}];store.set('bl-profiles',a)}return a.map(p=>({...normP(p),fresh:p.fresh}))}
 function saveProf(){if(profMode==='local')store.set('bl-profiles',profiles);else store.set('bl-pcache-'+profUid,profiles)}
 function cloudOp(fn){if(profMode!=='cloud'||!window.cloud?.profiles||!window.cloud.user)return;fn(window.cloud.profiles).catch(e=>console.warn('profile sync failed',e))}
 function useProfile(id,greet){if(!profiles.length)return;curId=profiles.some(p=>p.id===id)?id:profiles[0].id;store.set(profMode==='cloud'?'bl-cur-'+profUid:'bl-cur',curId);const p=PR();stars=p.stars;known=new Set(p.known);drawHud();
- if(greet){SFX.pop();toast(`שלום ${p.name}! בהצלחה`);say(`שלום ${p.name}`)}if(!$('#vHome').hidden)drawHome()}
+ if(greet){SFX.pop();toast(`שלום ${p.name}! בהצלחה`);say(`שלום ${p.name}`)}if(!$('#vHome').hidden)drawHome();if(!$('#vPar').hidden)drawPar()}
 async function loadProfiles(){const c=window.cloud;
  if(c?.user){profMode='cloud';profUid=c.user.uid;const cache=store.get('bl-pcache-'+profUid,null);if(Array.isArray(cache)&&cache.length){profiles=cache.map(normP);useProfile(store.get('bl-cur-'+profUid))}
   try{let list=(await c.profiles.list()).map(normP);
@@ -289,17 +289,17 @@ async function loadProfiles(){const c=window.cloud;
    profiles=list;saveProf();useProfile(store.get('bl-cur-'+profUid));
    if(profiles.length>1&&!sessionStorage.getItem('bl-picked'))openPicker()}
   catch(e){console.warn('profiles load failed',e);if(!profiles.length){profMode='local';profiles=localProfiles();useProfile(store.get('bl-cur'))}}}
- else{profMode='local';profUid=null;profiles=localProfiles();useProfile(store.get('bl-cur'))}}
-function createProfile(name,color){const p=normP({id:newId(),name,color,stars:0,best:{},known:[]});profiles.push(p);saveProf();cloudOp(c=>c.create(p));return p}
+ else{profMode='local';profUid=null;profiles=localProfiles();useProfile(store.get('bl-cur'));if(profiles.length>1&&!sessionStorage.getItem('bl-picked'))openPicker()}}
+function createProfile(name,color,grade){const p=normP({id:newId(),name,color,stars:0,best:{},known:[]});profiles.push(p);saveProf();cloudOp(c=>c.create(p));if(grade)setKidX(p.id,{grade});return p}
 function editProfile(id,patch){const p=profiles.find(x=>x.id===id);if(!p)return;Object.assign(p,patch);delete p.fresh;saveProf();cloudOp(c=>c.update(id,patch));drawHud()}
 function removeProfile(id){if(profiles.length<2)return;profiles=profiles.filter(p=>p.id!==id);saveProf();cloudOp(c=>c.remove(id));if(curId===id)useProfile(profiles[0].id);}
 
 /* picker dialog */
-let pmEdit=false,pmColor='blue';
+let pmEdit=false,pmColor='blue',pmGrade='';
 function openPicker(mode){const m=$('#profModal');m.hidden=false;document.body.style.overflow='hidden';drawPicker(mode)}
 function closePicker(){$('#profModal').hidden=true;document.body.style.overflow='';sessionStorage.setItem('bl-picked','1')}
 function drawPicker(mode){const b=$('#pmBody');const sw=sel=>`<div class="sws">${Object.keys(OWLC).map(k=>`<button type="button" class="swc${k===sel?' on':''}" data-col="${k}" style="background:${OWLC[k][0]}" aria-label="צבע ${k}"></button>`).join('')}</div>`;
- if(mode==='new'){$('#pmT').textContent='ילד/ה חדש/ה';b.innerHTML=`<div class="newp"><div class="pt-owl big" id="pmPrev">${OWL('happy',true,pmColor)}</div><label for="pmName">איך קוראים לך?</label><input type="text" id="pmName" maxlength="30" placeholder="השם שלך" autocomplete="off"><label>איזה צבע ינשוף?</label>${sw(pmColor)}<div class="row"><button class="btn green" id="pmCreate">יצירה</button>${profiles.length?'<button class="btn alt" id="pmBack">חזרה</button>':''}</div></div>`;setTimeout(()=>$('#pmName')?.focus(),50);return}
+ if(mode==='new'){$('#pmT').textContent='ילד/ה חדש/ה';b.innerHTML=`<div class="newp"><div class="pt-owl big" id="pmPrev">${OWL('happy',true,pmColor)}</div><label for="pmName">איך קוראים לך?</label><input type="text" id="pmName" maxlength="30" placeholder="השם שלך" autocomplete="off"><label>איזה צבע ינשוף?</label>${sw(pmColor)}<label>גן או כיתה?</label><div class="chips gch" id="pmGr">${GRADES.map(k=>`<button type="button" class="chip${k===pmGrade?' on':''}" data-pg="${k}">${AN[k]}</button>`).join('')}</div><div class="row"><button class="btn green" id="pmCreate">יצירה</button>${profiles.length?'<button class="btn alt" id="pmBack">חזרה</button>':''}</div></div>`;setTimeout(()=>$('#pmName')?.focus(),50);return}
  $('#pmT').textContent=pmEdit?'עריכת פרופילים':'מי משחק עכשיו?';
  if(pmEdit){b.innerHTML=`<div class="pedit">${profiles.map(p=>`<div class="per" data-id="${p.id}"><span class="pt-owl">${OWL('',false,p.color)}</span><div class="pef"><input type="text" value="${esc(p.name)}" maxlength="30" data-name aria-label="שם">${sw(p.color)}</div>${profiles.length>1?`<button class="btn alt" data-del>מחיקה</button>`:''}</div>`).join('')}</div><div class="row"><button class="btn" id="pmDone">סיום</button></div>`;return}
  b.innerHTML=`<div class="pgrid">${profiles.map(p=>`<button class="pt${p.id===curId?' on':''}" data-p="${p.id}"><span class="pt-owl">${OWL('',true,p.color)}</span><b>${esc(p.name)}</b><small>${STAR}${p.stars} · ${LV[level(p.stars)]}</small></button>`).join('')}<button class="pt add" id="pmAdd"><span class="plusc">+</span><b>ילד/ה חדש/ה</b></button></div><div class="row"><button class="btn alt" id="pmEditBtn">עריכה</button></div>
@@ -314,7 +314,8 @@ $('#profModal').addEventListener('click',e=>{const t=e.target;
  if(t.closest('#pmDone')){pmEdit=false;drawPicker();return}
  const sw=t.closest('[data-col]');if(sw){const row=sw.closest('.per');if(row){editProfile(row.dataset.id,{color:sw.dataset.col});drawPicker()}else{pmColor=sw.dataset.col;$('#pmPrev').innerHTML=OWL('happy',true,pmColor);sw.parentNode.querySelectorAll('.swc').forEach(x=>x.classList.toggle('on',x===sw));SFX.pop()}return}
  const del=t.closest('[data-del]');if(del){if(del.dataset.sure){removeProfile(del.closest('.per').dataset.id);drawPicker()}else{del.dataset.sure=1;del.textContent='בטוח? הכוכבים יימחקו';del.classList.add('red');del.classList.remove('alt')}return}
- if(t.closest('#pmCreate')){const n=$('#pmName').value.trim();if(!n){$('#pmName').focus();return}const p=createProfile(n,pmColor);useProfile(p.id,true);closePicker();cannons(1,40)}});
+ const pg=t.closest('[data-pg]');if(pg){pmGrade=pg.dataset.pg;$('#pmGr').querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===pg));SFX.pop();return}
+ if(t.closest('#pmCreate')){const n=$('#pmName').value.trim();if(!n){$('#pmName').focus();return}const p=createProfile(n,pmColor,pmGrade);pmGrade='';useProfile(p.id,true);closePicker();cannons(1,40)}});
 $('#profModal').addEventListener('change',e=>{if(e.target.matches('[data-name]')){const v=e.target.value.trim();if(v)editProfile(e.target.closest('.per').dataset.id,{name:v})}});
 $('#profModal').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='pmName')$('#pmCreate').click();if(e.key==='Escape'&&profiles.length){pmEdit=false;closePicker()}});
 $('#profBtn').onclick=()=>openPicker();
@@ -324,10 +325,10 @@ const AGES=[['all','כל הגילאים'],['gan','גן'],['ab','א׳–ב׳'],['
 const AN=Object.fromEntries(AGES);
 const AGE_SUB={all:'הכל',gan:'3–6',ab:'6–8',cd:'8–10',ef:'10–12',zh:'12–14'};
 const GAMES=[
- {id:'english',t:'מילים באנגלית',d:'כרטיסיות שמתהפכות ומדברות, התאמה, הקשבה וזיכרון. בלי לכתוב באנגלית.',ages:['ab','cd','ef'],cat:'אנגלית',c:'#2f7bff,#5cc8ff'},
- {id:'gram',t:'דקדוק באנגלית',d:'חזרה למבחן: יחיד ורבים, כינויי גוף, a/an, there is, am/is/are, have/has. בוחרים תשובה, בלי לכתוב.',ages:['cd','ef'],cat:'אנגלית',c:'#7b5cff,#2f7bff'},
- {id:'dict',t:'הכתבה בעברית',d:'שומעים מילה, כותבים, ומיד יודעים אם זה נכון.',ages:['ab','cd','ef'],cat:'עברית',c:'#22c7a0,#7be0b0'},
- {id:'count',t:'סופרים יחד',d:'כמה יש בתמונה? סופרים ולוחצים על המספר.',ages:['gan'],cat:'חשבון',c:'#ff9a2e,#ffc93c'},
+ {id:'english',t:'מילים באנגלית',d:'כרטיסיות שמתהפכות ומדברות, התאמה, הקשבה וזיכרון. בלי לכתוב באנגלית.',ages:['ab','cd','ef','zh'],cat:'אנגלית',c:'#2f7bff,#5cc8ff'},
+ {id:'gram',t:'דקדוק באנגלית',d:'חזרה למבחן: יחיד ורבים, כינויי גוף, a/an, there is, am/is/are, have/has. בוחרים תשובה, בלי לכתוב.',ages:['cd','ef','zh'],cat:'אנגלית',c:'#7b5cff,#2f7bff'},
+ {id:'dict',t:'הכתבה בעברית',d:'שומעים מילה, כותבים, ומיד יודעים אם זה נכון.',ages:['ab','cd','ef','zh'],cat:'עברית',c:'#22c7a0,#7be0b0'},
+ {id:'count',t:'סופרים יחד',d:'כמה יש בתמונה? סופרים ולוחצים על המספר.',ages:['gan','ab'],cat:'חשבון',c:'#ff9a2e,#ffc93c'},
  {id:'letters',t:'האות הראשונה',d:'רואים תמונה, שומעים את המילה ובוחרים באיזו אות היא מתחילה.',ages:['gan','ab'],cat:'עברית',c:'#7b5cff,#a98bff'},
  {id:'colors',t:'הכרת צבעים',d:'שומעים שם של צבע ולוחצים על הצבע הנכון.',ages:['gan'],cat:'הכרת העולם',c:'#ff5f6d,#ffc93c'},
  {id:'shapes',t:'צורות',d:'עיגול, ריבוע, משולש ועוד: שומעים ומוצאים את הצורה.',ages:['gan'],cat:'חשבון',c:'#22c7a0,#2f7bff'},
@@ -340,27 +341,86 @@ const GAMES=[
  {id:'opp',t:'הפכים',d:'גדול או קטן? חם או קר? מוצאים את המילה ההפוכה.',ages:['ab','cd'],cat:'עברית',c:'#ff9a2e,#ff5f6d'},
  {id:'clock',t:'מה השעה?',d:'קוראים שעון מחוגים: שעות שלמות, חצאים, רבעים ודקות.',ages:['ab','cd'],cat:'חשבון',c:'#5cc8ff,#2f7bff'},
  {id:'plus',t:'חיבור וחיסור',d:'תרגילים עד 20, כולל מספר חסר.',ages:['ab'],cat:'חשבון',c:'#2f7bff,#7b5cff'},
- {id:'mult',t:'לוח הכפל',d:'כפל וחילוק עד 100.',ages:['cd'],cat:'חשבון',c:'#ff5f6d,#ff9a8a'},
+ {id:'mult',t:'לוח הכפל',d:'כפל וחילוק עד 100.',ages:['cd','ef'],cat:'חשבון',c:'#ff5f6d,#ff9a8a'},
  {id:'pct',t:'אחוזים',d:'אחוז מכמות, שבר לאחוז, הנחות במחיר וכמה אחוז זה.',ages:['ef','zh'],cat:'חשבון',c:'#22c7a0,#ffc93c'},
  {id:'frac5',t:'שברים · כיתה ה׳',d:'איזה חלק צבוע, השוואה, שברים שווים, חיבור, מספר מעורב וחלק מכמות.',ages:['ef'],cat:'חשבון',c:'#ff6fb5,#ffb0d6'},
  {id:'frac7',t:'שברים · כיתה ז׳',d:'מכנה משותף, כפל, חילוק, צמצום ושברים שליליים.',ages:['zh'],cat:'חשבון',c:'#5a3fd6,#22c7a0'},
  {id:'eq',t:'משוואות',d:'מוצאים את x: משוואות עם סוגריים, שברים ו־x בשני האגפים.',ages:['zh'],cat:'חשבון',c:'#22204a,#7b5cff'}
 ];
-let age=store.get('bl-age','all');
-const HELLO=['היי! מה נלמד היום?','כל תשובה נכונה שווה כוכב!','5 תשובות ברצף? בונוס!','Hello! מוכנים לאנגלית?','בחרו גיל, ויאללה משחקים!','לחצו עליי, אני לא נושכת 😊'];
+const HELLO=['היי! מה נלמד היום?','כל תשובה נכונה שווה כוכב!','5 תשובות ברצף? בונוס!','Hello! מוכנים לאנגלית?','לוחצים על הכפתור הגדול, ויאללה!','לחצו עליי, אני לא נושכת 😊'];
 let hi=0;
-function drawHome(){
- $('#ages').innerHTML=AGES.map(([k,n])=>`<button class="age${k===age?' on':''}" data-a="${k}">${k==='all'?'כולם':n}<small>${k==='all'?'כל הגילאים':'גילאי '+AGE_SUB[k]}</small></button>`).join('');
- const list=GAMES.filter(g=>(age==='all'||g.ages.includes(age))&&(!hiddenG(g.id)||isAdm)),best=BEST();
- $('#gTitle').textContent=age==='all'?'כל המשחקים':'משחקים ל'+AN[age];
- $('#games').innerHTML=list.map(g=>{const b=best[g.id]||0;return `<a class="game" href="#play-${g.id}"><div class="art" style="background:linear-gradient(135deg,${g.c})">${ART[g.id]}</div>${b?`<span class="won" title="השיא שלכם">${STAR.repeat(b)}${STAR0.repeat(3-b)}</span>`:''}<div class="b"><h3>${g.t}${hiddenG(g.id)?' <span class="tag hid">מוסתר מכולם</span>':''}</h3><p>${g.d}</p><div class="tags"><span class="tag">${g.cat}</span>${g.ages.map(a=>`<span class="tag">${AN[a]}</span>`).join('')}</div></div></a>`}).join('');
+const DOORS=[['math','חשבון',['חשבון'],'#f0c98a','1+2'],['heb','עברית',['עברית'],'#b9d3a8','אב'],['en','אנגלית',['אנגלית'],'#a9cde0','ABC'],['think','חשיבה',['חשיבה','הכרת העולם'],'#f2b8a0','?']];
+const okG=g=>!hiddenG(g.id)||isAdm;
+const artBg=g=>(DOORS.find(d=>d[2].includes(g.cat))||DOORS[0])[3];
+const gamesFor=(door,gr)=>GAMES.filter(g=>okG(g)&&(door==='all'||DOORS.find(d=>d[0]===door)[2].includes(g.cat))&&(!gr||g.ages.includes(gr)));
+const dayN=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
+const hashS=t=>[...String(t)].reduce((h,c)=>(h*31+c.charCodeAt(0))|0,7);
+/* today's game: the one a parent chose, or one the owl picks for the child's grade, a different one each day */
+function todayFor(p){const t=todayOf(p);if(t?.g&&(t.l||GAMES.some(g=>g.id===t.g&&okG(g))))return t;
+ const pool=gamesFor('all',gradeOf(p));if(!pool.length)return null;return{g:pool[Math.abs(dayN()+hashS(p?.id||''))%pool.length].id,auto:true}}
+const todayHref=t=>t?(t.l?'#list-'+t.l:'#play-'+t.g):'#home';
+const todayName=t=>{if(!t)return'';const g=GAMES.find(x=>x.id===t.g);return t.l?(t.t||g?.t||''):(g?.t||'')};
+function gameCard(g){const b=BEST()[g.id]||0;return `<a class="game" href="#play-${g.id}"><div class="art" style="background:${artBg(g)}">${ART[g.id]}</div>${b?`<span class="won" title="השיא שלכם">${STAR.repeat(b)}${STAR0.repeat(3-b)}</span>`:''}<div class="b"><h3>${g.t}${hiddenG(g.id)?' <span class="tag hid">מוסתר מכולם</span>':''}</h3><p>${g.d}</p></div></a>`}
+function drawHome(){const p=PR(),gr=gradeOf(p),nm=p?.name&&p.name!=='שחקן'?p.name:'';
+ $('#kGrade').innerHTML=gr?'':`<div class="gask"><b>${nm?'באיזה גן או כיתה '+esc(nm)+'?':'באיזה גן או כיתה את/ה?'}</b><div class="chips gch">${GRADES.map(k=>`<button type="button" class="chip" data-kg="${k}">${AN[k]}</button>`).join('')}</div></div>`;
+ const t=todayFor(p),g=t&&GAMES.find(x=>x.id===t.g),el=$('#today');
+ if(g){el.hidden=false;el.href=todayHref(t);el.innerHTML=`<span class="tart" style="background:${artBg(g)}">${ART[g.id]}</span><span class="tt"><small>המשחק של היום</small><b>${esc(todayName(t))}</b><em>${t.auto?'הינשופה בחרה בשבילך':'ההורים בחרו בשבילך'}</em></span><span class="tgo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 5v14L5 12z" fill="currentColor"/></svg></span>`}else el.hidden=true;
+ $('#doors').innerHTML=DOORS.map(([id,n,,c,gl])=>{const k=gamesFor(id,gr).length;return k?`<a class="door" href="#door-${id}" style="--dc:${c}"><span class="dg${id==='en'?' en':''}">${gl}</span><b>${n}</b><small>${k===1?'משחק אחד':k+' משחקים'}</small></a>`:''}).join('');
  const l=level(),lo=lvAt(l),hiS=lvAt(l+1),last=l===LV.length-1;
  $('#me').innerHTML=`<div class="st">${STAR}<span>${stars}</span></div><div class="lb"><div class="lv">${LV[l]}</div><div class="bar"><i style="width:${last?100:Math.round((stars-lo)/(hiS-lo)*100)}%"></i></div><span class="note">${last?'הגעתם לשלב הכי גבוה!':`עוד ${hiS-stars} כוכבים לשלב "${LV[l+1]}"`}</span></div>`;
- const f=$('#floaters');if(!f.firstChild){const it=['א','ב','ג','1','2','3','½','A','B','C','+','×','ש','?','¾','=','ת'],cl=['#fff','#ffc93c','#ff5f6d','#7b5cff','#22c7a0','#2f7bff'];f.innerHTML=it.map((t,k)=>`<span style="top:${8+((k*37)%60)}%;left:${(k*53+7)%92}%;font-size:${22+((k*13)%26)}px;color:${cl[k%cl.length]};animation-delay:${-(k*0.7)}s;animation-duration:${6+(k%5)}s">${t}</span>`).join('')}
+ $('#bubble').textContent=nm?`היי ${nm}! מה נלמד היום?`:HELLO[0];
+ const o=$('#heroOwl');if(o&&p)o.innerHTML=OWL('',true,p.color);
 }
-$('#ages').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;age=b.dataset.a;store.set('bl-age',age);SFX.pop();drawHome();$('#gTitle').scrollIntoView({behavior:RM()?'auto':'smooth',block:'start'})});
+$('#kGrade').addEventListener('click',e=>{const b=e.target.closest('[data-kg]');if(!b||!PR())return;setKidX(PR().id,{grade:b.dataset.kg});SFX.pop();confetti(40,b);drawHome()});
+function drawDoor(id){const d=DOORS.find(x=>x[0]===id),gr=id==='all'?'':gradeOf(PR());$('#dTitle').textContent=id==='all'?'כל המשחקים':d[1];
+ const list=gamesFor(id,gr);$('#games').innerHTML=list.length?list.map(gameCard).join(''):'<div class="empty"><h3>עוד אין כאן משחקים לגיל הזה</h3></div>'}
 $('#heroOwl').onclick=()=>{owlMood($('#heroOwl .owl'),'happy');SFX.pop();hi=(hi+1)%HELLO.length;const b=$('#bubble');b.textContent=HELLO[hi];b.style.animation='none';void b.offsetWidth;b.style.animation=''};
-setInterval(()=>{if($('#vHome').hidden||document.hidden)return;hi=(hi+1)%HELLO.length;const b=$('#bubble');b.textContent=HELLO[hi];b.style.animation='none';void b.offsetWidth;b.style.animation=''},6000);
+
+/* ---------- parents' corner ---------- */
+let parLists=null,gateQ=null;
+async function loadParLists(){try{const m=await C().mine();parLists=[...BUILTIN,...m]}catch(e){parLists=[...BUILTIN]}if(!$('#vPar').hidden)drawPar()}
+function todaySel(p){const t=todayOf(p),cur=t?(t.l?'l:'+t.l:'g:'+t.g):'',gr=gradeOf(p);
+ const og=DOORS.map(([id,n])=>{const gs=gamesFor(id,gr);return gs.length?`<optgroup label="${n}">${gs.map(g=>`<option value="g:${g.id}"${cur==='g:'+g.id?' selected':''}>${g.t}</option>`).join('')}</optgroup>`:''}).join('');
+ const ls=(parLists||BUILTIN).filter(l=>l.type==='dict'||l.type==='english');
+ return `<select data-today aria-label="המשחק של היום"><option value="">הינשופה בוחרת לבד</option>${og}${ls.length?`<optgroup label="הרשימות שלי">${ls.map(l=>`<option value="l:${esc(l.id)}"${cur==='l:'+l.id?' selected':''}>${l.type==='dict'?'הכתבה':'אנגלית'}: ${esc(l.title)}</option>`).join('')}</optgroup>`:''}</select>`}
+function kidCard(p){const gr=gradeOf(p),t=todayFor(p),played=GAMES.filter(g=>p.best?.[g.id]);
+ return `<section class="pkid" data-id="${p.id}"><div class="pkh"><span class="pt-owl">${OWL('',false,p.color)}</span><b>${esc(p.name)}</b><span class="tag">${STAR}${p.stars} · ${LV[level(p.stars)]}</span></div>
+ <div class="pl">גן או כיתה</div><div class="chips gch">${GRADES.map(k=>`<button type="button" class="chip${k===gr?' on':''}" data-pgr="${k}">${AN[k]}</button>`).join('')}</div>
+ <div class="pl">המשחק של היום</div>${todaySel(p)}
+ <div class="row start"><a class="btn sm" href="${todayHref(t)}" data-try>▶ לנסות</a><button type="button" class="btn alt sm" data-share>שליחת קישור</button></div>
+ <details class="prog"><summary>התקדמות${played.length?' ('+played.length+' משחקים)':''}</summary>${played.length?`<ul>${played.map(g=>`<li><span>${g.t}</span><span>${STAR.repeat(p.best[g.id])}${STAR0.repeat(3-p.best[g.id])}</span></li>`).join('')}</ul>`:'<p class="note">עוד לא סיימו משחק.</p>'}</details></section>`}
+function drawPar(){const b=$('#parBody');
+ if(!sessionStorage.getItem('bl-par')){if(!gateQ)gateQ=[ri(6,9),ri(6,9)];
+  b.innerHTML=`<div class="panel gate"><h3>רק להורים</h3><p>כדי להיכנס, פתרו את התרגיל:</p><label for="gateIn" class="gq"><span class="ltr">${gateQ[0]} × ${gateQ[1]} =</span></label><input id="gateIn" type="text" inputmode="numeric" autocomplete="off" aria-describedby="gateF"><div class="row"><button class="btn" id="gateGo">כניסה</button><a class="btn alt" href="#home">חזרה</a></div><p class="fb" id="gateF" aria-live="polite"></p></div>`;
+  setTimeout(()=>$('#gateIn')?.focus(),50);return}
+ if(!parLists)loadParLists();
+ b.innerHTML=`<p class="pint">כאן בוחרים לכל ילד את המשחק של היום. הילד פותח את האתר, רואה כפתור אחד גדול, ומתחיל.</p>
+ <div class="pkids">${profiles.map(kidCard).join('')}</div>
+ <div class="row start"><button type="button" class="btn alt sm" id="parAdd">+ ילד/ה חדש/ה</button><button type="button" class="btn alt sm" id="parEdit">עריכת שמות וצבעים</button></div>
+ <h3 class="psec">כלים להורים</h3>
+ <div class="ptools">
+  <a class="ptool" href="#lists"><b>הרשימות שלי</b><span>בונים הכתבה בעברית או מילים באנגלית</span></a>
+  <a class="ptool" href="#library"><b>ספרייה משותפת</b><span>רשימות שמשפחות אחרות שיתפו</span></a>
+  <a class="ptool" href="#worksheets"><b>דפי עבודה</b><span>פותרים במסך או מדפיסים</span></a>
+  <a class="ptool" href="#door-all"><b>כל המשחקים</b><span>כל המשחקים, לכל הגילאים</span></a>
+  ${isAdm?'<a class="ptool" href="#admin"><b>ניהול האתר</b><span>הודעות, משחקים מוסתרים ודיווחים</span></a>':''}
+ </div>
+ <h3 class="psec">החשבון</h3><div id="acct" class="acct"></div>
+ <p class="note">${C().mode==='cloud'?'כניסה עם Google שומרת את הילדים, הכוכבים והרשימות, ורואים אותם בכל מכשיר.':'כרגע הכול נשמר רק במכשיר הזה.'}</p>`;
+ drawAcct()}
+$('#parBody').addEventListener('click',async e=>{const t=e.target;
+ if(t.closest('#gateGo')){const v=parseInt(($('#gateIn').value||'').replace(/\D/g,''),10);if(v===gateQ[0]*gateQ[1]){sessionStorage.setItem('bl-par','1');gateQ=null;drawPar()}else{$('#gateF').textContent='לא נכון, נסו שוב.';$('#gateF').className='fb bad';$('#gateIn').select()}return}
+ if(t.closest('#parAdd')){openPicker('new');return}
+ if(t.closest('#parEdit')){pmEdit=true;openPicker();return}
+ const card=t.closest('.pkid');if(!card)return;const p=profiles.find(x=>x.id===card.dataset.id);if(!p)return;
+ const g=t.closest('[data-pgr]');if(g){setKidX(p.id,{grade:g.dataset.pgr});SFX.pop();drawPar();return}
+ if(t.closest('[data-share]')){const tt=todayFor(p),url=location.href.split('#')[0]+todayHref(tt),text=`${p.name}, המשחק של היום: ${todayName(tt)}`;
+  if(navigator.share){try{await navigator.share({title:'שלומית לומדת',text,url})}catch(err){}return}
+  try{await navigator.clipboard.writeText(url);toast('הקישור הועתק. אפשר להדביק אותו בהודעה.')}catch(err){prompt('העתיקו את הקישור:',url)}}});
+$('#parBody').addEventListener('change',e=>{const s=e.target.closest('[data-today]');if(!s)return;const p=profiles.find(x=>x.id===s.closest('.pkid').dataset.id);if(!p)return;const v=s.value;
+ let today=null;if(v.startsWith('g:'))today={g:v.slice(2),at:Date.now()};else if(v.startsWith('l:')){const l=(parLists||BUILTIN).find(x=>x.id===v.slice(2));if(l)today={g:l.type==='dict'?'dict':'english',l:l.id,t:String(l.title).slice(0,80),at:Date.now()}}
+ setKidX(p.id,{today:today||{g:'',at:Date.now()}});toast(today?'נשמר! זה המשחק של היום של '+p.name:'הינשופה תבחר לבד');drawPar()});
+$('#parBody').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='gateIn')$('#gateGo').click()});
 
 /* ---------- quiz engine ---------- */
 let curGame='';
@@ -452,7 +512,7 @@ const genPattern=()=>{
 
 const clockSVG=(h,m)=>{const ha=(h%12)*30+m*.5,ma=m*6;let n='';for(let k=1;k<=12;k++){const a=k*Math.PI/6;n+=`<text x="${(50+37*Math.sin(a)).toFixed(1)}" y="${(50-37*Math.cos(a)+4.5).toFixed(1)}">${k}</text>`}
  let t='';for(let k=0;k<60;k++){if(k%5)t+=`<path d="M50 4v2" transform="rotate(${k*6} 50 50)"/>`}
- return `<svg class="clock" viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="#fff" stroke="#22204a" stroke-width="3"/><g stroke="#b8b0d8" stroke-width="1">${t}</g><g font-family="Fredoka,Rubik" font-weight="700" font-size="12" fill="#22204a" text-anchor="middle">${n}</g><path d="M50 50V27" stroke="#ff5f6d" stroke-width="5" stroke-linecap="round" transform="rotate(${ha} 50 50)"/><path d="M50 50V13" stroke="#2f7bff" stroke-width="3" stroke-linecap="round" transform="rotate(${ma} 50 50)"/><circle cx="50" cy="50" r="4" fill="#22204a"/></svg>`};
+ return `<svg class="clock" viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="#fff" stroke="#22204a" stroke-width="3"/><g stroke="#b8b0d8" stroke-width="1">${t}</g><g font-family="Assistant,sans-serif" font-weight="700" font-size="12" fill="#22204a" text-anchor="middle">${n}</g><path d="M50 50V27" stroke="#ff5f6d" stroke-width="5" stroke-linecap="round" transform="rotate(${ha} 50 50)"/><path d="M50 50V13" stroke="#2f7bff" stroke-width="3" stroke-linecap="round" transform="rotate(${ma} 50 50)"/><circle cx="50" cy="50" r="4" fill="#22204a"/></svg>`};
 const tfmt=(h,m)=>`${((h-1+12)%12)+1}:${String((m+60)%60).padStart(2,'0')}`;
 const genClock=()=>{const lv=pick(['h','h','half','half','quarter','five']),h=ri(1,12),m=lv==='h'?0:lv==='half'?30:lv==='quarter'?pick([15,45]):ri(1,11)*5;
  const r=tfmt(h,m),s=new Set([r]),o=[r];
@@ -1115,7 +1175,7 @@ $('#libList').addEventListener('click',async e=>{const b=e.target.closest('[data
   const f=card.querySelector('.repf');f.querySelector('[data-x]').onclick=()=>f.remove();
   f.onsubmit=async ev=>{ev.preventDefault();const r=f.querySelector('select').value+(f.querySelector('input').value.trim()?': '+f.querySelector('input').value.trim():'');try{await window.cloud.report(l,r);f.outerHTML='<p class="note">תודה! הדיווח נשלח למנהל האתר.</p>'}catch(err){f.insertAdjacentHTML('beforeend','<p class="note">השליחה נכשלה. נסו שוב.</p>')}};return}
  if(b.dataset.act==='copy'){if(needLogin()){C().signIn();return}b.disabled=true;try{await C().save({type:l.type,title:l.title,grade:l.grade,words:l.words,shared:false});b.textContent='נוסף לרשימות שלי'}catch(err){b.disabled=false;b.textContent='לא הצלחנו להעתיק'}}});
-function drawAcct(){const c=C(),a=$('#acct');if(c.mode!=='cloud'){a.innerHTML='';return}
+function drawAcct(){const c=C(),a=$('#acct');if(!a)return;if(c.mode!=='cloud'){a.innerHTML='';return}
  a.innerHTML=c.user?`${c.user.photo?`<img src="${esc(c.user.photo)}" alt="" referrerpolicy="no-referrer">`:''}<span>${esc(c.user.name.split(' ')[0]||'')}</span><button data-logout>יציאה</button>`:'<button data-login>כניסה עם Google</button>'}
 document.addEventListener('click',e=>{if(e.target.closest('[data-login]'))C().signIn().catch(()=>{});if(e.target.closest('[data-logout]'))C().signOut()});
 addEventListener('cloud',()=>{drawAcct();loadSite();const u=window.cloud?.user?.uid||null;if(u!==profUid)loadProfiles();const h=location.hash.slice(1);if(h==='lists'||h==='library'||h.startsWith('list-'))route()});
@@ -1127,9 +1187,8 @@ const hiddenB=id=>(SITE.hiddenBuiltin||[]).includes(id);
 function applySite(){
  const a=$('#ann'),t=(SITE.annOn&&SITE.announcement)||'';a.hidden=!t;a.textContent=t;
  document.querySelectorAll('#nav a[data-v^="play-"]').forEach(x=>x.hidden=hiddenG(x.dataset.v.slice(5))&&!isAdm);
- $('#navAdmin').hidden=!isAdm;
 }
-async function loadSite(){const c=window.cloud;if(!c)return;try{SITE=await c.site()}catch(e){SITE={}}isAdm=await c.admin.check();applySite();const h=location.hash.slice(1)||'home';if(h==='home'||h==='admin'||h==='library')route()}
+async function loadSite(){const c=window.cloud;if(!c)return;try{SITE=await c.site()}catch(e){SITE={}}isAdm=await c.admin.check();applySite();const h=location.hash.slice(1)||'home';if(h==='home'||h==='admin'||h==='library'||h==='parents'||h.startsWith('door-'))route()}
 const fmtD=t=>t?.seconds?new Date(t.seconds*1000).toLocaleDateString('he-IL'):'';
 let admTab='reports',admData={reports:[],shared:[],blocked:[]};
 async function drawAdmin(){
@@ -1159,7 +1218,7 @@ function renderAdmin(){
   h+=`<input type="search" id="admQ" placeholder="חיפוש לפי שם או מילה" class="asearch">`+(shared.length?`<div id="admLists">${shared.slice().sort((a,b)=>(b.featured?1:0)-(a.featured?1:0)).map(l=>lrow(l)).join('')}</div>`:'<div class="empty"><h3>אין רשימות משותפות</h3></div>');
  }
  if(admTab==='games'){
-  h+=`<p>משחק מוסתר לא מופיע בעמוד הבית ובתפריט לאף אחד חוץ ממנהלים.</p><div class="agames">${GAMES.map(g=>`<label class="ag"><span class="agi" style="background:linear-gradient(135deg,${g.c})">${ART[g.id]}</span><b>${g.t}</b><span class="sw"><input type="checkbox" data-game="${g.id}"${hiddenG(g.id)?'':' checked'}><i></i></span></label>`).join('')}</div>
+  h+=`<p>משחק מוסתר לא מופיע בעמוד הבית ובתפריט לאף אחד חוץ ממנהלים.</p><div class="agames">${GAMES.map(g=>`<label class="ag"><span class="agi" style="background:${artBg(g)}">${ART[g.id]}</span><b>${g.t}</b><span class="sw"><input type="checkbox" data-game="${g.id}"${hiddenG(g.id)?'':' checked'}><i></i></span></label>`).join('')}</div>
   <h3 style="margin-top:26px">רשימות מובנות בספרייה</h3><div class="agames">${BUILTIN.map(b=>`<label class="ag"><b>${esc(b.title)}</b><span class="sw"><input type="checkbox" data-bi="${b.id}"${hiddenB(b.id)?'':' checked'}><i></i></span></label>`).join('')}</div><p class="note" id="admGMsg"></p>`;
  }
  if(admTab==='ann'){
@@ -1194,25 +1253,27 @@ $('#vAdmin').addEventListener('input',e=>{if(e.target.id!=='admQ')return;const q
 
 /* ---------- router ---------- */
 const RUN={count:el=>quiz(el,genCount),letters:el=>quiz(el,genLetter),plus:el=>quiz(el,genPlus),mult:el=>quiz(el,genMult),frac5:el=>quiz(el,genF5),frac7:el=>quiz(el,genF7),colors:el=>quiz(el,genColor),shapes:el=>quiz(el,genShape),abc:el=>quiz(el,genAbc),ennum:el=>quiz(el,genEnNum),encol:el=>quiz(el,genEnColor),enani:el=>quiz(el,genEnAni),enfood:el=>quiz(el,genEnFood),pattern:el=>quiz(el,genPattern),opp:el=>quiz(el,genOpp),clock:el=>quiz(el,genClock),pct:el=>quiz(el,genPct),eq:el=>quiz(el,genEq),english,dict,gram};
-const INTRO={colors:'הקשיבו לשם הצבע ולחצו עליו. לחיצה על הרמקול משמיעה שוב.',shapes:'הקשיבו לשם הצורה ולחצו עליה.',enfood:'הקשיבו לשם הפרי או הירק באנגלית ולחצו על התמונה. לחיצה על הרמקול משמיעה שוב.',enani:'הקשיבו לשם החיה באנגלית ולחצו על התמונה. לחיצה על הרמקול משמיעה שוב.',encol:'הקשיבו לצבע באנגלית ולחצו עליו. לחיצה על הרמקול משמיעה שוב.',ennum:'הקשיבו למספר באנגלית ובחרו אותו. לחיצה על הרמקול משמיעה שוב.',abc:'הקשיבו לאות באנגלית ומצאו אותה. לחיצה על הרמקול משמיעה שוב.',clock:'המחוג הקצר מראה שעות, המחוג הארוך מראה דקות.',frac5:'מתרגלים שברים כמו בכיתה ה׳: לזהות, להשוות, להרחיב ולחבר.',frac7:'מתרגלים שברים כמו בכיתה ז׳: מכנה משותף, כפל, חילוק, צמצום ומספרים שליליים.',dict:'הכתבה בעברית: שומעים מילה, כותבים, ומיד יודעים אם זה נכון.'};
-function gHelpSet(t){const b=$('#gHelp'),p=$('#gHelpT');b.hidden=!t;p.hidden=true;p.innerHTML=t;b.setAttribute('aria-expanded','false')}
+const INTRO={count:'סופרים כמה יש בתמונה, ולוחצים על המספר הנכון.',letters:'רואים תמונה ושומעים את המילה. לוחצים על האות שהמילה מתחילה בה.',pattern:'מסתכלים על הסדרה ומחפשים מה חוזר. לוחצים על מה שבא אחר כך.',opp:'קוראים את המילה ולוחצים על ההפך שלה, למשל גדול והפך שלו קטן.',plus:'פותרים את התרגיל ולוחצים על התשובה הנכונה.',mult:'פותרים את תרגיל הכפל או החילוק ולוחצים על התשובה.',pct:'פותרים את השאלה באחוזים ולוחצים על התשובה הנכונה.',eq:'מוצאים כמה שווה x, ולוחצים על התשובה.',english:'בוחרים רשימת מילים ודרך משחק. לוחצים על הרמקול כדי לשמוע כל מילה.',gram:'בוחרים נושא, קוראים את השאלה ולוחצים על התשובה. אחרי כל תשובה יש הסבר קצר.',colors:'הקשיבו לשם הצבע ולחצו עליו. לחיצה על הרמקול משמיעה שוב.',shapes:'הקשיבו לשם הצורה ולחצו עליה.',enfood:'הקשיבו לשם הפרי או הירק באנגלית ולחצו על התמונה. לחיצה על הרמקול משמיעה שוב.',enani:'הקשיבו לשם החיה באנגלית ולחצו על התמונה. לחיצה על הרמקול משמיעה שוב.',encol:'הקשיבו לצבע באנגלית ולחצו עליו. לחיצה על הרמקול משמיעה שוב.',ennum:'הקשיבו למספר באנגלית ובחרו אותו. לחיצה על הרמקול משמיעה שוב.',abc:'הקשיבו לאות באנגלית ומצאו אותה. לחיצה על הרמקול משמיעה שוב.',clock:'המחוג הקצר מראה שעות, המחוג הארוך מראה דקות.',frac5:'מתרגלים שברים כמו בכיתה ה׳: לזהות, להשוות, להרחיב ולחבר.',frac7:'מתרגלים שברים כמו בכיתה ז׳: מכנה משותף, כפל, חילוק, צמצום ומספרים שליליים.',dict:'הכתבה בעברית: שומעים מילה, כותבים, ומיד יודעים אם זה נכון.'};
+function gHelpSet(t){const b=$('#gHelp'),p=$('#gHelpT');b.hidden=!t;p.hidden=true;p.innerHTML=t?`<div class="hx"><span class="owl-s">${OWL('',true,PR()?.color)}</span><div><b>איך משחקים?</b><p>${t}</p></div></div><div class="row"><button type="button" class="btn sm" data-hx>הבנתי, מתחילים!</button></div>`:'';b.setAttribute('aria-expanded','false')}
 $('#gHelp').onclick=()=>{const p=$('#gHelpT');p.hidden=!p.hidden;$('#gHelp').setAttribute('aria-expanded',String(!p.hidden))};
-$('#gHelpT').onclick=e=>{if(e.target.closest('button,a'))return;$('#gHelpT').hidden=true;$('#gHelp').setAttribute('aria-expanded','false')};
+$('#gHelpT').onclick=e=>{if(e.target.closest('button:not([data-hx]),a'))return;$('#gHelpT').hidden=true;$('#gHelp').setAttribute('aria-expanded','false')};
 if(document.documentElement.requestFullscreen){$('#gFull').hidden=false;$('#gFull').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}}
 function route(){
  const h=location.hash.slice(1)||'home';try{speechSynthesis.cancel()}catch(e){}
  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===h));
  const playing=h.startsWith('play-')||h.startsWith('list-');document.body.classList.toggle('playing',playing);gHelpSet('');if(!playing&&document.fullscreenElement)document.exitFullscreen?.().catch(()=>{});
- $('#vHome').hidden=$('#vPlay').hidden=$('#vWs').hidden=$('#vLists').hidden=$('#vLib').hidden=$('#vAdmin').hidden=true;
+ $('#vHome').hidden=$('#vDoor').hidden=$('#vPar').hidden=$('#vPlay').hidden=$('#vWs').hidden=$('#vLists').hidden=$('#vLib').hidden=$('#vAdmin').hidden=true;$('#parBtn').classList.toggle('on',['parents','lists','library','worksheets','admin'].includes(h));
  const keep=pendingOpen;pendingOpen=false;if(h==='play-dict'&&!keep)dictList=null;
  if(h.startsWith('list-')){const id=h.slice(5);$('#vPlay').hidden=false;$('#pTitle').textContent='טוען רשימה…';$('#pBody').innerHTML='';
   (async()=>{let l=BUILTIN.find(x=>x.id===id);if(!l)try{l=await C().get(id)}catch(e){}
    if(l){history.replaceState(null,'','#'+(l.type==='dict'?'play-dict':'play-english'));openList(l)}
    else $('#pTitle').textContent=window.cloud||C().mode==='local'?'הרשימה לא נמצאה':'טוען רשימה…'})();return}
- if(h==='lists'){$('#vLists').hidden=false;drawLists()}
+ if(h==='parents'){$('#vPar').hidden=false;drawPar()}
+ else if(h.startsWith('door-')&&(h==='door-all'||DOORS.some(d=>'door-'+d[0]===h))){$('#vDoor').hidden=false;drawDoor(h.slice(5))}
+ else if(h==='lists'){$('#vLists').hidden=false;drawLists()}
  else if(h==='library'){$('#vLib').hidden=false;drawLib()}
  else if(h==='admin'){$('#vAdmin').hidden=false;drawAdmin()}
- else if(h.startsWith('play-')&&RUN[h.slice(5)]&&(!hiddenG(h.slice(5))||isAdm)){const id=h.slice(5),g=GAMES.find(x=>x.id===id);curGame=id;cardsAPI=null;$('#vPlay').hidden=false;$('#pTitle').textContent=g.t;const b=$('#pBody');b.onclick=null;b.innerHTML='';gHelpSet(INTRO[id]||'');const box=document.createElement('div');b.appendChild(box);RUN[id](box)}
+ else if(h.startsWith('play-')&&RUN[h.slice(5)]&&(!hiddenG(h.slice(5))||isAdm)){const id=h.slice(5),g=GAMES.find(x=>x.id===id);curGame=id;cardsAPI=null;$('#vPlay').hidden=false;$('#pTitle').textContent=g.t;const b=$('#pBody');b.onclick=null;b.innerHTML='';gHelpSet(INTRO[id]||'');{const seen=store.get('bl-seen',[]);if(INTRO[id]&&!seen.includes(id)){$('#gHelpT').hidden=false;$('#gHelp').setAttribute('aria-expanded','true');store.set('bl-seen',[...seen,id].slice(-60))}}const box=document.createElement('div');b.appendChild(box);RUN[id](box)}
  else if(h==='worksheets'){$('#vWs').hidden=false;drawWs()}
  else{$('#vHome').hidden=false;drawHome()}
  scrollTo(0,0);

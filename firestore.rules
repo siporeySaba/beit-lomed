@@ -41,12 +41,14 @@ service cloud.firestore {
     match /users/{uid}/profiles/{pid} {
       function mine() { return request.auth != null && request.auth.uid == uid; }
       function okProfile(d) {
-        return d.keys().hasOnly(['name', 'color', 'stars', 'best', 'known', 'createdAt'])
+        return d.keys().hasOnly(['name', 'color', 'stars', 'best', 'known', 'createdAt', 'grade', 'today'])
           && d.name is string && d.name.size() > 0 && d.name.size() <= 30
           && d.color is string && d.color.size() <= 12
           && d.stars is int && d.stars >= 0
           && d.best is map
-          && d.known is list && d.known.size() <= 2000;
+          && d.known is list && d.known.size() <= 2000
+          && (!('grade' in d) || (d.grade is string && d.grade.size() <= 4))
+          && (!('today' in d) || (d.today is map && d.today.size() <= 5));
       }
       allow read, delete: if mine();
       allow create, update: if mine() && okProfile(request.resource.data);
