@@ -82,6 +82,17 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
+    // אנגלית עם שושו (siporeySaba/english-app, אותו פרויקט Firebase): ההתקדמות של כל הילדים של הורה אחד.
+    // רק בעל החשבון קורא וכותב. לא למחוק: בלי הבלוק הזה האפליקציה באנגלית לא שומרת התקדמות.
+    match /englishApp/{uid} {
+      function mine() { return request.auth != null && request.auth.uid == uid; }
+      allow read, delete: if mine();
+      allow create, update: if mine()
+        && request.resource.data.keys().hasOnly(['data', 'updatedAt'])
+        && request.resource.data.data is string
+        && request.resource.data.data.size() < 900000;
+    }
+
     // כל השאר סגור.
     match /{document=**} {
       allow read, write: if false;
