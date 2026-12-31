@@ -7,7 +7,7 @@
 <meta name="description" content="שלומית לומדת: משחקי לימוד צבעוניים לילדים בעברית לפי גילאים. חשבון, שברים, אותיות, אנגלית עם כרטיסיות והקראה, הכתבה בעברית, וכוכבים על כל הצלחה.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Assistant:wght@400;600;700;800&family=Karantina:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=20261230c">
+<link rel="stylesheet" href="css/site.css?v=20261231b">
 </head>
 <body>
 <header class="top">
@@ -199,6 +199,7 @@ const ART={
  count:'<svg viewBox="0 0 120 120"><path d="M30 70v40M60 62v48M90 70v40" stroke="#fff8" stroke-width="2"/><circle cx="30" cy="48" r="22" fill="#ff5f6d"/><circle cx="60" cy="38" r="24" fill="#ffc93c"/><circle cx="90" cy="48" r="22" fill="#22c7a0"/><g fill="#fff" font-family="Assistant,sans-serif" font-weight="700" font-size="26" text-anchor="middle"><text x="30" y="57">1</text><text x="60" y="47">2</text><text x="90" y="57">3</text></g><circle cx="24" cy="40" r="5" fill="#fff6"/><circle cx="54" cy="29" r="5" fill="#fff6"/><circle cx="84" cy="40" r="5" fill="#fff6"/></svg>',
  letters:'<svg viewBox="0 0 120 120"><path d="M60 14 104 36v50L60 108 16 86V36z" fill="#fff"/><path d="M60 58 104 36v50L60 108z" fill="#e2d8ff"/><path d="M60 58 16 36v50l44 22z" fill="#f4efff"/><path d="M16 36 60 14l44 22-44 22z" fill="#fff"/><text x="38" y="92" font-family="Assistant,sans-serif" font-weight="700" font-size="34" fill="#7b5cff" text-anchor="middle">א</text><text x="82" y="92" font-family="Assistant,sans-serif" font-weight="700" font-size="34" fill="#ff5f6d" text-anchor="middle">ב</text></svg>',
  plus:'<svg viewBox="0 0 120 120"><rect x="10" y="22" width="54" height="54" rx="16" fill="#fff"/><rect x="56" y="48" width="54" height="54" rx="16" fill="#ffc93c"/><path d="M37 36v26M24 49h26" stroke="#2f7bff" stroke-width="9" stroke-linecap="round"/><path d="M70 75h26" stroke="#22204a" stroke-width="9" stroke-linecap="round"/></svg>',
+ vmul:'<svg viewBox="0 0 120 120"><rect x="18" y="10" width="84" height="100" rx="12" fill="#fff"/><g font-family="Assistant,sans-serif" font-weight="800" font-size="22" fill="#4a4036" text-anchor="end"><text x="90" y="36">47</text><text x="90" y="60">×6</text><text x="90" y="98" fill="#d9795f">282</text></g><text x="68" y="22" font-family="Assistant,sans-serif" font-size="12" font-weight="800" fill="#6f9fc0">4</text><path d="M30 70h64" stroke="#4a4036" stroke-width="4" stroke-linecap="round"/></svg>',
  mult:'<svg viewBox="0 0 120 120"><path d="M60 8l14 30 32 4-24 22 7 32-29-16-29 16 7-32-24-22 32-4z" fill="#ffc93c"/><path d="M46 46l28 28M74 46 46 74" stroke="#fff" stroke-width="10" stroke-linecap="round"/></svg>',
  frac5:'<svg viewBox="0 0 120 120"><circle cx="60" cy="62" r="46" fill="#fff"/><path d="M60 62V16a46 46 0 1 1-46 46z" fill="#ff5f6d"/><path d="M60 16v92M14 62h92" stroke="#22204a" stroke-width="4"/><circle cx="60" cy="62" r="46" fill="none" stroke="#22204a" stroke-width="5"/></svg>',
  frac7:'<svg viewBox="0 0 120 120"><rect x="14" y="20" width="92" height="80" rx="18" fill="#fff"/><text x="60" y="56" font-family="Assistant,sans-serif" font-weight="700" font-size="32" fill="#7b5cff" text-anchor="middle">2</text><path d="M36 64h48" stroke="#22204a" stroke-width="5" stroke-linecap="round"/><text x="60" y="94" font-family="Assistant,sans-serif" font-weight="700" font-size="32" fill="#7b5cff" text-anchor="middle">3</text><path d="M20 58h10" stroke="#ff5f6d" stroke-width="6" stroke-linecap="round"/></svg>',
@@ -341,6 +342,7 @@ const GAMES=[
  {id:'opp',t:'הפכים',d:'גדול או קטן? חם או קר? מוצאים את המילה ההפוכה.',ages:['ab','cd'],cat:'עברית',c:'#ff9a2e,#ff5f6d'},
  {id:'clock',t:'מה השעה?',d:'קוראים שעון מחוגים: שעות שלמות, חצאים, רבעים ודקות.',ages:['ab','cd'],cat:'חשבון',c:'#5cc8ff,#2f7bff'},
  {id:'plus',t:'חיבור וחיסור',d:'תרגילים עד 20, כולל מספר חסר.',ages:['ab'],cat:'חשבון',c:'#2f7bff,#7b5cff'},
+ {id:'vmul',t:'כפל במאונך',d:'פותרים כפל ארוך כמו במחברת: כופלים, מעבירים למעלה ומחברים, שלב אחרי שלב.',ages:['ef'],cat:'חשבון',c:'#6f9fc0,#a9cde0'},
  {id:'mult',t:'לוח הכפל',d:'כפל וחילוק עד 100.',ages:['cd','ef'],cat:'חשבון',c:'#ff5f6d,#ff9a8a'},
  {id:'pct',t:'אחוזים',d:'אחוז מכמות, שבר לאחוז, הנחות במחיר וכמה אחוז זה.',ages:['ef','zh'],cat:'חשבון',c:'#22c7a0,#ffc93c'},
  {id:'frac5',t:'שברים · כיתה ה׳',d:'איזה חלק צבוע, השוואה, שברים שווים, חיבור, מספר מעורב וחלק מכמות.',ages:['ef'],cat:'חשבון',c:'#ff6fb5,#ffb0d6'},
@@ -1252,8 +1254,109 @@ $('#vAdmin').addEventListener('change',async e=>{const c=window.cloud,g=e.target
 $('#vAdmin').addEventListener('input',e=>{if(e.target.id!=='admQ')return;const q=e.target.value.trim().toLowerCase();document.querySelectorAll('#admLists .arow').forEach(r=>r.hidden=q&&!r.textContent.toLowerCase().includes(q))});
 
 /* ---------- router ---------- */
-const RUN={count:el=>quiz(el,genCount),letters:el=>quiz(el,genLetter),plus:el=>quiz(el,genPlus),mult:el=>quiz(el,genMult),frac5:el=>quiz(el,genF5),frac7:el=>quiz(el,genF7),colors:el=>quiz(el,genColor),shapes:el=>quiz(el,genShape),abc:el=>quiz(el,genAbc),ennum:el=>quiz(el,genEnNum),encol:el=>quiz(el,genEnColor),enani:el=>quiz(el,genEnAni),enfood:el=>quiz(el,genEnFood),pattern:el=>quiz(el,genPattern),opp:el=>quiz(el,genOpp),clock:el=>quiz(el,genClock),pct:el=>quiz(el,genPct),eq:el=>quiz(el,genEq),english,dict,gram};
-const INTRO={count:'סופרים כמה יש בתמונה, ולוחצים על המספר הנכון.',letters:'רואים תמונה ושומעים את המילה. לוחצים על האות שהמילה מתחילה בה.',pattern:'מסתכלים על הסדרה ומחפשים מה חוזר. לוחצים על מה שבא אחר כך.',opp:'קוראים את המילה ולוחצים על ההפך שלה, למשל גדול והפך שלו קטן.',plus:'פותרים את התרגיל ולוחצים על התשובה הנכונה.',mult:'פותרים את תרגיל הכפל או החילוק ולוחצים על התשובה.',pct:'פותרים את השאלה באחוזים ולוחצים על התשובה הנכונה.',eq:'מוצאים כמה שווה x, ולוחצים על התשובה.',english:'בוחרים רשימת מילים ודרך משחק. לוחצים על הרמקול כדי לשמוע כל מילה.',gram:'בוחרים נושא, קוראים את השאלה ולוחצים על התשובה. אחרי כל תשובה יש הסבר קצר.',colors:'הקשיבו לשם הצבע ולחצו עליו. לחיצה על הרמקול משמיעה שוב.',shapes:'הקשיבו לשם הצורה ולחצו עליה.',enfood:'הקשיבו לשם הפרי או הירק באנגלית ולחצו על התמונה. לחיצה על הרמקול משמיעה שוב.',enani:'הקשיבו לשם החיה באנגלית ולחצו על התמונה. לחיצה על הרמקול משמיעה שוב.',encol:'הקשיבו לצבע באנגלית ולחצו עליו. לחיצה על הרמקול משמיעה שוב.',ennum:'הקשיבו למספר באנגלית ובחרו אותו. לחיצה על הרמקול משמיעה שוב.',abc:'הקשיבו לאות באנגלית ומצאו אותה. לחיצה על הרמקול משמיעה שוב.',clock:'המחוג הקצר מראה שעות, המחוג הארוך מראה דקות.',frac5:'מתרגלים שברים כמו בכיתה ה׳: לזהות, להשוות, להרחיב ולחבר.',frac7:'מתרגלים שברים כמו בכיתה ז׳: מכנה משותף, כפל, חילוק, צמצום ומספרים שליליים.',dict:'הכתבה בעברית: שומעים מילה, כותבים, ומיד יודעים אם זה נכון.'};
+/* ---------- vertical multiplication: solve a long multiplication step by step ---------- */
+const VM_LV=[[2,1,'דו־ספרתי × חד־ספרתי','47 × 6'],[3,1,'תלת־ספרתי × חד־ספרתי','358 × 7'],[2,2,'דו־ספרתי × דו־ספרתי','46 × 23'],[3,2,'תלת־ספרתי × דו־ספרתי','274 × 36']];
+let vmOpt={lv:0,help:true,...store.get('bl-vm',{})};
+const vmDig=n=>String(n).split('').reverse().map(Number);
+const vmL=t=>`<span class="ltr">${t}</span>`;
+function vmNums(lv){const [na,nb]=VM_LV[lv];
+ for(let g=0;g<200;g++){let a=ri(1,9);for(let k=1;k<na;k++)a=a*10+(Math.random()<.12?0:ri(1,9));
+  let b=nb===1?ri(3,9):ri(1,9)*10+ri(2,9);if(nb===2&&b<12)continue;
+  const A=vmDig(a),B=vmDig(b);let carries=0;for(const d of B){let c=0;for(const x of A){const p=x*d+c;c=Math.floor(p/10);if(c)carries++}}
+  if(carries>=(nb===1?1:2))return[a,b]}
+ return nb===1?[na===2?47:358,na===2?6:7]:[na===2?46:274,na===2?23:36]}
+/* every box the child fills, in order, with what goes in it and why */
+function vmPlan(a,b){const A=vmDig(a),B=vmDig(b),n=A.length,m=B.length,S=[],P=[];
+ for(let j=0;j<m;j++){P[j]={};
+  for(let z=0;z<j;z++){S.push({r:'p'+j,c:z,v:0,k:'zero',j});P[j][z]=0}
+  let c=0;
+  for(let i=0;i<n;i++){const pr=A[i]*B[j],p=pr+c,d=p%10,nc=Math.floor(p/10),last=i===n-1;
+   S.push({r:'p'+j,c:i+j,v:d,k:'mul',j,i,pr,cin:c,p,nc,last,hl:[['a',i],['b',j]].concat(c?[['c'+j,i]]:[])});P[j][i+j]=d;
+   if(nc){if(!last)S.push({r:'c'+j,c:i+1,v:nc,k:'carry',j});else{S.push({r:'p'+j,c:n+j,v:nc,k:'lead',j});P[j][n+j]=nc}}
+   c=nc}}
+ if(m>1){const W=Math.max(...P.map(o=>Math.max(...Object.keys(o).map(Number))))+1;let c=0;
+  for(let col=0;col<W;col++){const ds=P.map(o=>o[col]).filter(x=>x!==undefined),s=ds.reduce((x,y)=>x+y,0)+c,d=s%10,nc=Math.floor(s/10);
+   S.push({r:'s',c:col,v:d,k:'add',ds,cin:c,s,nc,last:col===W-1,hl:P.map((o,j)=>o[col]!==undefined?['p'+j,col]:null).filter(Boolean).concat(c?[['k',col]]:[])});
+   if(nc){if(col<W-1)S.push({r:'k',c:col+1,v:nc,k:'acarry'});else S.push({r:'s',c:col+1,v:nc,k:'alead'})}
+   c=nc}}
+ return{a,b,A,B,n,m,S,P}}
+const VM_PLACE=['האחדות','העשרות','המאות','האלפים'];
+function vmHint(st,X){const B=X.B;switch(st.k){
+ case 'zero':return `עכשיו כופלים בספרת העשרות, ב־${vmL(B[1])}. כל מה שנכתוב בשורה הזו שווה פי 10, ולכן בספרת האחדות כותבים ${vmL(0)}.`;
+ case 'mul':{const e=vmL(`${B[st.j]} × ${X.A[st.i]} = ${st.pr}`)+(st.cin?`, ועוד ${vmL(st.cin)} שעלה, ${vmL(`${st.pr} + ${st.cin} = ${st.p}`)}`:'');
+  return e+'. '+(st.nc&&!st.last?`כותבים ${vmL(st.v)}, ואת ה־${vmL(st.nc)} מעבירים למעלה.`:st.nc?`כותבים ${vmL(st.v)}, ואת ה־${vmL(st.nc)} כותבים משמאל.`:`כותבים ${vmL(st.v)}.`)}
+ case 'carry':return `רושמים ${vmL(st.v)} קטן מעל הספרה הבאה, כדי לא לשכוח להוסיף אותו.`;
+ case 'lead':return `זו הייתה הספרה האחרונה, אז את ה־${vmL(st.v)} כותבים בשורה, משמאל.`;
+ case 'add':{const e=vmL([...st.ds,...(st.cin?[st.cin]:[])].join(' + ')+' = '+st.s);return `מחברים את הטור של ${VM_PLACE[st.c]||'הטור'}: ${e}`+(st.cin?` (כולל ה־${vmL(st.cin)} שעלה)`:'')+'. '+(st.nc&&!st.last?`כותבים ${vmL(st.v)} ומעבירים ${vmL(st.nc)}.`:st.nc?`כותבים ${vmL(st.v)}, ואת ה־${vmL(st.nc)} משמאל.`:`כותבים ${vmL(st.v)}.`)}
+ case 'acarry':return `רושמים ${vmL(st.v)} קטן מעל הטור הבא.`;
+ case 'alead':return `כותבים את ה־${vmL(st.v)} משמאל. זו התשובה!`}}
+const VM_TAG={zero:'שומרים מקום',mul:'כופלים',carry:'מעבירים למעלה',lead:'כותבים משמאל',add:'מחברים',acarry:'מעבירים',alead:'כותבים משמאל'};
+function vmEst(a,b){const r=x=>{if(x<10)return x;const p=10**(String(x).length-1);return Math.round(x/p)*p};const ra=r(a),rb=r(b),e=ra*rb;
+ const o=[e,e*10,e/10,e+ra*(rb<10?1:10)].filter((x,k)=>k===0||(Number.isInteger(x)&&x>=10&&x!==e));const u=[...new Set(o)].slice(0,4);
+ return{ra,rb,e,opts:u}}
+
+function runVmul(el){
+ const setup=()=>{el.innerHTML=`<div class="panel vmset"><h3>כפל במאונך</h3><p class="hint">פותרים את התרגיל כמו במחברת: כופלים כל ספרה, מעבירים למעלה, ובסוף מחברים.</p>
+  <div class="vmlv">${VM_LV.map(([,,t,ex],k)=>`<button type="button" class="vml${k===vmOpt.lv?' on':''}" data-lv="${k}"><b>שלב ${k+1}</b><span class="ltr">${ex}</span><small>${t}</small></button>`).join('')}</div>
+  <div class="chips gch" style="margin-top:12px"><button type="button" class="chip${vmOpt.help?' on':''}" data-help="1">עם רמזים</button><button type="button" class="chip${vmOpt.help?'':' on'}" data-help="0">בלי רמזים</button></div>
+  <div class="row"><button class="btn big" id="vmGo">מתחילים!</button></div></div>`};
+ let EX,ex,X,k,miss,errs,perfect,est,starsWon;
+ const start=()=>{store.set('bl-vm',vmOpt);EX=vmOpt.lv<2?5:4;ex=0;perfect=0;starsWon=0;next()};
+ function next(){if(ex>=EX)return end();const [a,b]=vmNums(vmOpt.lv);X=vmPlan(a,b);k=0;miss=0;errs=0;est=vmEst(a,b);ex++;estimate()}
+ const head=()=>`<div class="meta"><span>תרגיל ${ex} מתוך ${EX}</span><span class="plus">${STAR}${starsWon}</span></div>`;
+ function estimate(){const o=shuf(est.opts);
+  el.innerHTML=`<div class="panel vm">${head()}<div class="vmq"><span class="ltr">${X.a} × ${X.b}</span></div><p class="vmask">לפני שפותרים: בערך כמה יצא?</p>
+   <div class="opts">${o.map(v=>`<button class="opt" data-e="${v}"><span class="ltr">${v.toLocaleString('en-US')}</span></button>`).join('')}</div><div id="vmEx"></div></div>`;
+  el.querySelectorAll('[data-e]').forEach(btn=>btn.onclick=()=>{const ok=+btn.dataset.e===est.e;el.querySelectorAll('[data-e]').forEach(x=>{x.disabled=true;if(+x.dataset.e===est.e)x.classList.add('ok');else if(x===btn)x.classList.add('no')});
+   if(ok){SFX.ok();confetti(50,btn);addStars(1,btn);starsWon++}else SFX.bad();
+   const why=(est.ra!==X.a?`${vmL(X.a)} קרוב ל־${vmL(est.ra)}. `:'')+(est.rb!==X.b?`${vmL(X.b)} קרוב ל־${vmL(est.rb)}. `:'')+vmL(`${est.ra} × ${est.rb} = ${est.e}`);
+   el.querySelector('#vmEx').innerHTML=`<div class="ex">${ok?'נכון! ':''}${why}. עכשיו נפתור בדיוק.</div><div class="row"><button class="btn" id="vmSolve">פותרים במאונך</button></div>`;el.querySelector('#vmSolve').onclick=board})}
+ function board(){const W=X.n+X.m,rows=[];
+  for(let j=X.m-1;j>=0;j--)rows.push(['c'+j,'vsm vj'+j,'']);
+  rows.push(['a','vnum','']);rows.push(['b','vnum','×']);rows.push(['line1','line','']);
+  if(X.m>1){rows.push(['k','vsm vadd','']);rows.push(['p0','vj0','']);rows.push(['p1','vj1','+']);rows.push(['line2','line','']);rows.push(['s','vres',''])}else rows.push(['p0','vj0 vres','']);
+  const used=new Set(X.S.map(s=>s.r+':'+s.c));
+  const cell=(r,c)=>{let v='';if(r==='a')v=X.A[c]??'';else if(r==='b')v=X.B[c]??'';const cls=(r==='b'&&v!=='')?' vj'+c:'';const slot=used.has(r+':'+c)?' slot':'';return `<div class="vc${cls}${slot}" data-r="${r}" data-c="${c}">${v}</div>`};
+  el.innerHTML=`<div class="panel vm">${head()}
+   <div class="vmb" style="--w:${W+1}">${rows.map(([r,cls,sign])=>cls==='line'?`<div class="vrow line"></div>`:`<div class="vrow ${cls}"><div class="vc sign">${sign}</div>${Array.from({length:W},(_,q)=>cell(r,W-1-q)).join('')}</div>`).join('')}</div>
+   <div class="vmh" id="vmH" aria-live="polite"></div>
+   <div class="vmpad">${[1,2,3,4,5,6,7,8,9,0].map(d=>`<button type="button" class="vk" data-d="${d}">${d}</button>`).join('')}</div>
+   ${vmOpt.help?'':'<div class="row" style="margin-top:8px"><button type="button" class="btn alt sm" id="vmHint">רמז</button></div>'}</div>`;
+  el.querySelector('.vmpad').onclick=e=>{const b=e.target.closest('[data-d]');if(b)press(+b.dataset.d,b)};
+  el.querySelector('#vmHint')?.addEventListener('click',()=>showHint(true));
+  step()}
+ const C=(r,c)=>el.querySelector(`.vc[data-r="${r}"][data-c="${c}"]`);
+ function showHint(full,msg=''){const st=X.S[k];if(!st)return;const tag=`<b class="vtag t-${st.k}">${VM_TAG[st.k]}</b>`;
+  el.querySelector('#vmH').innerHTML=(msg?`<div class="vmsg">${msg}</div>`:'')+tag+(full||vmOpt.help?`<span>${vmHint(st,X)}</span>`:'<span>איזו ספרה כותבים בתיבה המהבהבת?</span>')}
+ function step(){el.querySelectorAll('.vc.cur,.vc.hl').forEach(x=>x.classList.remove('cur','hl'));const st=X.S[k];if(!st)return done();
+  C(st.r,st.c)?.classList.add('cur');if(vmOpt.help)(st.hl||[]).forEach(([r,c])=>C(r,c)?.classList.add('hl'));errs=0;showHint(false)}
+ function fill(st,given){const c=C(st.r,st.c);c.textContent=st.v;c.classList.remove('cur','slot');c.classList.add('done');if(given)c.classList.add('given');if(st.k==='carry'||st.k==='acarry')c.classList.add('cy')}
+ function press(d,btn){const st=X.S[k];if(!st||el.querySelector('.vmpad').dataset.lock)return;
+  if(d===st.v){fill(st);SFX.pop();k++;const nx=X.S[k];
+   if(!nx||nx.r!==st.r&&/^p/.test(st.r)&&!X.S.slice(k).some(s=>s.r===st.r)){if(nx){SFX.ok();confetti(40,C(st.r,st.c));praise(st.r==='p0'?(X.m>1?'השורה הראשונה מוכנה!':'כל הכבוד!'):'גם השורה השנייה!')}}
+   step()}
+  else{miss++;errs++;SFX.bad();const c=C(st.r,st.c);c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');
+   if(errs>=2){el.querySelector('.vmpad').dataset.lock=1;showHint(true,`כאן כותבים ${vmL(st.v)}.`);setTimeout(()=>{delete el.querySelector('.vmpad').dataset.lock;fill(st,true);k++;step()},1900)}
+   else showHint(true,`עוד לא, נסו שוב:`)}}
+ function done(){const ok=!miss;if(ok)perfect++;const n=ok?3:miss<=2?2:1;addStars(n);starsWon+=n;
+  const res=X.a*X.b,close=Math.abs(res-est.e)<=Math.max(est.e*.35,10);
+  SFX.win();cannons(ok?2:1,ok?60:40);if(ok)praise('בלי אף טעות!',true);else praise(pick(CHEERS));
+  el.querySelector('.vmpad').remove();el.querySelector('#vmHint')?.remove();
+  el.querySelector('#vmH').innerHTML=`<div class="vmdone"><div class="vmres">${vmL(`${X.a} × ${X.b} = ${res}`)}</div><p>ההערכה הייתה ${vmL('~'+est.e)}${close?', וזה קרוב. התשובה הגיונית!':'.'}</p><p class="plus">${STAR}+${n} ${ok?'· בלי טעויות!':''}</p><div class="row"><button class="btn" id="vmNext">${ex<EX?'לתרגיל הבא':'לסיכום'}</button></div></div>`;
+  el.querySelector('#vmNext').onclick=next;el.querySelector('#vmNext').focus()}
+ function end(){const st=perfect>=EX?3:perfect>=EX-1?2:perfect>=1?1:0;const nb=st>(BEST().vmul||0);if(nb)setBest('vmul',st);const nm=PR()?.name&&PR().name!=='שחקן'?PR().name:'';
+  el.innerHTML=`<div class="panel win st${st}"><div class="rays"></div><div class="wtop"><div class="owl-s">${OWL(st>=2?'dance':'happy',true,PR()?.color)}</div>${MEDAL(st)}</div><h2 class="wt">${st===3?'אלופי הכפל!':st===2?'כל הכבוד!':'יפה מאוד!'}${nm?' '+esc(nm):''}</h2><div class="stars3">${STAR.repeat(st)}${STAR0.repeat(3-st)}</div>${nb?'<div class="newbest">שיא חדש!</div>':''}
+   <p style="font-size:19px">פתרתם ${EX} תרגילים, ${perfect} מהם בלי אף טעות.</p><div class="row"><span class="plus">${STAR}+${starsWon} כוכבים</span></div>
+   <div class="row"><button class="btn" id="vmAgain">עוד סבב</button>${vmOpt.lv<3?'<button class="btn sun" id="vmUp">לשלב הבא</button>':''}<button class="btn alt" id="vmSet">בחירת שלב</button></div></div>`;
+  if(st>=2){setTimeout(()=>fireworks(5),500)}
+  el.querySelector('#vmAgain').onclick=start;el.querySelector('#vmSet').onclick=setup;el.querySelector('#vmUp')?.addEventListener('click',()=>{vmOpt.lv++;start()})}
+ el.onclick=e=>{if(!el.querySelector('.vmset'))return;const lv=e.target.closest('[data-lv]');if(lv){vmOpt.lv=+lv.dataset.lv;SFX.pop();setup();return}
+  const h=e.target.closest('[data-help]');if(h){vmOpt.help=h.dataset.help==='1';SFX.pop();setup();return}if(e.target.closest('#vmGo'))start()};
+ el.vmNow=()=>X&&X.S[k];
+ setup()}
+
+const RUN={vmul:runVmul,count:el=>quiz(el,genCount),letters:el=>quiz(el,genLetter),plus:el=>quiz(el,genPlus),mult:el=>quiz(el,genMult),frac5:el=>quiz(el,genF5),frac7:el=>quiz(el,genF7),colors:el=>quiz(el,genColor),shapes:el=>quiz(el,genShape),abc:el=>quiz(el,genAbc),ennum:el=>quiz(el,genEnNum),encol:el=>quiz(el,genEnColor),enani:el=>quiz(el,genEnAni),enfood:el=>quiz(el,genEnFood),pattern:el=>quiz(el,genPattern),opp:el=>quiz(el,genOpp),clock:el=>quiz(el,genClock),pct:el=>quiz(el,genPct),eq:el=>quiz(el,genEq),english,dict,gram};
+const INTRO={vmul:'פותרים את התרגיל כמו במחברת. התיבה המהבהבת היא המקום הבא, ולוחצים על הספרה שצריך לכתוב בה. מתחילים מספרת האחדות, מימין.',count:'סופרים כמה יש בתמונה, ולוחצים על המספר הנכון.',letters:'רואים תמונה ושומעים את המילה. לוחצים על האות שהמילה מתחילה בה.',pattern:'מסתכלים על הסדרה ומחפשים מה חוזר. לוחצים על מה שבא אחר כך.',opp:'קוראים את המילה ולוחצים על ההפך שלה, למשל גדול והפך שלו קטן.',plus:'פותרים את התרגיל ולוחצים על התשובה הנכונה.',mult:'פותרים את תרגיל הכפל או החילוק ולוחצים על התשובה.',pct:'פותרים את השאלה באחוזים ולוחצים על התשובה הנכונה.',eq:'מוצאים כמה שווה x, ולוחצים על התשובה.',english:'בוחרים רשימת מילים ודרך משחק. לוחצים על הרמקול כדי לשמוע כל מילה.',gram:'בוחרים נושא, קוראים את השאלה ולוחצים על התשובה. אחרי כל תשובה יש הסבר קצר.',colors:'הקשיבו לשם הצבע ולחצו עליו. לחיצה על הרמקול משמיעה שוב.',shapes:'הקשיבו לשם הצורה ולחצו עליה.',enfood:'הקשיבו לשם הפרי או הירק באנגלית ולחצו על התמונה. לחיצה על הרמקול משמיעה שוב.',enani:'הקשיבו לשם החיה באנגלית ולחצו על התמונה. לחיצה על הרמקול משמיעה שוב.',encol:'הקשיבו לצבע באנגלית ולחצו עליו. לחיצה על הרמקול משמיעה שוב.',ennum:'הקשיבו למספר באנגלית ובחרו אותו. לחיצה על הרמקול משמיעה שוב.',abc:'הקשיבו לאות באנגלית ומצאו אותה. לחיצה על הרמקול משמיעה שוב.',clock:'המחוג הקצר מראה שעות, המחוג הארוך מראה דקות.',frac5:'מתרגלים שברים כמו בכיתה ה׳: לזהות, להשוות, להרחיב ולחבר.',frac7:'מתרגלים שברים כמו בכיתה ז׳: מכנה משותף, כפל, חילוק, צמצום ומספרים שליליים.',dict:'הכתבה בעברית: שומעים מילה, כותבים, ומיד יודעים אם זה נכון.'};
 function gHelpSet(t){const b=$('#gHelp'),p=$('#gHelpT');b.hidden=!t;p.hidden=true;p.innerHTML=t?`<div class="hx"><span class="owl-s">${OWL('',true,PR()?.color)}</span><div><b>איך משחקים?</b><p>${t}</p></div></div><div class="row"><button type="button" class="btn sm" data-hx>הבנתי, מתחילים!</button></div>`:'';b.setAttribute('aria-expanded','false')}
 $('#gHelp').onclick=()=>{const p=$('#gHelpT');p.hidden=!p.hidden;$('#gHelp').setAttribute('aria-expanded',String(!p.hidden))};
 $('#gHelpT').onclick=e=>{if(e.target.closest('button:not([data-hx]),a'))return;$('#gHelpT').hidden=true;$('#gHelp').setAttribute('aria-expanded','false')};
