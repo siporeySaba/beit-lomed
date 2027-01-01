@@ -906,3 +906,7 @@ body.playing .vm{padding:12px}
 .vmres small{font-size:20px;color:var(--mute)}
 .vdo{margin-top:6px}.vdo .opt{min-height:56px;font-size:24px}
 @media (max-height:700px){.vd .vmb{--cw:min(36px,calc((100vw - 76px) / var(--w)))}}
+/* a carried digit that was already added gets crossed out, as in the notebook */
+.vc.cy.used{opacity:.55}
+.vc.cy.used::after{content:"";position:absolute;left:18%;right:18%;top:50%;border-top:2px solid currentColor;transform:rotate(-35deg);animation:vstrike .3s ease-out}
+@keyframes vstrike{from{transform:rotate(-35deg) scaleX(0)}to{transform:rotate(-35deg) scaleX(1)}}

@@ -7,7 +7,7 @@
 <meta name="description" content="שלומית לומדת: משחקי לימוד צבעוניים לילדים בעברית לפי גילאים. חשבון, שברים, אותיות, אנגלית עם כרטיסיות והקראה, הכתבה בעברית, וכוכבים על כל הצלחה.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Assistant:wght@400;600;700;800&family=Karantina:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=20270101b">
+<link rel="stylesheet" href="css/site.css?v=20270101c">
 </head>
 <body>
 <header class="top">
@@ -1332,7 +1332,7 @@ function runVmul(el){
   el.querySelector('#vmH').innerHTML=(msg?`<div class="vmsg">${msg}</div>`:'')+tag+(full||vmOpt.help?`<span>${vmHint(st,X)}</span>`:'<span>איזו ספרה כותבים בתיבה המהבהבת?</span>')}
  function step(){el.querySelectorAll('.vc.cur,.vc.hl').forEach(x=>x.classList.remove('cur','hl'));const st=X.S[k];if(!st)return done();
   C(st.r,st.c)?.classList.add('cur');if(vmOpt.help)(st.hl||[]).forEach(([r,c])=>C(r,c)?.classList.add('hl'));errs=0;showHint(false)}
- function fill(st,given){const c=C(st.r,st.c);c.textContent=st.v;c.classList.remove('cur','slot');c.classList.add('done');if(given)c.classList.add('given');if(st.k==='carry'||st.k==='acarry')c.classList.add('cy')}
+ function fill(st,given){const c=C(st.r,st.c);c.textContent=st.v;c.classList.remove('cur','slot');c.classList.add('done');if(given)c.classList.add('given');if(st.k==='carry'||st.k==='acarry')c.classList.add('cy');const u=st.cin?(st.k==='mul'?C('c'+st.j,st.i):st.k==='add'?C('k',st.c):null):null;if(u)setTimeout(()=>u.classList.add('used'),250)}
  function press(d,btn){const st=X.S[k];if(!st||el.querySelector('.vmpad').dataset.lock)return;
   if(d===st.v){fill(st);SFX.pop();k++;const nx=X.S[k];
    if(!nx||nx.r!==st.r&&/^p/.test(st.r)&&!X.S.slice(k).some(s=>s.r===st.r)){if(nx){SFX.ok();confetti(40,C(st.r,st.c));praise(st.r==='p0'?(X.m>1?'השורה הראשונה מוכנה!':'כל הכבוד!'):'גם השורה השנייה!')}}
